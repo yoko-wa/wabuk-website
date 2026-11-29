@@ -562,10 +562,10 @@ html[data-view-mode="mobile"] #wabuk-mv-dialog { max-width: min(452px, calc(100%
 /* Wabuck V3 visual identity — official six-color palette and unmodified SVG artwork. */
 body { color: var(--black); background: var(--light); }
 .site-header { background: var(--red); color: var(--light); border-bottom: 3px solid var(--yellow); }
-.header-inner { min-height: 78px; gap: 20px; }
-.logo { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; padding: 12px; }
+.header-inner { min-height: 52px; gap: 20px; }
+.logo { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; padding: 8px; }
 .logo .logo-full { display: none; }
-.logo .logo-symbol { display: block; width: 48px; height: 48px; object-fit: contain; }
+.logo .logo-symbol { display: block; width: 32px; height: 32px; object-fit: contain; }
 .site-nav { color: var(--light); }
 .site-nav a:hover, .site-nav a[aria-current="page"], .site-nav .brand-menu.is-current summary,
 .site-nav .brand-menu[open] summary, .site-nav .brand-menu summary:hover {
@@ -586,25 +586,25 @@ body { color: var(--black); background: var(--light); }
 .footer-brand .footer-logo { display: none; }
 .footer-brand .footer-symbol { display: block; width: 64px; height: 64px; margin: 16px; }
 .site-footer .footer-brand + small { display: block; margin-top: 12px; }
-html { scroll-padding-top: 150px; }
+html { scroll-padding-top: 104px; }
 @media (min-width: 1000px) {
-  :where(html:not([data-view-mode="mobile"])) .header-inner { min-height: 142px; }
-  :where(html:not([data-view-mode="mobile"])) .logo { padding: 8px 0; }
-  :where(html:not([data-view-mode="mobile"])) .logo .logo-full { display: block; width: 336px; height: auto; }
+  :where(html:not([data-view-mode="mobile"])) .header-inner { min-height: 95px; }
+  :where(html:not([data-view-mode="mobile"])) .logo { padding: 5px 0; }
+  :where(html:not([data-view-mode="mobile"])) .logo .logo-full { display: block; width: 224px; height: auto; }
   :where(html:not([data-view-mode="mobile"])) .logo .logo-symbol { display: none; }
   :where(html:not([data-view-mode="mobile"])) .footer-brand .footer-logo { display: block; width: 300px; height: auto; margin: 24px 24px 16px; }
   :where(html:not([data-view-mode="mobile"])) .footer-brand .footer-symbol { display: none; }
 }
-html[data-view-mode="pc"] .header-inner { min-height: 142px; }
-html[data-view-mode="pc"] .logo { padding: 8px 0; }
-html[data-view-mode="pc"] .logo .logo-full { display: block; width: 336px; height: auto; }
+html[data-view-mode="pc"] .header-inner { min-height: 95px; }
+html[data-view-mode="pc"] .logo { padding: 5px 0; }
+html[data-view-mode="pc"] .logo .logo-full { display: block; width: 224px; height: auto; }
 html[data-view-mode="pc"] .logo .logo-symbol { display: none; }
 html[data-view-mode="pc"] .footer-brand .footer-logo { display: block; width: 300px; height: auto; margin: 24px 24px 16px; }
 html[data-view-mode="pc"] .footer-brand .footer-symbol { display: none; }
 @media (max-width: 720px) {
-  html:where(:not([data-view-mode="pc"])) { scroll-padding-top: 90px; }
+  html:where(:not([data-view-mode="pc"])) { scroll-padding-top: 62px; }
 }
-html[data-view-mode="mobile"] { scroll-padding-top: 90px; }
+html[data-view-mode="mobile"] { scroll-padding-top: 62px; }
 
 /* Wabuck Brand Color Guide V2.0 — consistent navigation and page banners. */
 .site-header .nav-toggle:not([hidden]) { border-color: currentColor; }
