@@ -8,6 +8,14 @@
   <link rel="icon" href="assets/w-symbol.png">
   <link rel="stylesheet" href="css/style.css">
   <script src="script.js" defer></script>
+<style>
+#wabuk-mv-dialog{width:min(960px,calc(100% - 28px));max-height:calc(100% - 28px);padding:0;border:0;border-radius:18px;background:#fffefa;color:#112c59;overflow:auto;box-shadow:0 20px 70px #0008}
+#wabuk-mv-dialog::backdrop{background:#000b}
+.mv-header,.mv-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;flex-wrap:wrap}
+.mv-header{background:#c81022;color:white}.mv-header h2{font-size:clamp(15px,2.5vw,21px)}.mv-close{border:0;background:transparent;color:white;font-size:28px;min-width:44px;min-height:44px}
+#wabuk-mv-video{display:block;width:100%;aspect-ratio:16/9;max-height:65vh;max-height:65dvh;object-fit:contain;background:#000}
+.mv-footer button{min-height:44px;border:0;border-radius:8px;padding:8px 14px;font-weight:700}.mv-sound{background:#ffc32b}.mv-skip{background:transparent;text-decoration:underline}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -188,5 +196,27 @@
       <small>© 2026 WaBuk. All rights reserved.</small>
     </div>
   </footer>
+<dialog id="wabuk-mv-dialog" aria-labelledby="mv-title">
+<div class="mv-header"><h2 id="mv-title">WaBuk 브랜드송 뮤직비디오</h2><button type="button" class="mv-close" aria-label="닫기" autofocus>×</button></div>
+<video id="wabuk-mv-video" controls muted playsinline preload="none" aria-label="WaBuk 브랜드송 뮤직비디오"></video>
+<div class="mv-footer"><button type="button" class="mv-sound">소리 켜기</button><button type="button" class="mv-skip">오늘 하루 보지 않기</button></div>
+</dialog>
+<script>
+(()=>{
+const d=document.getElementById('wabuk-mv-dialog'),v=document.getElementById('wabuk-mv-video'),s=d.querySelector('.mv-sound'),key='wabuk-mv-hide-v1',now=new Date(),today=[now.getFullYear(),now.getMonth()+1,now.getDate()].join('-');
+if(typeof d.showModal!=='function')return;
+try{if(localStorage.getItem(key)===today||sessionStorage.getItem('wabuk-mv-seen-v1'))return;}catch(e){}
+let overflow='',focus;
+const close=()=>{if(d.open)d.close();};
+d.querySelector('.mv-close').onclick=close;
+d.querySelector('.mv-skip').onclick=()=>{try{localStorage.setItem(key,today);}catch(e){}close();};
+s.onclick=()=>{if(v.muted||v.volume===0){v.muted=false;if(v.volume===0)v.volume=1;v.play().catch(()=>{});}else v.muted=true;};
+v.addEventListener('volumechange',()=>{s.textContent=v.muted||v.volume===0?'소리 켜기':'소리 끄기';});
+v.addEventListener('ended',close);v.addEventListener('error',close);
+d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();document.body.style.overflow=overflow;if(focus&&focus.isConnected)focus.focus({preventScroll:true});});
+async function openMV(){for(const src of ['wabuk-brand-mv.mp4','assets/wabuk-brand-mv.mp4']){try{const r=await fetch(src,{method:'HEAD',cache:'no-cache'});if(!r.ok||!/^(video\/|application\/octet-stream)/i.test(r.headers.get('content-type')||''))continue;focus=document.activeElement;overflow=document.body.style.overflow;d.showModal();document.body.style.overflow='hidden';v.src=src;v.muted=true;try{sessionStorage.setItem('wabuk-mv-seen-v1','1');}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});return;}catch(e){close();}}}
+if(document.readyState==='complete')openMV();else window.addEventListener('load',openMV,{once:true});
+})();
+</script>
 </body>
 </html>
