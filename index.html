@@ -17,8 +17,8 @@
   </script>
   <meta name="description" content="좋은 음식으로 일상에 작은 행복을 전하는 버거 브랜드 Wabuck.">
   <title>Wabuck | 공식 홈페이지</title>
-  <link rel="icon" type="image/svg+xml" href="assets/Wabuck_Logo_V3_Symbol.svg">
-  <link rel="stylesheet" href="css/style.css?v=wabuck-header-compact">
+  <link rel="icon" type="image/svg+xml" href="assets/Wabuck_Logo_V3_Symbol.svg?v=bi-v3">
+  <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 <style>
 /* Brand-colored video frame; native playback controls stay inside the video. */
@@ -61,11 +61,12 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     .promotion-track{height:100%;display:flex;will-change:transform;transition:transform .42s ease}
     .promotion-track.is-jumping{transition:none}
     .promotion-slide{position:relative;flex:0 0 100%;min-width:0;height:100%;display:grid;place-items:center;overflow:hidden;text-align:center;padding:44px 70px 76px}
-    .promotion-slide[data-promotion="1"]{background:#FFF4E5}
-    .promotion-slide[data-promotion="2"]{background:#FAFAFA}
-    .promotion-slide[data-promotion="3"]{background:#FFF4E5}
-    .promotion-slide[data-promotion="4"]{background:#FAFAFA}
-    .promotion-slide[data-promotion="5"]{background:#FFF4E5}
+    .promotion-slide[data-promotion="1"]{background:var(--red);color:var(--light)}
+    .promotion-slide[data-promotion="1"] .promotion-placeholder :is(p,.promotion-label){color:var(--light)}
+    .promotion-slide[data-promotion="2"]{background:var(--light)}
+    .promotion-slide[data-promotion="3"]{background:var(--mayo)}
+    .promotion-slide[data-promotion="4"]{background:var(--light)}
+    .promotion-slide[data-promotion="5"]{background:var(--mayo)}
     .promotion-placeholder{display:grid;justify-items:center;gap:10px}
     .promotion-placeholder .promotion-label{font-size:clamp(12px,calc(1.4 * var(--wabuk-vw, 1vw)),16px);font-weight:800;letter-spacing:.18em;color:var(--muted)}
     .promotion-placeholder h2{font-size:clamp(32px,calc(5 * var(--wabuk-vw, 1vw)),62px);line-height:1.15;letter-spacing:-.05em}
@@ -163,8 +164,8 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
 <body>
   <div id="wabuk-intro-loader" role="status" aria-label="홈페이지 로딩 중" hidden>
     <div class="wabuk-intro-gauge" aria-hidden="true">
-      <img class="gauge-base" src="assets/Wabuck_Logo_V3_Symbol.svg" width="300" height="300" alt="">
-      <img class="gauge-color" src="assets/Wabuck_Logo_V3_Symbol.svg" width="300" height="300" alt="">
+      <img class="gauge-base" src="assets/Wabuck_Logo_V3_Symbol.svg?v=bi-v3" width="300" height="300" alt="">
+      <img class="gauge-color" src="assets/Wabuck_Logo_V3_Symbol.svg?v=bi-v3" width="300" height="300" alt="">
     </div>
   </div>
   <script>
@@ -225,7 +226,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
   <header class="site-header home-header">
     <div class="container header-inner">
       <a class="logo" href="#home" aria-label="Wabuck 홈">
-        <img class="logo-full" src="assets/Wabuck_Logo_V3_Reverse.svg" alt="Wabuck BURGER" width="1494" height="538">
+        <img class="logo-full" src="assets/Wabuck_Logo_V3_Reverse.svg?v=bi-v3" alt="Wabuck BURGER" width="1494" height="538">
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false"
@@ -470,8 +471,8 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img class="footer-logo" src="assets/Wabuck_Logo_V3_Reverse.svg" alt="Wabuck BURGER" width="1494" height="538" loading="lazy">
-        <img class="footer-symbol" src="assets/Wabuck_Logo_V3_Symbol.svg" alt="" width="300" height="300" loading="lazy">
+        <img class="footer-logo" src="assets/Wabuck_Logo_V3_Reverse.svg?v=bi-v3" alt="Wabuck BURGER" width="1494" height="538" loading="lazy">
+        <img class="footer-symbol" src="assets/Wabuck_Logo_V3_Symbol.svg?v=bi-v3" alt="" width="300" height="300" loading="lazy">
         <p>좋은 음식으로 일상에 작은 행복을.</p>
       </div>
 
