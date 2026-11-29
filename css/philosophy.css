@@ -6,7 +6,7 @@
   --philosophy-line: var(--line);
   --philosophy-muted: var(--muted);
   background: var(--philosophy-paper);
-  color: var(--philosophy-navy);
+  color: var(--black);
 }
 
 .philosophy-banner {
@@ -64,7 +64,7 @@
   padding: clamp(22px, calc(4 * var(--wabuk-vw, 1vw)), 46px);
   border: 1px solid var(--philosophy-line);
   border-radius: 24px;
-  background: #fff;
+  background: #FAFAFA;
 }
 
 .philosophy-card--quality {
