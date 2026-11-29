@@ -6,8 +6,8 @@
   <meta name="description" content="좋은 음식으로 일상에 작은 행복을 전하는 버거 브랜드 와벅의 이야기입니다.">
   <title>와벅 이야기 | WaBuk</title>
   <link rel="icon" href="assets/w-symbol.png">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=brand-menu-1">
+  <script src="script.js?v=brand-menu-1" defer></script>
 
   <link rel="stylesheet" href="css/brand.css">
 </head>
@@ -24,8 +24,13 @@
       <nav class="site-nav" id="main-nav" aria-label="주 메뉴">
         <a href="index.html#home" data-page="index.html">HOME</a>
         <a href="index.html#menu" data-page="menu.html">MENU</a>
-        <a href="index.html#brand" data-page="brand.html" aria-current="page">BRAND</a>
-        <a href="index.html#philosophy" data-page="philosophy.html">PHILOSOPHY</a>
+        <details class="brand-menu is-current">
+          <summary>BRAND</summary>
+          <div class="brand-submenu">
+            <a href="philosophy.html">PHILOSOPHY</a>
+            <a href="brand.html" aria-current="page">STORY</a>
+          </div>
+        </details>
         <a href="index.html#news" data-page="news.html">NEWS</a>
         <a href="index.html#store" data-page="store.html">STORE</a>
       </nav>
@@ -35,7 +40,7 @@
   <main class="brand-page">
     <div class="brand-banner">
       <div class="container">
-        <p class="page-label">BRAND</p>
+        <p class="page-label">STORY</p>
         <h1>와벅 이야기</h1>
         <p>좋은 음식으로 일상에 작은 행복을.</p>
       </div>
