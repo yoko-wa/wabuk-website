@@ -3,13 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (() => {
+      let mode;
+      try { mode = localStorage.getItem('wabuk-view-mode'); } catch (_) {}
+      if (!mode) { try { mode = sessionStorage.getItem('wabuk-view-mode'); } catch (_) {} }
+      if (mode !== 'pc' && mode !== 'mobile') return;
+      document.documentElement.dataset.viewMode = mode;
+      if (mode === 'pc' && matchMedia('(max-width: 720px)').matches) {
+        document.querySelector('meta[name="viewport"]').content = 'width=1024';
+      }
+    })();
+  </script>
   <meta name="description" content="품질, 사람에 대한 존중, 상생. 와벅이 한 끼를 준비하며 지키는 기준입니다.">
   <title>와벅의 철학 | WaBuk</title>
   <link rel="icon" href="assets/w-symbol.png">
-  <link rel="stylesheet" href="css/style.css?v=brand-menu-1">
-  <script src="script.js?v=brand-menu-1" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=view-mode-1">
+  <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/philosophy.css">
+  <link rel="stylesheet" href="css/philosophy.css?v=view-mode-1">
 </head>
 
 <body>
@@ -85,6 +97,11 @@
   <footer class="site-footer">
     <div class="container">
       <small>© 2026 WaBuk. All rights reserved.</small>
+    </div>
+    <div class="view-switch" role="group" aria-label="홈페이지 화면 버전" hidden>
+      <button type="button" data-view-choice="pc" aria-pressed="false">PC버전</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-view-choice="mobile" aria-pressed="false">모바일버전</button>
     </div>
   </footer>
 </body>
