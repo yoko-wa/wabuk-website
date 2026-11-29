@@ -26,6 +26,15 @@
 #wabuk-mv-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 .mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#0009;color:var(--light);font-size:26px;line-height:1;cursor:pointer}
 .mv-close:hover,.mv-close:focus-visible{background:#000d}
+
+/* Keep the close control outside native video controls on mobile/touch screens. */
+@media (max-width: 720px), (pointer: coarse) {
+  #wabuk-mv-dialog { width: min(960px, calc(100% - 28px), calc((100dvh - 80px) * 16 / 9)); }
+  #wabuk-mv-dialog .mv-close { position: static; width: 44px; height: 44px; margin: 4px 8px 4px auto; background: var(--black); }
+}
+html[data-view-mode="mobile"] #wabuk-mv-dialog { width: min(452px, calc(100% - 28px), calc((100dvh - 80px) * 16 / 9)); }
+html[data-view-mode="mobile"] #wabuk-mv-dialog .mv-close { position: static; width: 44px; height: 44px; margin: 4px 8px 4px auto; background: var(--black); }
+
 </style>
   <style>
     /* HOME promotion carousel: edit the five .promotion-slide entries below. */
