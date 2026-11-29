@@ -21,20 +21,25 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-header-compact">
   <script src="script.js?v=view-mode-1" defer></script>
 <style>
-#wabuk-mv-dialog{position:fixed;inset:0;margin:auto;width:min(960px,calc(100% - 28px),calc((100dvh - 28px)*16/9));max-width:calc(100% - 28px);max-height:calc(100% - 28px);padding:0;border:0;border-radius:12px;background:#000;overflow:hidden;box-shadow:0 20px 70px #0008}
-#wabuk-mv-dialog::backdrop{background:#000b}
-#wabuk-mv-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
-.mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#0009;color:var(--light);font-size:26px;line-height:1;cursor:pointer}
-.mv-close:hover,.mv-close:focus-visible{background:#000d}
-
-/* Keep the close control outside native video controls on mobile/touch screens. */
-@media (max-width: 720px), (pointer: coarse) {
-  #wabuk-mv-dialog { width: min(960px, calc(100% - 28px), calc((100dvh - 80px) * 16 / 9)); }
-  #wabuk-mv-dialog .mv-close { position: static; width: 44px; height: 44px; margin: 4px 8px 4px auto; background: var(--black); }
+/* Brand-colored video frame; native playback controls stay inside the video. */
+#wabuk-mv-dialog{
+  --mv-top:44px;
+  --mv-bottom:10px;
+  --mv-gap:28px;
+  position:fixed;inset:0;margin:auto;
+  width:min(960px,calc(100% - var(--mv-gap)),calc((100vh - var(--mv-gap) - var(--mv-top) - var(--mv-bottom))*16/9));
+  width:min(960px,calc(100% - var(--mv-gap)),calc((100dvh - var(--mv-gap) - var(--mv-top) - var(--mv-bottom))*16/9));
+  max-width:calc(100% - var(--mv-gap));max-height:calc(100% - var(--mv-gap));
+  height:fit-content;padding:0;border:0;border-radius:12px;background:#000;overflow:hidden;box-shadow:0 20px 70px #0008;
 }
-html[data-view-mode="mobile"] #wabuk-mv-dialog { width: min(452px, calc(100% - 28px), calc((100dvh - 80px) * 16 / 9)); }
-html[data-view-mode="mobile"] #wabuk-mv-dialog .mv-close { position: static; width: 44px; height: 44px; margin: 4px 8px 4px auto; background: var(--black); }
-
+#wabuk-mv-dialog::backdrop{background:#000b}
+.mv-topbar{display:flex;align-items:center;justify-content:flex-end;height:var(--mv-top);padding-inline:6px;background:var(--red)}
+#wabuk-mv-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
+.mv-bottombar{height:var(--mv-bottom);background:var(--navy)}
+.mv-close{position:static;flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:0;background:transparent;color:var(--light);font-size:26px;line-height:1;cursor:pointer}
+.mv-close:hover{background:#20202026}
+.mv-close:focus-visible{outline:2px solid var(--light);outline-offset:-4px}
+html[data-view-mode="mobile"] #wabuk-mv-dialog{width:min(452px,calc(100% - var(--mv-gap)),calc((100vh - var(--mv-gap) - var(--mv-top) - var(--mv-bottom))*16/9));width:min(452px,calc(100% - var(--mv-gap)),calc((100dvh - var(--mv-gap) - var(--mv-top) - var(--mv-bottom))*16/9))}
 </style>
   <style>
     /* HOME promotion carousel: edit the five .promotion-slide entries below. */
@@ -473,8 +478,9 @@ html[data-view-mode="mobile"] #wabuk-mv-dialog .mv-close { position: static; wid
     </div>
   </footer>
 <dialog id="wabuk-mv-dialog" aria-label="Wabuck 브랜드송 뮤직비디오">
-<button type="button" class="mv-close" aria-label="닫기" autofocus>×</button>
-<video id="wabuk-mv-video" controls muted playsinline preload="none" aria-label="Wabuck 브랜드송 뮤직비디오"></video>
+  <div class="mv-topbar"><button type="button" class="mv-close" aria-label="닫기" autofocus>×</button></div>
+  <video id="wabuk-mv-video" controls muted playsinline preload="none" aria-label="Wabuck 브랜드송 뮤직비디오"></video>
+  <div class="mv-bottombar" aria-hidden="true"></div>
 </dialog>
 <script>
 (() => {
