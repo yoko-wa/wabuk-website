@@ -5,7 +5,7 @@
   --store-yellow: var(--yellow);
   --store-muted: var(--muted);
   --store-line: var(--line);
-  color: var(--store-navy);
+  color: var(--black);
   background: var(--store-paper);
 }
 
@@ -89,11 +89,11 @@
 .store-page .store-details .button {
   margin-top: 22px;
   background: var(--store-navy);
-  color: #fff;
+  color: #FAFAFA;
 }
 
 .store-page .store-details .button:hover {
-  background: #304765;
+  background: #182942;
 }
 
 .store-page .store-figure {
