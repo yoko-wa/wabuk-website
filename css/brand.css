@@ -6,7 +6,7 @@
   --brand-muted: var(--muted);
   --brand-line: var(--line);
   background: var(--brand-paper);
-  color: var(--brand-navy);
+  color: var(--black);
 }
 
 /* 페이지 제목 */
@@ -106,7 +106,7 @@
   padding: clamp(24px, calc(5 * var(--wabuk-vw, 1vw)), 58px);
   border: 1px solid var(--brand-line);
   border-radius: 24px;
-  background: #fff;
+  background: #FAFAFA;
 }
 
 .brand-page .brand-promise h2 {
@@ -129,7 +129,7 @@
 
 .brand-page .brand-promise .button:hover {
   background: var(--brand-navy);
-  color: #fff;
+  color: #FAFAFA;
 }
 
 @media (max-width: 720px) {
