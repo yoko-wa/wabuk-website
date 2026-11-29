@@ -84,7 +84,7 @@
   #wabuk-intro-loader.is-leaving{opacity:0;pointer-events:none}
   .wabuk-intro-gauge{position:relative;width:clamp(74px,13vw,126px);aspect-ratio:667/615;--fill:0%}
   .wabuk-intro-gauge svg{display:block;width:100%;height:100%}
-  .wabuk-intro-gauge .gauge-color{position:absolute;inset:0;clip-path:inset(100% 0 0 0);animation:wabuk-gauge-fill 1s linear infinite}
+  .wabuk-intro-gauge .gauge-color{position:absolute;inset:0;clip-path:inset(100% 0 0 0);animation:wabuk-gauge-fill .5s linear infinite}
   @keyframes wabuk-gauge-fill{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
   #wabuk-intro-loader.is-complete .gauge-color{animation:none;clip-path:inset(0 0 0 0)}
   @media(prefers-reduced-motion:reduce){#wabuk-intro-loader{transition:none}.wabuk-intro-gauge .gauge-color{animation:none;clip-path:inset(0 0 0 0)}}
@@ -135,7 +135,7 @@
           if (reduce || document.hidden) completeCycle();
           else {
             gauge.addEventListener('animationiteration', completeCycle, {once:true});
-            guard = setTimeout(completeCycle, 1100);
+            guard = setTimeout(completeCycle, 600);
           }
         }
         if (document.readyState === 'complete') finish();
