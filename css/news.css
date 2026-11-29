@@ -5,7 +5,7 @@
   --news-yellow: var(--yellow);
   --news-line: var(--line);
   --news-muted: var(--muted);
-  background: var(--news-paper);
+  background: var(--mayo);
   color: var(--black);
 }
 
