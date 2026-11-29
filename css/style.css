@@ -91,6 +91,7 @@ button {
   z-index: 10;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
+  box-shadow: 0 3px 8px rgba(17, 44, 89, 0.12);
 }
 
 .header-inner {
