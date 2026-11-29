@@ -23,7 +23,7 @@
 <style>
 /* Brand-colored video frame; native playback controls stay inside the video. */
 #wabuk-mv-dialog{
-  --mv-bar:36px;
+  --mv-bar:18px;
   --mv-top:var(--mv-bar);
   --mv-bottom:var(--mv-bar);
   --mv-gap:28px;
@@ -37,7 +37,7 @@
 .mv-topbar{display:flex;align-items:center;justify-content:flex-end;height:var(--mv-top);padding-inline:6px;background:var(--red)}
 #wabuk-mv-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 .mv-bottombar{height:var(--mv-bottom);background:var(--navy)}
-.mv-close{position:static;flex:none;width:44px;height:var(--mv-bar);display:grid;place-items:center;padding:0;border:0;border-radius:0;background:transparent;color:var(--light);font-size:26px;line-height:1;cursor:pointer}
+.mv-close{position:static;flex:none;width:44px;height:var(--mv-bar);display:grid;place-items:center;padding:0;border:0;border-radius:0;background:transparent;color:var(--light);font-size:16px;line-height:1;cursor:pointer}
 .mv-close:hover{background:#20202026}
 .mv-close:focus-visible{outline:2px solid var(--light);outline-offset:-4px}
 html[data-view-mode="mobile"] #wabuk-mv-dialog{width:min(452px,calc(100% - var(--mv-gap)),calc((100vh - var(--mv-gap) - var(--mv-top) - var(--mv-bottom))*16/9));width:min(452px,calc(100% - var(--mv-gap)),calc((100dvh - var(--mv-gap) - var(--mv-top) - var(--mv-bottom))*16/9))}
