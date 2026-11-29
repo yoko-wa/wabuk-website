@@ -6,8 +6,8 @@
   <meta name="description" content="좋은 음식으로 일상에 작은 행복을 전하는 버거 브랜드 WaBuk.">
   <title>WaBuk | 공식 홈페이지</title>
   <link rel="icon" href="assets/w-symbol.png">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=brand-menu-1">
+  <script src="script.js?v=brand-menu-1" defer></script>
 <style>
 #wabuk-mv-dialog{position:fixed;inset:0;margin:auto;width:min(960px,calc(100% - 28px),calc((100dvh - 28px)*16/9));max-width:calc(100% - 28px);max-height:calc(100% - 28px);padding:0;border:0;border-radius:12px;background:#000;overflow:hidden;box-shadow:0 20px 70px #0008}
 #wabuk-mv-dialog::backdrop{background:#000b}
@@ -31,8 +31,13 @@
       <nav class="site-nav" id="main-nav" aria-label="주 메뉴">
         <a href="#home" data-page="index.html" aria-current="page">HOME</a>
         <a href="#menu" data-page="menu.html">MENU</a>
-        <a href="#brand" data-page="brand.html">BRAND</a>
-        <a href="#philosophy" data-page="philosophy.html">PHILOSOPHY</a>
+        <details class="brand-menu">
+          <summary>BRAND</summary>
+          <div class="brand-submenu">
+            <a href="philosophy.html">PHILOSOPHY</a>
+            <a href="brand.html">STORY</a>
+          </div>
+        </details>
         <a href="#news" data-page="news.html">NEWS</a>
         <a href="#store" data-page="store.html">STORE</a>
       </nav>
