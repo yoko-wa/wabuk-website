@@ -28,7 +28,7 @@
   --font-en: "Montserrat", sans-serif;
   --font-ko: "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --brand-font: "Montserrat", "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --red: #F52532;
+  --red: #D6001C;
   --light: #FAFAFA;
   --black: #202020;
   --navy: #182942;
@@ -38,7 +38,7 @@
   --blue-tint: #FAFAFA;
   --yellow: #FFD500;
   --yellow-hover: #FFF4E5;
-  --orange: #F52532;
+  --orange: #D6001C;
   --orange-hover: #202020;
   --muted: #202020;
   --line: #20202026;
@@ -531,7 +531,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--brand-font); font-weight: 900; font-
 .site-nav .brand-menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .site-nav .brand-menu summary:hover,.site-nav .brand-menu[open] summary,.site-nav .brand-menu.is-current summary{color:var(--yellow)}
 .site-nav .brand-menu.is-current summary{text-decoration:underline;text-underline-offset:6px}
-.site-nav .brand-submenu{position:absolute;z-index:20;top:100%;left:50%;transform:translateX(-50%);min-width:178px;padding:6px;background:#F52532;color:#fff;border:1px solid #ffffff30;border-radius:0 0 10px 10px;box-shadow:0 8px 24px #0003}
+.site-nav .brand-submenu{position:absolute;z-index:20;top:100%;left:50%;transform:translateX(-50%);min-width:178px;padding:6px;background:#D6001C;color:#fff;border:1px solid #ffffff30;border-radius:0 0 10px 10px;box-shadow:0 8px 24px #0003}
 .site-nav .brand-submenu a{display:block;padding:11px 14px;white-space:nowrap;border-radius:5px}
 .site-nav .brand-submenu a:hover,.site-nav .brand-submenu a:focus-visible{background:#ffffff15;color:var(--yellow)}
 @media(max-width:720px){
