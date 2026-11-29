@@ -77,8 +77,68 @@
     
     @media(prefers-reduced-motion:reduce){.promotion-track,.promotion-dot::before{transition:none}}
   </style>
+<style>
+  /* Home loading screen: original WaBuk symbol, filled like a gauge. */
+  #wabuk-intro-loader[hidden]{display:none!important}
+  #wabuk-intro-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fffefa;opacity:1;transition:opacity .22s ease;touch-action:none}
+  #wabuk-intro-loader.is-leaving{opacity:0;pointer-events:none}
+  .wabuk-intro-gauge{position:relative;width:clamp(74px,13vw,126px);aspect-ratio:667/615;--fill:0%}
+  .wabuk-intro-gauge svg{display:block;width:100%;height:100%}
+  .wabuk-intro-gauge .gauge-color{position:absolute;inset:0;clip-path:inset(calc(100% - var(--fill)) 0 0 0);transition:clip-path .28s ease}
+  @media(prefers-reduced-motion:reduce){#wabuk-intro-loader,.wabuk-intro-gauge .gauge-color{transition:none}}
+</style>
 </head>
 <body>
+  <div id="wabuk-intro-loader" role="status" aria-label="홈페이지 로딩 중" hidden>
+    <div class="wabuk-intro-gauge" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="319 351 667 615" focusable="false">
+        <path fill="#e5e2dd" d="M339 416 Q339 373 377 372 L452 371 Q489 370 489 401 L476 602 L616 389 Q627 374 644 374 H699 Q730 374 730 407 L730 609 L844 401 Q859 374 880 374 H934 Q965 374 965 404 Q965 415 959 426 L774 748 Q761 766 737 766 L663 769 Q627 770 627 735 L624 557 L487 766 Q474 787 453 787 L383 786 Q343 786 343 748 Z"/>
+        <path fill="#e5e2dd" d="M345 908 C342 881 363 863 395 850 C489 816 593 801 691 806 C752 808 821 820 858 834 C882 843 895 856 892 874 C889 896 870 913 846 907 C784 887 715 878 637 882 C550 885 467 916 402 942 C372 955 348 936 345 908 Z"/>
+      </svg>
+      <svg class="gauge-color" xmlns="http://www.w3.org/2000/svg" viewBox="319 351 667 615" focusable="false">
+        <path fill="#E60012" d="M339 416 Q339 373 377 372 L452 371 Q489 370 489 401 L476 602 L616 389 Q627 374 644 374 H699 Q730 374 730 407 L730 609 L844 401 Q859 374 880 374 H934 Q965 374 965 404 Q965 415 959 426 L774 748 Q761 766 737 766 L663 769 Q627 770 627 735 L624 557 L487 766 Q474 787 453 787 L383 786 Q343 786 343 748 Z"/>
+        <path fill="#FFC400" d="M345 908 C342 881 363 863 395 850 C489 816 593 801 691 806 C752 808 821 820 858 834 C882 843 895 856 892 874 C889 896 870 913 846 907 C784 887 715 878 637 882 C550 885 467 916 402 942 C372 955 348 936 345 908 Z"/>
+      </svg>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const loader = document.getElementById('wabuk-intro-loader');
+      const gauge = loader.querySelector('.wabuk-intro-gauge');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const start = performance.now();
+      let finishing = false;
+      loader.hidden = false;
+      window.wabukIntroReady = new Promise(resolve => {
+        function setFill(value) { gauge.style.setProperty('--fill', value + '%'); }
+        function stage(value) { if (!finishing) setFill(value); }
+        requestAnimationFrame(() => stage(24));
+        function parsed() { stage(65); }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', parsed, {once:true});
+        else parsed();
+        const fallback = setTimeout(finish, 8000);
+        function finish() {
+          if (finishing) return;
+          finishing = true;
+          clearTimeout(fallback);
+          const delay = reduce ? 0 : Math.max(0, 260 - (performance.now() - start));
+          setTimeout(() => {
+            setFill(100);
+            setTimeout(() => {
+              loader.classList.add('is-leaving');
+              setTimeout(() => {
+                loader.hidden = true;
+                resolve();
+                document.dispatchEvent(new Event('wabuk:intro-ready'));
+              }, reduce ? 0 : 240);
+            }, reduce ? 0 : 300);
+          }, delay);
+        }
+        if (document.readyState === 'complete') finish();
+        else window.addEventListener('load', finish, {once:true});
+      });
+    })();
+  </script>
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="#home" aria-label="WaBuk 홈">
@@ -231,9 +291,9 @@
       }
       function schedule() {
         clearInterval(timer);
-        if (!paused && !document.hidden && !document.querySelector('#wabuk-mv-dialog[open]')) {
+        if (!paused && !document.hidden && !document.querySelector('#wabuk-mv-dialog[open], #wabuk-intro-loader:not([hidden])')) {
           timer = setInterval(() => {
-            if (!document.querySelector('#wabuk-mv-dialog[open]')) move(index+1,1);
+            if (!document.querySelector('#wabuk-mv-dialog[open], #wabuk-intro-loader:not([hidden])')) move(index+1,1);
           }, 3000);
         }
       }
@@ -259,6 +319,7 @@
       },{passive:true});
       root.addEventListener('touchcancel',()=>{touching=null;},{passive:true});
       document.addEventListener('visibilitychange',schedule);
+      document.addEventListener('wabuk:intro-ready',schedule);
       document.getElementById('wabuk-mv-dialog')?.addEventListener('close',schedule);
       // The video dialog is later in the HTML, so attach after parsing too.
       document.addEventListener('DOMContentLoaded',()=>{
@@ -431,7 +492,8 @@ d.querySelector('.mv-close').onclick=close;
 v.addEventListener('ended',close);v.addEventListener('error',close);
 d.addEventListener('close',()=>{v.pause();v.removeAttribute('src');v.load();document.body.style.overflow=overflow;if(focus&&focus.isConnected)focus.focus({preventScroll:true});});
 async function openMV(){for(const src of ['wabuk-brand-mv.mp4','assets/wabuk-brand-mv.mp4']){try{const r=await fetch(src,{method:'HEAD',cache:'no-cache'});if(!r.ok||!/^(video\/|application\/octet-stream)/i.test(r.headers.get('content-type')||''))continue;focus=document.activeElement;overflow=document.body.style.overflow;d.showModal();document.body.style.overflow='hidden';v.src=src;v.muted=true;try{sessionStorage.setItem('wabuk-mv-seen-v1','1');}catch(e){}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)v.play().catch(()=>{});return;}catch(e){close();}}}
-if(document.readyState==='complete')openMV();else window.addEventListener('load',openMV,{once:true});
+function openAfterIntro(){Promise.resolve(window.wabukIntroReady).then(openMV);}
+if(document.readyState==='complete')openAfterIntro();else window.addEventListener('load',openAfterIntro,{once:true});
 })();
 </script>
 </body>
