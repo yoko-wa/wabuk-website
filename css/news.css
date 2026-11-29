@@ -6,7 +6,7 @@
   --news-line: var(--line);
   --news-muted: var(--muted);
   background: var(--news-paper);
-  color: var(--news-navy);
+  color: var(--black);
 }
 
 .news-page .news-banner {
@@ -50,7 +50,7 @@
   overflow: hidden;
   border: 1px solid var(--news-line);
   border-radius: 24px;
-  background: #fff;
+  background: #FAFAFA;
 }
 
 .news-page .news-story--featured {
@@ -122,12 +122,12 @@
   padding: 10px 18px;
   border-radius: 999px;
   background: var(--news-navy);
-  color: #fff;
+  color: #FAFAFA;
   text-decoration: none;
 }
 
 .news-page .news-story--featured .news-link:hover {
-  background: #304765;
+  background: #182942;
 }
 
 .news-page .news-link:focus-visible {
