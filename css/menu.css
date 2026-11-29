@@ -5,7 +5,7 @@
   --menu-line: var(--line);
   --menu-yellow: var(--yellow);
   color: var(--black);
-  background: var(--menu-paper);
+  background: var(--mayo);
 }
 
 .menu-page .menu-banner {
