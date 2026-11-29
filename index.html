@@ -40,7 +40,8 @@
     .promotion-dot,.promotion-pause{display:grid;place-items:center;width:32px;height:36px;padding:0;border:0;background:transparent;color:var(--navy);cursor:pointer;border-radius:50%}
     .promotion-dot::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:#112c5955;transition:background .2s,transform .2s}
     .promotion-dot[aria-current="true"]::before{background:#c81022;transform:scale(1.35)}
-    .promotion-pause{font-size:14px;font-weight:700;border-left:1px solid #112c5920;border-radius:0}
+    .promotion-pause{border-left:1px solid #112c5920;border-radius:0}
+    .promotion-pause svg{display:block;width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:.6}
     @media(max-width:720px){
       .promotion-viewport{height:clamp(260px,72vw,390px)}
       .promotion-slide{padding:36px 50px 66px}
@@ -133,7 +134,7 @@
         <button class="promotion-dot" type="button" data-slide="2" aria-label="3번째 프로모션 보기"></button>
         <button class="promotion-dot" type="button" data-slide="3" aria-label="4번째 프로모션 보기"></button>
         <button class="promotion-dot" type="button" data-slide="4" aria-label="5번째 프로모션 보기"></button>
-        <button class="promotion-pause" type="button" aria-label="자동 슬라이드 일시정지">Ⅱ</button>
+        <button class="promotion-pause" type="button" aria-label="자동 슬라이드 일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/></svg></button>
       </div>
     </section>
     <script>
@@ -211,7 +212,7 @@
       }
       function manual(target,direction) { move(target,direction); schedule(); }
       function updatePause() {
-        pause.textContent = paused ? '▶' : 'Ⅱ';
+        pause.innerHTML = paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" stroke-linejoin="round"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/></svg>';
         pause.setAttribute('aria-label',paused?'자동 슬라이드 재생':'자동 슬라이드 일시정지');
       }
       prev.addEventListener('click',()=>manual(index-1,-1));
