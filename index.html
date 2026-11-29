@@ -84,8 +84,10 @@
   #wabuk-intro-loader.is-leaving{opacity:0;pointer-events:none}
   .wabuk-intro-gauge{position:relative;width:clamp(74px,13vw,126px);aspect-ratio:667/615;--fill:0%}
   .wabuk-intro-gauge svg{display:block;width:100%;height:100%}
-  .wabuk-intro-gauge .gauge-color{position:absolute;inset:0;clip-path:inset(calc(100% - var(--fill)) 0 0 0);transition:clip-path .28s ease}
-  @media(prefers-reduced-motion:reduce){#wabuk-intro-loader,.wabuk-intro-gauge .gauge-color{transition:none}}
+  .wabuk-intro-gauge .gauge-color{position:absolute;inset:0;clip-path:inset(100% 0 0 0);animation:wabuk-gauge-fill 1s linear infinite}
+  @keyframes wabuk-gauge-fill{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+  #wabuk-intro-loader.is-complete .gauge-color{animation:none;clip-path:inset(0 0 0 0)}
+  @media(prefers-reduced-motion:reduce){#wabuk-intro-loader{transition:none}.wabuk-intro-gauge .gauge-color{animation:none;clip-path:inset(0 0 0 0)}}
 </style>
 </head>
 <body>
@@ -104,26 +106,23 @@
   <script>
     (() => {
       const loader = document.getElementById('wabuk-intro-loader');
-      const gauge = loader.querySelector('.wabuk-intro-gauge');
+      const gauge = loader.querySelector('.gauge-color');
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const start = performance.now();
       let finishing = false;
       loader.hidden = false;
       window.wabukIntroReady = new Promise(resolve => {
-        function setFill(value) { gauge.style.setProperty('--fill', value + '%'); }
-        function stage(value) { if (!finishing) setFill(value); }
-        requestAnimationFrame(() => stage(24));
-        function parsed() { stage(65); }
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', parsed, {once:true});
-        else parsed();
         const fallback = setTimeout(finish, 8000);
         function finish() {
           if (finishing) return;
           finishing = true;
           clearTimeout(fallback);
-          const delay = reduce ? 0 : Math.max(0, 260 - (performance.now() - start));
-          setTimeout(() => {
-            setFill(100);
+          let completed = false, guard;
+          function completeCycle() {
+            if (completed) return;
+            completed = true;
+            clearTimeout(guard);
+            gauge.removeEventListener('animationiteration', completeCycle);
+            loader.classList.add('is-complete');
             setTimeout(() => {
               loader.classList.add('is-leaving');
               setTimeout(() => {
@@ -131,8 +130,13 @@
                 resolve();
                 document.dispatchEvent(new Event('wabuk:intro-ready'));
               }, reduce ? 0 : 240);
-            }, reduce ? 0 : 300);
-          }, delay);
+            }, reduce ? 0 : 80);
+          }
+          if (reduce || document.hidden) completeCycle();
+          else {
+            gauge.addEventListener('animationiteration', completeCycle, {once:true});
+            guard = setTimeout(completeCycle, 1100);
+          }
         }
         if (document.readyState === 'complete') finish();
         else window.addEventListener('load', finish, {once:true});
