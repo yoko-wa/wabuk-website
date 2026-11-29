@@ -5,7 +5,7 @@
   --brand-yellow: var(--yellow);
   --brand-muted: var(--muted);
   --brand-line: var(--line);
-  background: var(--brand-paper);
+  background: var(--mayo);
   color: var(--black);
 }
 
