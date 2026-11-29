@@ -4,7 +4,7 @@
   --menu-paper: var(--paper);
   --menu-line: var(--line);
   --menu-yellow: var(--yellow);
-  color: var(--menu-navy);
+  color: var(--black);
   background: var(--menu-paper);
 }
 
@@ -55,7 +55,7 @@
   overflow: hidden;
   border: 1px solid var(--menu-line);
   border-radius: 22px;
-  background: #fff;
+  background: #FAFAFA;
 }
 
 .menu-page .burger-card--featured {
