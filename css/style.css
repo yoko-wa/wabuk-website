@@ -28,17 +28,19 @@
   --font-en: "Montserrat", sans-serif;
   --font-ko: "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --brand-font: "Montserrat", "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --red: #D6001C;
+  --red: #D92D20;
   --light: #FAFAFA;
   --black: #202020;
   --navy: #182942;
   --hero-navy: #182942;
-  --cream: #FFF4E5;
+  --mayo: #FFF7DF;
+  --cream: var(--mayo);
   --paper: #FAFAFA;
-  --blue-tint: #FAFAFA;
-  --yellow: #FFD500;
-  --yellow-hover: #FFF4E5;
-  --orange: #D6001C;
+  --blue-tint: var(--mayo);
+  --cheese: #FFB627;
+  --yellow: var(--cheese);
+  --yellow-hover: var(--mayo);
+  --orange: var(--red);
   --orange-hover: #202020;
   --muted: #202020;
   --line: #20202026;
@@ -531,7 +533,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--brand-font); font-weight: 900; font-
 .site-nav .brand-menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .site-nav .brand-menu summary:hover,.site-nav .brand-menu[open] summary,.site-nav .brand-menu.is-current summary{color:var(--yellow)}
 .site-nav .brand-menu.is-current summary{text-decoration:underline;text-underline-offset:6px}
-.site-nav .brand-submenu{position:absolute;z-index:20;top:100%;left:50%;transform:translateX(-50%);min-width:178px;padding:6px;background:#D6001C;color: var(--light);border:1px solid #ffffff30;border-radius:0 0 10px 10px;box-shadow:0 8px 24px #0003}
+.site-nav .brand-submenu{position:absolute;z-index:20;top:100%;left:50%;transform:translateX(-50%);min-width:178px;padding:6px;background:#D92D20;color: var(--light);border:1px solid #ffffff30;border-radius:0 0 10px 10px;box-shadow:0 8px 24px #0003}
 .site-nav .brand-submenu a{display:block;padding:11px 14px;white-space:nowrap;border-radius:5px}
 .site-nav .brand-submenu a:hover,.site-nav .brand-submenu a:focus-visible{background:#ffffff15;color:var(--yellow)}
 @media(max-width:720px){
@@ -560,7 +562,7 @@ html[data-view-mode="mobile"] #wabuk-mv-dialog { max-width: min(452px, calc(100%
 .view-switch span { opacity:.55; }
 
 /* Wabuck V3 visual identity — official six-color palette and unmodified SVG artwork. */
-body { color: var(--black); background: var(--light); }
+body { color: var(--black); background: var(--mayo); }
 .site-header { background: var(--red); color: var(--light); border-bottom: 3px solid var(--yellow); }
 .header-inner { min-height: 52px; gap: 20px; }
 .logo { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; padding: 8px; }
@@ -606,7 +608,7 @@ html[data-view-mode="pc"] .footer-brand .footer-symbol { display: none; }
 }
 html[data-view-mode="mobile"] { scroll-padding-top: 62px; }
 
-/* Wabuck Brand Color Guide V2.0 — consistent navigation and page banners. */
+/* Wabuck Brand Color Guide V3 — consistent navigation and page banners. */
 .site-header .nav-toggle:not([hidden]) { border-color: currentColor; }
 .site-header .site-nav .brand-submenu a[aria-current="page"] { color: var(--light); }
 .site-header .site-nav .brand-submenu a:is(:hover, :focus-visible) { color: var(--black); text-decoration-color: var(--black); }
