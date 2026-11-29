@@ -28,17 +28,20 @@
   --font-en: "Montserrat", sans-serif;
   --font-ko: "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --brand-font: "Montserrat", "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --navy: #112c59;
-  --hero-navy: #14243c;
-  --cream: #fff5e2;
-  --paper: #fffefa;
-  --blue-tint: #e9eff7;
-  --yellow: #ffc32b;
-  --yellow-hover: #ffcf69;
-  --orange: #bd1828;
-  --orange-hover: #941424;
-  --muted: #526076;
-  --line: #e8ded0;
+  --red: #F52532;
+  --light: #FAFAFA;
+  --black: #202020;
+  --navy: #182942;
+  --hero-navy: #182942;
+  --cream: #FFF4E5;
+  --paper: #FAFAFA;
+  --blue-tint: #FAFAFA;
+  --yellow: #FFD500;
+  --yellow-hover: #FFF4E5;
+  --orange: #F52532;
+  --orange-hover: #202020;
+  --muted: #202020;
+  --line: #20202026;
   --width: 1160px;
   --radius: 20px;
 }
@@ -107,7 +110,7 @@ button {
   z-index: 10;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 3px 8px rgba(17, 44, 89, 0.12);
+  box-shadow: 0 3px 8px rgba(24, 41, 66, 0.12);
 }
 
 .header-inner {
@@ -183,9 +186,9 @@ button {
 .hero-product img { width: 100%; height: auto; border-radius: 48% 48% 16px 16px; }
 .hero-product figcaption,.caption { margin-top: 8px; font-size: .875rem; }
 .page-label { font: normal 800 .9rem/2 var(--brand-font); letter-spacing: .12em; }
-.site-header { background: #c81022; color: white; }
+.site-header { background: var(--light); color: var(--black); }
 .site-nav { font-size: .9rem; }
-.site-nav a:hover,.site-nav [aria-current="page"] { color: var(--yellow); }
+.site-nav a:hover,.site-nav [aria-current="page"] { color: var(--black); }
 .footer-logo { background: transparent; }
 /* 홈 본문 */
 .section {
@@ -328,7 +331,7 @@ button {
 .footer-inner small {
   grid-column: 1 / -1;
   padding-top: 16px;
-  border-top: 1px solid #566479;
+  border-top: 1px solid #FAFAFA40;
 }
 
 .footer-nav a:hover {
@@ -528,7 +531,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--brand-font); font-weight: 900; font-
 .site-nav .brand-menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .site-nav .brand-menu summary:hover,.site-nav .brand-menu[open] summary,.site-nav .brand-menu.is-current summary{color:var(--yellow)}
 .site-nav .brand-menu.is-current summary{text-decoration:underline;text-underline-offset:6px}
-.site-nav .brand-submenu{position:absolute;z-index:20;top:100%;left:50%;transform:translateX(-50%);min-width:178px;padding:6px;background:#c81022;color:#fff;border:1px solid #ffffff30;border-radius:0 0 10px 10px;box-shadow:0 8px 24px #0003}
+.site-nav .brand-submenu{position:absolute;z-index:20;top:100%;left:50%;transform:translateX(-50%);min-width:178px;padding:6px;background:#F52532;color:#fff;border:1px solid #ffffff30;border-radius:0 0 10px 10px;box-shadow:0 8px 24px #0003}
 .site-nav .brand-submenu a{display:block;padding:11px 14px;white-space:nowrap;border-radius:5px}
 .site-nav .brand-submenu a:hover,.site-nav .brand-submenu a:focus-visible{background:#ffffff15;color:var(--yellow)}
 @media(max-width:720px){
@@ -555,3 +558,50 @@ html[data-view-mode="mobile"] #wabuk-mv-dialog { max-width: min(452px, calc(100%
 .view-switch button[aria-pressed="true"] { background:var(--yellow); color:var(--navy); border-color:var(--yellow); }
 .view-switch button:hover { border-color:var(--yellow); }
 .view-switch span { opacity:.55; }
+
+/* Wabuck V3 visual identity — official six-color palette and unmodified SVG artwork. */
+body { color: var(--black); background: var(--light); }
+.site-header { background: var(--light); color: var(--black); border-bottom: 3px solid var(--red); }
+.header-inner { min-height: 78px; gap: 20px; }
+.logo { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; padding: 12px; }
+.logo .logo-full { display: none; }
+.logo .logo-symbol { display: block; width: 48px; height: 48px; object-fit: contain; }
+.site-nav { color: var(--black); }
+.site-nav a:hover, .site-nav a[aria-current="page"], .site-nav .brand-menu.is-current summary,
+.site-nav .brand-menu[open] summary, .site-nav .brand-menu summary:hover {
+  color: var(--black); text-decoration: underline; text-decoration-color: var(--red);
+  text-decoration-thickness: 3px; text-underline-offset: 7px;
+}
+.site-nav .brand-submenu { background: var(--light); color: var(--black); border: 1px solid var(--line); }
+.site-nav .brand-submenu a:hover, .site-nav .brand-submenu a:focus-visible {
+  background: var(--cream); color: var(--black);
+}
+.nav-toggle { color: var(--black); }
+.section-title { color: var(--black); }
+#home > #store .section-title { color: var(--light); }
+.button { background: var(--yellow); color: var(--black); }
+.button:hover { background: var(--black); color: var(--light); }
+.site-footer { background: var(--navy); color: var(--light); }
+.site-footer .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.footer-brand .footer-logo { display: none; }
+.footer-brand .footer-symbol { display: block; width: 64px; height: 64px; margin: 16px; }
+.site-footer .footer-brand + small { display: block; margin-top: 12px; }
+html { scroll-padding-top: 150px; }
+@media (min-width: 1000px) {
+  :where(html:not([data-view-mode="mobile"])) .header-inner { min-height: 142px; }
+  :where(html:not([data-view-mode="mobile"])) .logo { padding: 8px 0; }
+  :where(html:not([data-view-mode="mobile"])) .logo .logo-full { display: block; width: 336px; height: auto; }
+  :where(html:not([data-view-mode="mobile"])) .logo .logo-symbol { display: none; }
+  :where(html:not([data-view-mode="mobile"])) .footer-brand .footer-logo { display: block; width: 300px; height: auto; margin: 24px 24px 16px; }
+  :where(html:not([data-view-mode="mobile"])) .footer-brand .footer-symbol { display: none; }
+}
+html[data-view-mode="pc"] .header-inner { min-height: 142px; }
+html[data-view-mode="pc"] .logo { padding: 8px 0; }
+html[data-view-mode="pc"] .logo .logo-full { display: block; width: 336px; height: auto; }
+html[data-view-mode="pc"] .logo .logo-symbol { display: none; }
+html[data-view-mode="pc"] .footer-brand .footer-logo { display: block; width: 300px; height: auto; margin: 24px 24px 16px; }
+html[data-view-mode="pc"] .footer-brand .footer-symbol { display: none; }
+@media (max-width: 720px) {
+  html:where(:not([data-view-mode="pc"])) { scroll-padding-top: 90px; }
+}
+html[data-view-mode="mobile"] { scroll-padding-top: 90px; }
