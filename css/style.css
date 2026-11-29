@@ -403,3 +403,19 @@ button {
 /* Storefront typography: upright Korean copy and inclined Latin navigation. */
 h1, h2, h3 { font-weight: 700; }
 .site-nav { font-style: italic; font-weight: 700; letter-spacing: .025em; }
+
+/* BRAND submenu */
+.site-nav .brand-menu{position:relative;flex:0 0 auto}
+.site-nav .brand-menu summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:10px 0;cursor:pointer;list-style:none}
+.site-nav .brand-menu summary::-webkit-details-marker{display:none}
+.site-nav .brand-menu summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.site-nav .brand-menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.site-nav .brand-menu summary:hover,.site-nav .brand-menu[open] summary,.site-nav .brand-menu.is-current summary{color:var(--yellow)}
+.site-nav .brand-menu.is-current summary{text-decoration:underline;text-underline-offset:6px}
+.site-nav .brand-submenu{position:absolute;z-index:20;top:100%;left:50%;transform:translateX(-50%);min-width:178px;padding:6px;background:#c81022;color:#fff;border:1px solid #ffffff30;border-radius:0 0 10px 10px;box-shadow:0 8px 24px #0003}
+.site-nav .brand-submenu a{display:block;padding:11px 14px;white-space:nowrap;border-radius:5px}
+.site-nav .brand-submenu a:hover,.site-nav .brand-submenu a:focus-visible{background:#ffffff15;color:var(--yellow)}
+@media(max-width:720px){
+ .site-nav .brand-submenu{position:static;transform:none;min-width:0;box-shadow:none;border:0;border-left:2px solid var(--yellow);border-radius:0;padding:0 0 0 8px}
+ .site-nav .brand-submenu a{padding:8px 10px;min-height:40px}
+}
