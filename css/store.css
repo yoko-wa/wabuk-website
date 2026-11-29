@@ -6,7 +6,7 @@
   --store-muted: var(--muted);
   --store-line: var(--line);
   color: var(--black);
-  background: var(--store-paper);
+  background: var(--mayo);
 }
 
 .store-page .store-banner {
