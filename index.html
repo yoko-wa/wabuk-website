@@ -18,13 +18,13 @@
   <meta name="description" content="좋은 음식으로 일상에 작은 행복을 전하는 버거 브랜드 Wabuck.">
   <title>Wabuck | 공식 홈페이지</title>
   <link rel="icon" type="image/svg+xml" href="assets/Wabuck_Logo_V3_Symbol.svg">
-  <link rel="stylesheet" href="css/style.css?v=wabuck-v3">
+  <link rel="stylesheet" href="css/style.css?v=wabuck-color-v2">
   <script src="script.js?v=view-mode-1" defer></script>
 <style>
 #wabuk-mv-dialog{position:fixed;inset:0;margin:auto;width:min(960px,calc(100% - 28px),calc((100dvh - 28px)*16/9));max-width:calc(100% - 28px);max-height:calc(100% - 28px);padding:0;border:0;border-radius:12px;background:#000;overflow:hidden;box-shadow:0 20px 70px #0008}
 #wabuk-mv-dialog::backdrop{background:#000b}
 #wabuk-mv-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
-.mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#0009;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#0009;color:var(--light);font-size:26px;line-height:1;cursor:pointer}
 .mv-close:hover,.mv-close:focus-visible{background:#000d}
 </style>
   <style>
@@ -45,13 +45,13 @@
     .promotion-placeholder p{font-size:clamp(13px,calc(1.7 * var(--wabuk-vw, 1vw)),17px);color:var(--muted)}
     .promotion-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     .promotion-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:48px;height:48px;padding:0;display:grid;place-items:center;background:#FAFAFAE8;border:1px solid #18294230;color:var(--navy);border-radius:50%;cursor:pointer;box-shadow:0 2px 12px #0001}
-    .promotion-arrow:hover,.promotion-arrow:focus-visible{background:var(--navy);color:#fff}
+    .promotion-arrow:hover,.promotion-arrow:focus-visible{background:var(--navy);color:var(--light)}
     .promotion-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
     .promotion-prev{left:clamp(10px,calc(3 * var(--wabuk-vw, 1vw)),32px)}.promotion-next{right:clamp(10px,calc(3 * var(--wabuk-vw, 1vw)),32px)}
     .promotion-controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:3px 9px;background:#FAFAFAE8;border-radius:30px;z-index:2;box-shadow:0 2px 10px #0001}
     .promotion-dot,.promotion-pause{display:grid;place-items:center;width:32px;height:36px;padding:0;border:0;background:transparent;color:var(--navy);cursor:pointer;border-radius:50%}
     .promotion-dot::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:#18294255;transition:background .2s,transform .2s}
-    .promotion-dot[aria-current="true"]::before{background:#D6001C;transform:scale(1.35)}
+    .promotion-dot[aria-current="true"]::before{background:var(--red);transform:scale(1.35)}
     .promotion-pause{border-left:1px solid #18294220;border-radius:0}
     .promotion-pause svg{display:block;width:18px;height:18px;fill:currentColor;stroke:currentColor;stroke-width:.6}
     @media(max-width:720px){
@@ -93,7 +93,7 @@
   <style>
     .home-header {
       background: var(--red);
-      color: #000;
+      color: var(--light);
     }
 
     .home-header .logo {
