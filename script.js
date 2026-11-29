@@ -58,6 +58,32 @@
     desktop.addEventListener("change", updateLinks);
   }
 
+
+  function setupBrandMenu() {
+    const menu = document.querySelector(".brand-menu");
+    if (!menu) return;
+    const summary = menu.querySelector("summary");
+    const navToggle = document.querySelector(".nav-toggle");
+    document.addEventListener("click", (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener("click", (event) => {
+      if (event.target.closest("a[href]")) menu.open = false;
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && menu.open) {
+        event.preventDefault();
+        event.stopPropagation();
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    if (navToggle) navToggle.addEventListener("click", () => { menu.open = false; });
+    desktop.addEventListener("change", () => { menu.open = false; });
+  }
+
+  setupBrandMenu();
+
   setupMobileMenu();
   setupPageLinks();
 })();
