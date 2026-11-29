@@ -1,3 +1,6 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Nunito:ital,wght@1,900&display=swap");
+@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+
 @font-face {
   font-family: "WaBuk Sans";
   src: url("../assets/fonts/noto-kr-regular.woff") format("woff");
@@ -12,7 +15,10 @@
 }
 
 :root {
-  --brand-font: "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-logo: "Nunito", "Montserrat", sans-serif;
+  --font-en: "Montserrat", sans-serif;
+  --font-ko: "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --brand-font: "Montserrat", "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --navy: #112c59;
   --hero-navy: #14243c;
   --cream: #fff5e2;
@@ -46,6 +52,7 @@ body {
   background: var(--paper);
   color: var(--navy);
   font-family: var(--brand-font);
+  font-weight: 400;
   line-height: 1.65;
 }
 
@@ -166,7 +173,7 @@ button {
 .hero-product { margin: 0; text-align: right; }
 .hero-product img { width: 100%; height: auto; border-radius: 48% 48% 16px 16px; }
 .hero-product figcaption,.caption { margin-top: 8px; font-size: .875rem; }
-.page-label { font: italic 700 .9rem/2 var(--brand-font); letter-spacing: .12em; }
+.page-label { font: normal 800 .9rem/2 var(--brand-font); letter-spacing: .12em; }
 .site-header { background: #c81022; color: white; }
 .site-nav { font-size: .9rem; }
 .site-nav a:hover,.site-nav [aria-current="page"] { color: var(--yellow); }
@@ -493,9 +500,16 @@ html:where([data-view-mode="mobile"]) {
 
 
 
-/* Storefront typography: upright Korean copy and inclined Latin navigation. */
-h1, h2, h3 { font-weight: 700; }
-.site-nav { font-style: italic; font-weight: 700; letter-spacing: .025em; }
+/* WaBuk typography system */
+h1, h2, h3, h4, h5, h6 { font-family: var(--brand-font); font-weight: 900; font-style: normal; }
+:lang(en) { font-family: var(--font-en); }
+:is(h1,h2,h3,h4,h5,h6):lang(en), .page-label:lang(en), .type-heading-en { font-family: var(--font-en); font-weight: 800; font-style: normal; }
+.type-heading-ko { font-family: var(--font-ko); font-weight: 900; font-style: normal; }
+.type-body-en { font-family: var(--font-en); font-weight: 400; font-style: normal; }
+.type-body-ko { font-family: var(--font-ko); font-weight: 400; font-style: normal; }
+.site-nav { font-family: var(--font-en); font-style: normal; font-weight: 800; letter-spacing: .025em; }
+.type-brand-logo, .type-brand-symbol { font-family: var(--font-logo); font-weight: 900; font-style: italic; }
+.type-brand-burger { font-family: var(--font-en); font-weight: 700; font-style: normal; }
 
 /* BRAND submenu */
 .site-nav .brand-menu{position:relative;flex:0 0 auto}
