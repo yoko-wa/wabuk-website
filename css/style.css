@@ -1,5 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Nunito:ital,wght@1,900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap");
 @import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css");
+
+/* Brand display font: requires the original RC1 font file in assets/fonts. */
+@font-face {
+  font-family: "Wabuck Display RC";
+  src: local("Wabuck Display RC"), local("Wabuck Display RC1"), url("../assets/fonts/Wabuck_Display_RC1.ttf") format("truetype");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
 
 @font-face {
   font-family: "WaBuk Sans";
@@ -15,7 +24,7 @@
 }
 
 :root {
-  --font-logo: "Nunito", "Montserrat", sans-serif;
+  --font-logo: "Wabuck Display RC", "Montserrat", sans-serif;
   --font-en: "Montserrat", sans-serif;
   --font-ko: "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --brand-font: "Montserrat", "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
