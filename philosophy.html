@@ -6,8 +6,8 @@
   <meta name="description" content="품질, 사람에 대한 존중, 상생. 와벅이 한 끼를 준비하며 지키는 기준입니다.">
   <title>와벅의 철학 | WaBuk</title>
   <link rel="icon" href="assets/w-symbol.png">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=brand-menu-1">
+  <script src="script.js?v=brand-menu-1" defer></script>
 
   <link rel="stylesheet" href="css/philosophy.css">
 </head>
@@ -27,8 +27,13 @@
       <nav class="site-nav" id="main-nav" aria-label="주 메뉴">
         <a href="index.html#home" data-page="index.html">HOME</a>
         <a href="index.html#menu" data-page="menu.html">MENU</a>
-        <a href="index.html#brand" data-page="brand.html">BRAND</a>
-        <a href="index.html#philosophy" data-page="philosophy.html" aria-current="page">PHILOSOPHY</a>
+        <details class="brand-menu is-current">
+          <summary>BRAND</summary>
+          <div class="brand-submenu">
+            <a href="philosophy.html" aria-current="page">PHILOSOPHY</a>
+            <a href="brand.html">STORY</a>
+          </div>
+        </details>
         <a href="index.html#news" data-page="news.html">NEWS</a>
         <a href="index.html#store" data-page="store.html">STORE</a>
       </nav>
