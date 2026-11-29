@@ -41,6 +41,18 @@
 .mv-close:hover{background:#20202026}
 .mv-close:focus-visible{outline:2px solid var(--light);outline-offset:-4px}
 html[data-view-mode="mobile"] #wabuk-mv-dialog{width:min(452px,calc(100% - var(--mv-gap)),calc((100vh - var(--mv-gap) - var(--mv-top) - var(--mv-bottom))*16/9));width:min(452px,calc(100% - var(--mv-gap)),calc((100dvh - var(--mv-gap) - var(--mv-top) - var(--mv-bottom))*16/9))}
+
+/* Restore the original desktop popup and keep the slim colored frame on mobile. */
+@media (min-width: 721px) and (pointer: fine) {
+  html:not([data-view-mode="mobile"]) #wabuk-mv-dialog{--mv-top:0px;--mv-bottom:0px}
+  html:not([data-view-mode="mobile"]) .mv-topbar{padding:0;background:transparent}
+  html:not([data-view-mode="mobile"]) .mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:#0009;font-size:26px}
+  html:not([data-view-mode="mobile"]) .mv-close:is(:hover,:focus-visible){background:#000d}
+}
+html[data-view-mode="pc"] #wabuk-mv-dialog{--mv-top:0px;--mv-bottom:0px}
+html[data-view-mode="pc"] .mv-topbar{padding:0;background:transparent}
+html[data-view-mode="pc"] .mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:#0009;font-size:26px}
+html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
 </style>
   <style>
     /* HOME promotion carousel: edit the five .promotion-slide entries below. */
