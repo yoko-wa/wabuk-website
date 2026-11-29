@@ -90,6 +90,48 @@
   #wabuk-intro-loader.is-complete .gauge-color{animation:none;clip-path:inset(0 0 0 0)}
   @media(prefers-reduced-motion:reduce){#wabuk-intro-loader{transition:none}.wabuk-intro-gauge .gauge-color{animation:none;clip-path:inset(0 0 0 0)}}
 </style>
+  <style>
+    .home-header {
+      background: var(--red);
+      color: #000;
+    }
+
+    .home-header .logo {
+      padding: 8px 0;
+    }
+
+    .home-header .logo .logo-full {
+      display: block;
+      width: 160px;
+      height: auto;
+    }
+
+    @media (min-width: 1000px) {
+      :where(html:not([data-view-mode="mobile"])) .home-header .logo .logo-full {
+        width: 336px;
+      }
+    }
+
+    html[data-view-mode="pc"] .home-header .logo .logo-full {
+      width: 336px;
+    }
+
+    .home-header .site-nav,
+    .home-header .nav-toggle {
+      color: inherit;
+    }
+
+    .home-header .nav-toggle {
+      border-color: currentColor;
+    }
+
+    .home-header .site-nav > a:is(:hover, [aria-current="page"]),
+    .home-header .site-nav .brand-menu > summary:is(:hover, [aria-current="page"]),
+    .home-header .site-nav .brand-menu:is([open], .is-current) > summary {
+      color: inherit;
+      text-decoration-color: var(--yellow);
+    }
+  </style>
 </head>
 <body>
   <div id="wabuk-intro-loader" role="status" aria-label="홈페이지 로딩 중" hidden>
@@ -153,11 +195,10 @@
       window.wabukFinishIntro = finish;
     })();
   </script>
-  <header class="site-header">
+  <header class="site-header home-header">
     <div class="container header-inner">
       <a class="logo" href="#home" aria-label="Wabuck 홈">
-        <img class="logo-full" src="assets/Wabuck_Logo_V3_Primary.svg" alt="Wabuck BURGER" width="1494" height="538">
-        <img class="logo-symbol" src="assets/Wabuck_Logo_V3_Symbol.svg" alt="" width="300" height="300">
+        <img class="logo-full" src="assets/Wabuck_Logo_V3_Reverse.svg" alt="Wabuck BURGER" width="1494" height="538">
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false"
