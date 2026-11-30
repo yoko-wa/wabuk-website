@@ -208,7 +208,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
   </style>
   <style>
     /* Match the actual artwork proportions, including the extra-wide Christmas banner. */
-    #promotion-slider{--promotion-ratio:2.85;background:var(--mayo);border-bottom:3px solid var(--yellow)}
+    #promotion-slider{--promotion-ratio:2.4;background:var(--mayo);border-bottom:3px solid var(--yellow)}
     #promotion-slider .promotion-viewport{height:auto;min-height:0;max-height:none;aspect-ratio:var(--promotion-ratio);width:100%}
     #promotion-slider .promotion-track{height:100%;position:absolute;inset:0}
     #promotion-slider .promotion-slide{padding:0}
@@ -227,19 +227,27 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     #promotion-slider .promotion-pause svg{width:14px;height:14px}
   </style>
   <style>
-    /* Equal card heights on desktop only; keep the existing column widths. */
+    /* Fixed 12:5 artwork ratio; both desktop cards have one common height. */
+    #promotion-slider .promotion-viewport{aspect-ratio:12/5;height:auto}
+    #promotion-slider .promotion-slide .promotion-art{object-fit:contain}
     @media(min-width:721px){
       html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])){align-items:stretch}
       html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider{display:flex;flex-direction:column;min-height:0}
-      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-viewport{flex:1 1 0;min-height:0;height:auto;aspect-ratio:auto}
-      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-controls{flex:none}
-      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-slide.has-art::before{content:"";position:absolute;inset:-18px;background-image:var(--promotion-artwork);background-size:cover;background-position:center;filter:blur(16px);opacity:.85;pointer-events:none}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-viewport{flex:none;aspect-ratio:12/5;height:auto}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) .home-ad{display:flex;flex-direction:column;justify-content:space-between}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) .home-ad-label{padding:9px 14px 7px;line-height:1.2}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) .home-ad-caption{padding:8px 14px 10px}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) .home-ad-caption h2{font-size:clamp(14px,1.5vw,21px);line-height:1.2}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) .home-ad-caption p{margin-top:3px;line-height:1.2;font-size:.75rem}
     }
     html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])){align-items:stretch}
     html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider{display:flex;flex-direction:column;min-height:0}
-    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-viewport{flex:1 1 0;min-height:0;height:auto;aspect-ratio:auto}
-    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-controls{flex:none}
-    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-slide.has-art::before{content:"";position:absolute;inset:-18px;background-image:var(--promotion-artwork);background-size:cover;background-position:center;filter:blur(16px);opacity:.85;pointer-events:none}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-viewport{flex:none;aspect-ratio:12/5;height:auto}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) .home-ad{display:flex;flex-direction:column;justify-content:space-between}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) .home-ad-label{padding:9px 14px 7px;line-height:1.2}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) .home-ad-caption{padding:8px 14px 10px}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) .home-ad-caption h2{font-size:clamp(14px,1.5vw,21px);line-height:1.2}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) .home-ad-caption p{margin-top:3px;line-height:1.2;font-size:.75rem}
   </style>
 </head>
 <body>
@@ -402,25 +410,14 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       let touching = null;
       track.prepend(cloneSlide(slides[count-1]));
       track.append(cloneSlide(slides[0]));
-      // The viewport tracks the active image's intrinsic aspect ratio, without stretching or cropping.
-      function fitActiveArtwork() {
-        const img = slides[index].querySelector('.promotion-art');
-        const ratio = img && img.naturalWidth && img.naturalHeight
-          ? img.naturalWidth / img.naturalHeight
-          : 2.85;
-        root.style.setProperty('--promotion-ratio', String(ratio));
-      }
       // Reveal individual banners only after their files are successfully loaded.
       track.querySelectorAll('img.promotion-art[data-src]').forEach(img => {
         const slide = img.closest('.promotion-slide');
         img.addEventListener('load', () => {
           img.hidden = false;
-          slide.classList.add('has-art');
-          slide.style.setProperty('--promotion-artwork', 'url("' + img.dataset.src + '")');
           slide.querySelector('.promotion-placeholder').hidden = true;
           const notice = slide.querySelector('.promotion-disclosure');
           if (notice) notice.hidden = false;
-          fitActiveArtwork();
         }, {once:true});
         img.src = img.dataset.src;
       });
@@ -433,7 +430,6 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       }
       jump(position);
       function update() {
-        fitActiveArtwork();
         slides.forEach((slide,i) => {
           slide.inert = i !== index;
           if (i === index) slide.removeAttribute('aria-hidden');
