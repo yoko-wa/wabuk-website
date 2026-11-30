@@ -174,3 +174,53 @@
   }
 
 
+
+/* MENU category navigation */
+.menu-page .menu-category-bar {
+  padding-block: 22px 0;
+}
+.menu-page .menu-category-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1vw, 12px);
+  max-width: 720px;
+  margin-inline: auto;
+}
+.menu-page .menu-category-tabs button {
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 4px;
+  border: 1px solid var(--red);
+  border-radius: 10px;
+  background: var(--light);
+  color: var(--red);
+  font-family: var(--font-en);
+  font-size: clamp(11px, 2.4vw, 16px);
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.menu-page .menu-category-tabs button[aria-selected="true"] {
+  background: var(--red);
+  color: var(--light);
+}
+.menu-page .menu-category-tabs button[aria-selected="false"]:hover {
+  background: var(--mayo);
+}
+.menu-page .menu-category-tabs button:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 3px;
+}
+.menu-page .menu-category-panel {
+  min-height: 250px;
+}
+.menu-page .menu-category-panel[hidden] {
+  display: none !important;
+}
+.menu-page .menu-category-empty {
+  padding: 40px 16px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--mayo);
+  border-radius: 18px;
+}
