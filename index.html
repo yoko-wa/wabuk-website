@@ -226,6 +226,21 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     #promotion-slider .promotion-dot,#promotion-slider .promotion-pause{width:28px;height:28px}
     #promotion-slider .promotion-pause svg{width:14px;height:14px}
   </style>
+  <style>
+    /* Equal card heights on desktop only; keep the existing column widths. */
+    @media(min-width:721px){
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])){align-items:stretch}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider{display:flex;flex-direction:column;min-height:0}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-viewport{flex:1 1 0;min-height:0;height:auto;aspect-ratio:auto}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-controls{flex:none}
+      html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-slide.has-art::before{content:"";position:absolute;inset:-18px;background-image:var(--promotion-artwork);background-size:cover;background-position:center;filter:blur(16px);opacity:.85;pointer-events:none}
+    }
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])){align-items:stretch}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider{display:flex;flex-direction:column;min-height:0}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-viewport{flex:1 1 0;min-height:0;height:auto;aspect-ratio:auto}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-controls{flex:none}
+    html[data-view-mode="pc"] .home-featured:has(.home-ad:not([hidden])) #promotion-slider .promotion-slide.has-art::before{content:"";position:absolute;inset:-18px;background-image:var(--promotion-artwork);background-size:cover;background-position:center;filter:blur(16px);opacity:.85;pointer-events:none}
+  </style>
 </head>
 <body>
   <div id="wabuk-intro-loader" role="status" aria-label="홈페이지 로딩 중" hidden>
@@ -400,6 +415,8 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
         const slide = img.closest('.promotion-slide');
         img.addEventListener('load', () => {
           img.hidden = false;
+          slide.classList.add('has-art');
+          slide.style.setProperty('--promotion-artwork', 'url("' + img.dataset.src + '")');
           slide.querySelector('.promotion-placeholder').hidden = true;
           const notice = slide.querySelector('.promotion-disclosure');
           if (notice) notice.hidden = false;
