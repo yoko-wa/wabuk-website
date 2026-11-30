@@ -254,6 +254,20 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     html[data-view-mode="pc"] .home-featured .home-ad-caption{flex:none;padding:8px 14px 10px}
     html[data-view-mode="pc"] .home-featured .home-ad-caption h2{font-size:clamp(14px,1.5vw,21px);line-height:1.2}
   </style>
+  <style>
+    /* Equal commercial frame bars on every viewport. */
+    #home-ad { --home-ad-bar-height: 32px; }
+    #home-ad .home-ad-label,
+    #home-ad .home-ad-caption {
+      box-sizing: border-box;
+      height: var(--home-ad-bar-height);
+      min-height: var(--home-ad-bar-height);
+      flex: 0 0 var(--home-ad-bar-height);
+      padding: 0 14px;
+    }
+    #home-ad .home-ad-label { display: flex; align-items: center; line-height: 1.2; }
+    #home-ad .home-ad-caption { padding: 0; }
+  </style>
 </head>
 <body>
   <div id="wabuk-intro-loader" role="status" aria-label="홈페이지 로딩 중" hidden>
@@ -508,7 +522,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     })();
     </script>
 
-    <aside class="home-ad" id="home-ad" aria-labelledby="home-ad-title" hidden>
+    <aside class="home-ad" id="home-ad" aria-label="와벅 브랜드 광고" hidden>
       <div class="home-ad-label" lang="en">WABUCK FILM</div>
       <div class="home-ad-player">
         <video id="home-ad-video" autoplay loop muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-label="와벅 브랜드 광고"></video>
@@ -522,9 +536,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
           <output id="home-ad-volume-value" for="home-ad-volume" aria-hidden="true">0%</output>
         </div>
       </div>
-      <div class="home-ad-caption">
-        <h2 id="home-ad-title">한입에 담긴 작은 행복</h2>
-      </div>
+      <div class="home-ad-caption" aria-hidden="true"></div>
     </aside>
     </div>
     <script>
