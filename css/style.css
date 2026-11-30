@@ -613,8 +613,27 @@ html[data-view-mode="mobile"] { scroll-padding-top: 62px; }
 .site-header .site-nav .brand-submenu a[aria-current="page"] { color: var(--light); }
 .site-header .site-nav .brand-submenu a:is(:hover, :focus-visible) { color: var(--black); text-decoration-color: var(--black); }
 .site-header .site-nav a:focus-visible, .site-header .nav-toggle:focus-visible, .site-header summary:focus-visible { outline-color: currentColor; }
+/* Shared subpage design: red navigation, Mayo page heading, Light content. */
+body :is(.menu-page, .brand-page, .philosophy-page, .news-page, .store-page) {
+  background: var(--light);
+}
 body .menu-page .menu-banner,
 body .brand-page .brand-banner,
 body .philosophy-page .philosophy-banner,
 body .news-page .news-banner,
-body .store-page .store-banner { background: var(--red); color: var(--light); }
+body .store-page .store-banner {
+  background: var(--mayo);
+  color: var(--black);
+  text-align: center;
+}
+body :is(.menu-page .menu-banner, .brand-page .brand-banner, .philosophy-page .philosophy-banner, .news-page .news-banner, .store-page .store-banner) h1::after {
+  width: 44px;
+  height: 4px;
+  margin-inline: auto;
+  background: var(--red);
+}
+body :is(.menu-page .menu-banner, .brand-page .brand-banner, .philosophy-page .philosophy-banner, .news-page .news-banner, .store-page .store-banner) p {
+  color: var(--black);
+  margin-inline: auto;
+}
+body .brand-page .brand-story { background: var(--light); }
