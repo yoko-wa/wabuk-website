@@ -625,6 +625,7 @@ body .store-page .store-banner {
   background: var(--mayo);
   color: var(--black);
   text-align: center;
+  border-bottom: 2px solid var(--cheese);
 }
 body :is(.menu-page .menu-banner, .brand-page .brand-banner, .philosophy-page .philosophy-banner, .news-page .news-banner, .store-page .store-banner) h1::after {
   width: 44px;
