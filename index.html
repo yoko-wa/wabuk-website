@@ -169,6 +169,12 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     .home-ad{min-width:0;overflow:hidden;border-radius:var(--radius,20px);background:var(--navy);color:var(--light);box-shadow:0 5px 18px #18294214}
     .home-ad-label{padding:15px 18px 12px;font-family:var(--font-en);font-size:.72rem;font-weight:800;letter-spacing:.15em;color:var(--yellow)}
     .home-ad video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--black);object-fit:contain}
+    .home-ad-player{position:relative;isolation:isolate}
+    .home-ad-player video{pointer-events:none}
+    .home-ad-sound{position:absolute;z-index:1;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #FAFAFA60;border-radius:50%;padding:0;background:#182942DB;color:var(--light);cursor:pointer;box-shadow:0 2px 8px #0003;touch-action:manipulation}
+    .home-ad-sound svg{width:22px;height:22px}
+    .home-ad-sound:hover,.home-ad-sound[aria-pressed="true"]{background:var(--navy);color:var(--yellow)}
+    .home-ad-sound:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
     .home-ad-caption{padding:16px 18px 19px}
     .home-ad-caption h2{margin:0;font-size:clamp(17px,1.7vw,22px);line-height:1.35;letter-spacing:-.04em;font-weight:900;color:var(--light)}
     .home-ad-caption p{margin:5px 0 0;font-size:.82rem;color:var(--mayo)}
@@ -442,7 +448,16 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
 
     <aside class="home-ad" id="home-ad" aria-labelledby="home-ad-title" hidden>
       <div class="home-ad-label" lang="en">WABUCK FILM</div>
-      <video id="home-ad-video" controls playsinline preload="metadata" aria-label="와벅 브랜드 광고"></video>
+      <div class="home-ad-player">
+        <video id="home-ad-video" autoplay loop muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-label="와벅 브랜드 광고"></video>
+        <button class="home-ad-sound" id="home-ad-sound" type="button" aria-label="광고 소리 켜기" title="광고 소리 켜기" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
+            <g class="sound-off"><path d="m16 9 6 6m0-6-6 6"/></g>
+            <g class="sound-on" hidden><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></g>
+          </svg>
+        </button>
+      </div>
       <div class="home-ad-caption">
         <h2 id="home-ad-title">한입에 담긴 작은 행복</h2>
         <p>와벅 브랜드 광고</p>
@@ -454,12 +469,53 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       const card = document.getElementById('home-ad');
       const video = document.getElementById('home-ad-video');
       const src = 'assets/wabuck-home-ad.mp4';
+      const sound = document.getElementById('home-ad-sound');
+      let introReady = false;
+      let mediaReady = false;
+      video.muted = true;
+      function updateSound() {
+        const on = !video.muted;
+        const label = on ? '광고 소리 끄기' : '광고 소리 켜기';
+        sound.setAttribute('aria-pressed', String(on));
+        sound.setAttribute('aria-label', label);
+        sound.title = label;
+        sound.querySelector('.sound-on').toggleAttribute('hidden', !on);
+        sound.querySelector('.sound-off').toggleAttribute('hidden', on);
+      }
+      function syncPlayback() {
+        if (!mediaReady || !introReady || document.hidden || document.getElementById('wabuk-mv-dialog')?.open) {
+          video.pause();
+          return;
+        }
+        video.play().catch(() => {});
+      }
+      sound.addEventListener('click', () => {
+        video.muted = !video.muted;
+        updateSound();
+        syncPlayback();
+      });
+      video.addEventListener('volumechange', updateSound);
+      document.addEventListener('visibilitychange', syncPlayback);
+      function attachDialog() {
+        document.getElementById('wabuk-mv-dialog')?.addEventListener('close', syncPlayback);
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachDialog, {once:true});
+      else attachDialog();
+      Promise.resolve(window.wabukIntroReady).then(() => {
+        introReady = true;
+        syncPlayback();
+      });
+      updateSound();
       // Show the card only when the commercial exists, so an absent asset never leaves a broken player.
       video.addEventListener('error', () => { card.hidden = true; });
       fetch(src, {method:'HEAD', cache:'no-cache'}).then(response => {
         if (!response.ok || !(response.headers.get('content-type') || '').toLowerCase().startsWith('video/')) return;
+        // Delay playback until the intro popup has closed; do not start two films together.
+        video.autoplay = false;
         video.src = src;
         card.hidden = false;
+        mediaReady = true;
+        syncPlayback();
       }).catch(() => {});
     })();
     </script>
