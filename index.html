@@ -160,6 +160,30 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       text-decoration-color: var(--yellow);
     }
   </style>
+  <style>
+    /* Home promotion and optional compact brand commercial. */
+    .home-featured{width:min(calc(100% - 48px),var(--width));margin:clamp(16px,2.5vw,32px) auto 0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
+    .home-featured .promotion-slider{border-radius:var(--radius,20px);isolation:isolate;min-width:0;box-shadow:0 5px 18px #18294214}
+    .home-featured:has(.home-ad:not([hidden])){grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
+    .home-featured:has(.home-ad:not([hidden])) .promotion-viewport{height:clamp(310px,32vw,410px)}
+    .home-ad{min-width:0;overflow:hidden;border-radius:var(--radius,20px);background:var(--navy);color:var(--light);box-shadow:0 5px 18px #18294214}
+    .home-ad-label{padding:15px 18px 12px;font-family:var(--font-en);font-size:.72rem;font-weight:800;letter-spacing:.15em;color:var(--yellow)}
+    .home-ad video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--black);object-fit:contain}
+    .home-ad-caption{padding:16px 18px 19px}
+    .home-ad-caption h2{margin:0;font-size:clamp(17px,1.7vw,22px);line-height:1.35;letter-spacing:-.04em;font-weight:900;color:var(--light)}
+    .home-ad-caption p{margin:5px 0 0;font-size:.82rem;color:var(--mayo)}
+    @media(max-width:720px){
+      :where(html:not([data-view-mode="pc"])) .home-featured{width:calc(100% - 28px);gap:14px;margin-top:14px}
+      :where(html:not([data-view-mode="pc"])) .home-featured:has(.home-ad:not([hidden])){grid-template-columns:minmax(0,1fr)}
+      :where(html:not([data-view-mode="pc"])) .home-featured:has(.home-ad:not([hidden])) .promotion-viewport{height:clamp(260px,calc(72 * var(--wabuk-vw,1vw)),390px)}
+      :where(html:not([data-view-mode="pc"])) .home-featured :is(.promotion-slider,.home-ad){border-radius:14px}
+    }
+    html[data-view-mode="mobile"] .home-featured{width:calc(100% - 28px);gap:14px;margin-top:14px}
+    html[data-view-mode="mobile"] .home-featured:has(.home-ad:not([hidden])){grid-template-columns:minmax(0,1fr)}
+    html[data-view-mode="mobile"] .home-featured:has(.home-ad:not([hidden])) .promotion-viewport{height:clamp(260px,calc(72 * var(--wabuk-vw,1vw)),390px)}
+    html[data-view-mode="mobile"] .home-featured :is(.promotion-slider,.home-ad){border-radius:14px}
+    html[data-view-mode="pc"] .home-featured{width:min(calc(100% - 48px),var(--width))}
+  </style>
 </head>
 <body>
   <div id="wabuk-intro-loader" role="status" aria-label="홈페이지 로딩 중" hidden>
@@ -251,6 +275,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
   </header>
 
   <main id="home">
+    <div class="home-featured">
     <!-- HOME 프로모션 배너 -->
     <section id="promotion-slider" class="promotion-slider" aria-label="와벅 프로모션" aria-roledescription="캐러셀">
       <div class="promotion-viewport">
@@ -412,6 +437,30 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       motion.addEventListener('change',()=>{paused=motion.matches;updatePause();schedule();});
       [prev,next,root.querySelector('.promotion-controls')].forEach(el=>el.hidden=false);
       update();updatePause();schedule();
+    })();
+    </script>
+
+    <aside class="home-ad" id="home-ad" aria-labelledby="home-ad-title" hidden>
+      <div class="home-ad-label" lang="en">WABUCK FILM</div>
+      <video id="home-ad-video" controls playsinline preload="metadata" aria-label="와벅 브랜드 광고"></video>
+      <div class="home-ad-caption">
+        <h2 id="home-ad-title">한입에 담긴 작은 행복</h2>
+        <p>와벅 브랜드 광고</p>
+      </div>
+    </aside>
+    </div>
+    <script>
+    (() => {
+      const card = document.getElementById('home-ad');
+      const video = document.getElementById('home-ad-video');
+      const src = 'assets/wabuck-home-ad.mp4';
+      // Show the card only when the commercial exists, so an absent asset never leaves a broken player.
+      video.addEventListener('error', () => { card.hidden = true; });
+      fetch(src, {method:'HEAD', cache:'no-cache'}).then(response => {
+        if (!response.ok || !/^video\\//i.test(response.headers.get('content-type') || '')) return;
+        video.src = src;
+        card.hidden = false;
+      }).catch(() => {});
     })();
     </script>
 
