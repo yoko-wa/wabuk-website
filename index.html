@@ -457,7 +457,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       // Show the card only when the commercial exists, so an absent asset never leaves a broken player.
       video.addEventListener('error', () => { card.hidden = true; });
       fetch(src, {method:'HEAD', cache:'no-cache'}).then(response => {
-        if (!response.ok || !/^video\\//i.test(response.headers.get('content-type') || '')) return;
+        if (!response.ok || !(response.headers.get('content-type') || '').toLowerCase().startsWith('video/')) return;
         video.src = src;
         card.hidden = false;
       }).catch(() => {});
