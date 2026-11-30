@@ -171,10 +171,15 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     .home-ad video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--black);object-fit:contain}
     .home-ad-player{position:relative;isolation:isolate}
     .home-ad-player video{pointer-events:none}
-    .home-ad-sound{position:absolute;z-index:1;right:10px;bottom:10px;width:44px;height:44px;display:grid;place-items:center;border:1px solid #FAFAFA60;border-radius:50%;padding:0;background:#182942DB;color:var(--light);cursor:pointer;box-shadow:0 2px 8px #0003;touch-action:manipulation}
-    .home-ad-sound svg{width:22px;height:22px}
-    .home-ad-sound:hover,.home-ad-sound[aria-pressed="true"]{background:var(--navy);color:var(--yellow)}
-    .home-ad-sound:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+    .home-ad-volume{position:absolute;z-index:1;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;width:min(158px,calc(100% - 20px));height:40px;padding:0 12px;border:1px solid #FAFAFA45;border-radius:24px;background:#182942DB;color:var(--light);box-shadow:0 2px 8px #0003}
+    .home-ad-volume svg{width:19px;height:19px;flex:none}
+    .home-ad-volume input{appearance:none;-webkit-appearance:none;flex:1;min-width:0;width:100%;height:36px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;--volume:0%}
+    .home-ad-volume input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--cheese) 0%,var(--cheese) var(--volume),#FAFAFA66 var(--volume),#FAFAFA66 100%)}
+    .home-ad-volume input::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--cheese) 0%,var(--cheese) var(--volume),#FAFAFA66 var(--volume),#FAFAFA66 100%)}
+    .home-ad-volume input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:0;border-radius:50%;margin-top:-4.5px;background:var(--cheese);box-shadow:0 1px 4px #0005}
+    .home-ad-volume input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--cheese)}
+    .home-ad-volume input:focus-visible{outline:2px solid var(--cheese);outline-offset:2px;border-radius:6px}
+    .home-ad-volume output{font-size:.68rem;font-weight:700;font-variant-numeric:tabular-nums;min-width:30px;text-align:right}
     .home-ad-caption{padding:16px 18px 19px}
     .home-ad-caption h2{margin:0;font-size:clamp(17px,1.7vw,22px);line-height:1.35;letter-spacing:-.04em;font-weight:900;color:var(--light)}
     .home-ad-caption p{margin:5px 0 0;font-size:.82rem;color:var(--mayo)}
@@ -450,13 +455,15 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       <div class="home-ad-label" lang="en">WABUCK FILM</div>
       <div class="home-ad-player">
         <video id="home-ad-video" autoplay loop muted playsinline preload="metadata" disablepictureinpicture disableremoteplayback aria-label="와벅 브랜드 광고"></video>
-        <button class="home-ad-sound" id="home-ad-sound" type="button" aria-label="광고 소리 켜기" title="광고 소리 켜기" aria-pressed="false">
+        <div class="home-ad-volume">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
             <g class="sound-off"><path d="m16 9 6 6m0-6-6 6"/></g>
             <g class="sound-on" hidden><path d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></g>
           </svg>
-        </button>
+          <input id="home-ad-volume" type="range" min="0" max="100" step="1" value="0" aria-label="광고 소리 볼륨" aria-valuetext="음소거">
+          <output id="home-ad-volume-value" for="home-ad-volume" aria-hidden="true">0%</output>
+        </div>
       </div>
       <div class="home-ad-caption">
         <h2 id="home-ad-title">한입에 담긴 작은 행복</h2>
@@ -469,18 +476,31 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       const card = document.getElementById('home-ad');
       const video = document.getElementById('home-ad-video');
       const src = 'assets/wabuck-home-ad.mp4';
-      const sound = document.getElementById('home-ad-sound');
+      const volume = document.getElementById('home-ad-volume');
+      const volumeValue = document.getElementById('home-ad-volume-value');
+      const volumeControl = volume.closest('.home-ad-volume');
       let introReady = false;
       let mediaReady = false;
       video.muted = true;
+      let canAdjustVolume = false;
+      try {
+        video.volume = 0.5;
+        canAdjustVolume = Math.abs(video.volume - 0.5) < 0.01;
+        if (canAdjustVolume) video.volume = 0;
+      } catch (_) {}
+      if (!canAdjustVolume) {
+        volume.step = '100';
+        volume.title = '이 기기에서는 미디어 볼륨을 기기 자체의 음량 버튼으로 조절하세요.';
+        volume.setAttribute('aria-label','광고 소리 켜기 또는 음소거 (음량은 기기에서 조절)');
+      }
       function updateSound() {
-        const on = !video.muted;
-        const label = on ? '광고 소리 끄기' : '광고 소리 켜기';
-        sound.setAttribute('aria-pressed', String(on));
-        sound.setAttribute('aria-label', label);
-        sound.title = label;
-        sound.querySelector('.sound-on').toggleAttribute('hidden', !on);
-        sound.querySelector('.sound-off').toggleAttribute('hidden', on);
+        const level = video.muted ? 0 : canAdjustVolume ? Math.round(video.volume * 100) : 100;
+        volume.value = String(level);
+        volume.style.setProperty('--volume', level + '%');
+        volumeValue.textContent = level + '%';
+        volume.setAttribute('aria-valuetext', level === 0 ? '음소거' : canAdjustVolume ? level + '%' : '소리 켜짐, 기기에서 음량 조절');
+        volumeControl.querySelector('.sound-on').toggleAttribute('hidden', level === 0);
+        volumeControl.querySelector('.sound-off').toggleAttribute('hidden', level > 0);
       }
       function syncPlayback() {
         if (!mediaReady || !introReady || document.hidden || document.getElementById('wabuk-mv-dialog')?.open) {
@@ -489,8 +509,10 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
         }
         video.play().catch(() => {});
       }
-      sound.addEventListener('click', () => {
-        video.muted = !video.muted;
+      volume.addEventListener('input', () => {
+        const level = Number(volume.value);
+        if (canAdjustVolume) video.volume = level / 100;
+        video.muted = level === 0;
         updateSound();
         syncPlayback();
       });
