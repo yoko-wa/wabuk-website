@@ -44,14 +44,15 @@
 
 .menu-page .burger-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
 .menu-page .burger-card {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
   overflow: hidden;
   border: 1px solid var(--menu-line);
   border-radius: 22px;
@@ -69,9 +70,9 @@
 .menu-page .burger-photo {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 170px;
-  aspect-ratio: 1 / 1;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   background: var(--menu-cream);
 }
@@ -114,7 +115,7 @@
 :where(html:not([data-view-mode="pc"])) .menu-page .burger-photo {
     height: auto;
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
   }
 
 
@@ -128,7 +129,7 @@
 :where(html[data-view-mode="mobile"]) .menu-page .burger-photo {
     height: auto;
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
   }
 
 
