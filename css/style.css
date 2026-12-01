@@ -584,9 +584,9 @@ body { color: var(--black); background: var(--mayo); }
 .button { background: var(--yellow); color: var(--black); }
 .button:hover { background: var(--black); color: var(--light); }
 .site-footer { background: var(--navy); color: var(--light); }
-.site-footer .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.site-footer .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; }
 .footer-brand .footer-logo { display: none; }
-.footer-brand .footer-symbol { display: block; width: 64px; height: 64px; margin: 16px; }
+.footer-brand .footer-symbol { display: block; width: 64px; height: 64px; margin: 16px 0; }
 .site-footer .footer-brand + small { display: block; margin-top: 12px; }
 html { scroll-padding-top: 104px; }
 @media (min-width: 1000px) {
@@ -594,14 +594,14 @@ html { scroll-padding-top: 104px; }
   :where(html:not([data-view-mode="mobile"])) .logo { padding: 5px 0; }
   :where(html:not([data-view-mode="mobile"])) .logo .logo-full { display: block; width: 224px; height: auto; }
   :where(html:not([data-view-mode="mobile"])) .logo .logo-symbol { display: none; }
-  :where(html:not([data-view-mode="mobile"])) .footer-brand .footer-logo { display: block; width: 300px; height: auto; margin: 24px 24px 16px; }
+  :where(html:not([data-view-mode="mobile"])) .footer-brand .footer-logo { display: block; width: 300px; height: auto; margin: 24px 0 16px -6px; }
   :where(html:not([data-view-mode="mobile"])) .footer-brand .footer-symbol { display: none; }
 }
 html[data-view-mode="pc"] .header-inner { min-height: 95px; }
 html[data-view-mode="pc"] .logo { padding: 5px 0; }
 html[data-view-mode="pc"] .logo .logo-full { display: block; width: 224px; height: auto; }
 html[data-view-mode="pc"] .logo .logo-symbol { display: none; }
-html[data-view-mode="pc"] .footer-brand .footer-logo { display: block; width: 300px; height: auto; margin: 24px 24px 16px; }
+html[data-view-mode="pc"] .footer-brand .footer-logo { display: block; width: 300px; height: auto; margin: 24px 0 16px -6px; }
 html[data-view-mode="pc"] .footer-brand .footer-symbol { display: none; }
 @media (max-width: 720px) {
   html:where(:not([data-view-mode="pc"])) { scroll-padding-top: 62px; }
