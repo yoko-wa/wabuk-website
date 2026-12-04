@@ -276,7 +276,7 @@
   }
 }
 
-#about-details { padding-block: 0; }
+#about-details { padding-block: clamp(24px, 4vw, 56px); }
 
 #about-details .brand-about-copy {
   align-self: center;
