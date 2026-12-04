@@ -262,3 +262,16 @@
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero-inner { padding-block:34px 42px; }
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero-copy { max-width:none; }
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero h1 { font-size:clamp(29px,7vw,42px); }
+
+/* Fade only the outer edge of the Our Story illustration. */
+#about-details .brand-about-copy + img {
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+              linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+@media (min-width: 901px) {
+  html:not([data-view-mode="mobile"]) #about-details .brand-about-copy + img {
+    transform: translateX(-16px);
+  }
+}
