@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-four-sections-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-emotional-hero-1">
 </head>
 <body>
   <header class="site-header">
@@ -53,13 +53,21 @@
   </header>
 
     <main class="brand-page">
-    <div class="brand-banner">
-      <div class="container">
-        <p lang="en" class="page-label">BRAND</p>
-        <h1>와벅 소개</h1>
-        <p>좋은 음식으로 일상에 작은 행복을.</p>
+    <section id="about" class="brand-hero" aria-labelledby="brand-hero-title">
+      <figure class="brand-hero-photo">
+        <img src="assets/store.webp" width="1448" height="1086" alt="따뜻한 조명이 비치는 와벅 매장 외관 디자인 시안" fetchpriority="high" decoding="async">
+        <figcaption>매장 디자인 시안</figcaption>
+      </figure>
+      <div class="container brand-hero-inner">
+        <div class="brand-hero-copy">
+          <p class="brand-hero-label" lang="en">ABOUT WABUCK</p>
+          <h1 id="brand-hero-title">모두가 함께 즐기는 버거,<br>와벅.</h1>
+          <div class="brand-hero-rule" aria-hidden="true"></div>
+          <p class="brand-hero-mission">좋은 음식으로 일상에 작은 행복을.</p>
+          <p class="brand-hero-description">특별한 날에도, 평범한 일상에도<br>문득 생각나는 한 끼가 되고 싶습니다.</p>
+        </div>
       </div>
-    </div>
+    </section>
 
     <nav class="brand-section-nav" aria-label="브랜드 페이지 목차">
       <div class="container brand-section-links">
@@ -70,19 +78,19 @@
       </div>
     </nav>
 
-    <section id="about" class="brand-story brand-section" aria-labelledby="brand-story-title">
+    <section id="about-details" class="brand-story brand-section" aria-labelledby="brand-story-title">
       <div class="container brand-story-layout">
-        <div>
-          <p class="brand-eyebrow" lang="en">01 — ABOUT WABUCK</p>
-          <h2 id="brand-story-title">모두가 함께 즐기는 버거, 와벅.</h2>
-          <p class="brand-text">와벅은 특별한 날에도, 평범한 일상에도 언제든 찾을 수 있는 버거 브랜드를 지향합니다.</p>
-          <p class="brand-text">합리적인 가격과 좋은 품질을 바탕으로 누구나 부담 없이 즐길 수 있는 한 끼를 만들어갑니다.</p>
+        <div class="brand-about-copy">
+          <p class="brand-eyebrow" lang="en">01 — OUR STORY</p>
+          <h2 id="brand-story-title">평범한 하루,<br>기다려지는 한 끼.</h2>
           <p class="brand-quote">“오늘 일 끝나면 그 버거 먹어야지.”</p>
-          <p class="brand-text">아침에 문득 생각나고, 하루를 마칠 때까지 기다려지는 한 끼. 와벅은 맛있는 버거가 평범한 하루에 그런 작은 즐거움이 될 수 있다고 생각합니다.</p>
+          <p class="brand-text">아침에 문득 생각나고, 하루를 마칠 때까지 기다려지는 한 끼. 와벅은 맛있는 음식이 주는 작은 행복이 하루를 조금 더 따뜻하게 만든다고 믿습니다.</p>
+          <p class="brand-text">합리적인 가격과 좋은 품질을 바탕으로, 누구나 부담 없이 즐길 수 있는 버거를 만들어갑니다.</p>
           <a class="button" href="menu.html">와벅 메뉴 보기</a>
         </div>
-        <figure class="brand-art">
-          <img src="assets/brand-story.webp" alt="와벅 브랜드 캐릭터" loading="lazy" decoding="async">
+        <figure class="brand-art brand-about-art">
+          <img src="assets/bacon-jam-burger.webp" width="475" height="380" alt="베이컨과 치즈가 들어간 와벅 버거 제품 시안" loading="lazy" decoding="async">
+          <figcaption>제품 이미지 시안</figcaption>
         </figure>
       </div>
     </section>
