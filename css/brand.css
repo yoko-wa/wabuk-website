@@ -275,3 +275,29 @@
     transform: translateX(-16px);
   }
 }
+
+#about-details .brand-about-copy {
+  align-self: center;
+  width: 100%;
+  max-width: 32rem;
+}
+
+#about-details .brand-eyebrow { margin-bottom: 8px; }
+#brand-story-title {
+  margin: 0;
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+#about-details .brand-quote {
+  margin: 16px 0;
+  padding-inline-start: 12px;
+  font-size: clamp(18px, 1.5vw, 21px);
+}
+#about-details .brand-text {
+  max-width: none;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+#about-details .brand-text + .brand-text { margin-top: 8px; }
