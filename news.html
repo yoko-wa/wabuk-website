@@ -21,7 +21,8 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/news.css?v=wabuck-bi-v3">
+  <link rel="stylesheet" href="css/news.css?v=news-grid-1">
+  <script src="js/news.js?v=1" defer></script>
 </head>
 
 <body>
@@ -65,41 +66,60 @@
     </div>
 
     <section class="container news-list" aria-label="소식 목록">
-      <article class="news-story news-story--featured">
-        <img class="news-photo" src="assets/store.webp"
-             alt="와벅 간판이 있는 매장 외관 콘셉트">
-        <div class="news-copy">
-          <h2>와벅의 첫 매장</h2>
-          <p>와벅의 첫 번째 매장을 준비하고 있습니다. 매장 위치와 오픈 일정은 확정되는 대로 안내하겠습니다.</p>
-          <a class="news-link" href="store.html">
-            매장 안내 보기 <span aria-hidden="true">→</span>
+      <div class="news-filters" role="group" aria-label="소식 및 이벤트 상태" hidden>
+        <button type="button" data-news-filter="all" aria-pressed="true" aria-controls="news-grid">전체</button>
+        <button type="button" data-news-filter="active" aria-pressed="false" aria-controls="news-grid">진행 중</button>
+        <button type="button" data-news-filter="ended" aria-pressed="false" aria-controls="news-grid">종료</button>
+      </div>
+      <p class="news-count" id="news-count" role="status" aria-live="polite">총 <strong>3</strong>건</p>
+      <div class="news-grid" id="news-grid">
+        <article class="news-story" data-news-status="general">
+          <a class="news-card" href="store.html" aria-label="와벅의 첫 매장 — 매장 안내 보기">
+            <div class="news-media">
+              <img class="news-photo" src="assets/store.webp" alt="와벅 매장 외관 디자인 시안" decoding="async">
+              <span class="news-image-label">매장 디자인 시안</span>
+            </div>
+            <div class="news-copy">
+              <span class="news-tag news-tag--preparing">준비 중</span>
+              <h2>와벅의 첫 매장</h2>
+              <p>와벅의 첫 번째 매장을 준비하고 있습니다. 매장 위치와 오픈 일정은 확정되는 대로 안내하겠습니다.</p>
+              <span class="news-link">매장 안내 보기 <span aria-hidden="true">→</span></span>
+            </div>
           </a>
-        </div>
-      </article>
+        </article>
 
-      <article class="news-story">
-        <img class="news-photo" src="assets/news-menu.webp"
-             alt="와벅 버거 메뉴 이미지" loading="lazy">
-        <div class="news-copy">
-          <h2>메뉴 이야기</h2>
-          <p>베이컨잼 벅과 케이준 치킨 벅, 와벅이 준비하고 있는 버거를 소개합니다.</p>
-          <a class="news-link" href="menu.html">
-            메뉴 보기 <span aria-hidden="true">→</span>
+        <article class="news-story" data-news-status="general">
+          <a class="news-card" href="menu.html" aria-label="메뉴 이야기 — 메뉴 보기">
+            <div class="news-media">
+              <img class="news-photo" src="assets/bacon-jam-burger.webp" alt="와벅 버거 제품 디자인 시안" loading="lazy" decoding="async">
+              <span class="news-image-label">제품 이미지 시안</span>
+            </div>
+            <div class="news-copy">
+              <span class="news-tag news-tag--preparing">준비 중</span>
+              <h2>메뉴 이야기</h2>
+              <p>베이컨잼 벅과 케이준 치킨 벅, 와벅이 준비하고 있는 버거를 소개합니다.</p>
+              <span class="news-link">메뉴 보기 <span aria-hidden="true">→</span></span>
+            </div>
           </a>
-        </div>
-      </article>
+        </article>
 
-      <article class="news-story">
-        <img class="news-photo" src="assets/brand-story.webp"
-             alt="와벅 브랜드 이미지" loading="lazy">
-        <div class="news-copy">
-          <h2>와벅이 추구하는 가치</h2>
-          <p>맛있는 한 끼가 평범한 하루에 작은 기쁨이 되기를 바랍니다.</p>
-          <a class="news-link" href="philosophy.html">
-            브랜드 철학 보기 <span aria-hidden="true">→</span>
+        <article class="news-story" data-news-status="general">
+          <a class="news-card" href="brand.html#philosophy" aria-label="와벅이 추구하는 가치 — 브랜드 철학 보기">
+            <div class="news-media">
+              <img class="news-photo" src="assets/brand-story.webp" alt="와벅 브랜드 캐릭터" loading="lazy" decoding="async">
+            </div>
+            <div class="news-copy">
+              <span class="news-tag">브랜드 소식</span>
+              <h2>와벅이 추구하는 가치</h2>
+              <p>맛있는 한 끼가 평범한 하루에 작은 기쁨이 되기를 바랍니다.</p>
+              <span class="news-link">브랜드 철학 보기 <span aria-hidden="true">→</span></span>
+            </div>
           </a>
-        </div>
-      </article>
+        </article>
+      </div>
+      <div class="news-empty" id="news-empty" hidden>
+        <p>등록된 이벤트가 없습니다.</p>
+      </div>
     </section>
   </main>
 
