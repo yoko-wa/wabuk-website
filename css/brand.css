@@ -46,7 +46,7 @@
 
 .brand-page .brand-story-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(28px, calc(6 * var(--wabuk-vw, 1vw)), 78px);
 }
@@ -264,15 +264,15 @@
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero h1 { font-size:clamp(29px,7vw,42px); }
 
 /* Fade only the outer edge of the Our Story illustration. */
-#about-details .brand-about-copy + img {
+#about-details .brand-story-layout > img {
   mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
               linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
   mask-composite: intersect;
 }
 
 @media (min-width: 901px) {
-  html:not([data-view-mode="mobile"]) #about-details .brand-about-copy + img {
-    transform: translateX(-16px);
+  html:not([data-view-mode="mobile"]) #about-details .brand-story-layout > img {
+    transform: translateX(16px);
   }
 }
 
