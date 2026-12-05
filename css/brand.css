@@ -303,3 +303,73 @@
   line-height: 1.7;
 }
 #about-details .brand-text + .brand-text { margin-top: 8px; }
+
+/* PHILOSOPHY — mirror the Our Story banner while keeping its image uncropped. */
+#philosophy { padding-block: clamp(24px, 4vw, 56px); }
+#philosophy .brand-philosophy-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+}
+#philosophy .brand-philosophy-copy {
+  align-self: center;
+  width: 100%;
+  max-width: 32rem;
+  justify-self: end;
+  text-align: right;
+}
+#philosophy .brand-eyebrow { margin-bottom: 8px; }
+#philosophy .brand-philosophy-copy .brand-rule { margin-inline: auto 0; }
+#philosophy .brand-philosophy-copy > p:not(.brand-eyebrow) {
+  margin: 12px 0 0 auto;
+  font-size: 16px;
+  line-height: 1.7;
+}
+#philosophy .brand-philosophy-image {
+  display: block;
+  width: 100%;
+  max-width: 525px;
+  aspect-ratio: 1264 / 843;
+  height: auto;
+  object-fit: contain;
+  justify-self: center;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+              linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+/* Apply the vertical fade to the visible image edges, including contain letterboxing. */
+#philosophy .brand-philosophy-image {
+  mask-size: 100% 100%, 100% 84%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+@media (min-width: 901px) {
+  html:not([data-view-mode="mobile"]) #philosophy .brand-philosophy-image {
+    transform: translateX(-16px);
+  }
+}
+@media (max-width: 720px) {
+  :where(html:not([data-view-mode="pc"])) #philosophy .brand-philosophy-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(html:not([data-view-mode="pc"])) #philosophy .brand-philosophy-copy {
+    justify-self: center;
+  }
+}
+:where(html[data-view-mode="mobile"]) #philosophy .brand-philosophy-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+:where(html[data-view-mode="mobile"]) #philosophy .brand-philosophy-copy {
+  justify-self: center;
+}
+/* Preserve the existing centered content if the new asset has not been uploaded. */
+#philosophy .brand-philosophy-image[hidden] { display: none; }
+#philosophy .brand-philosophy-layout:has(> img[hidden]) {
+  display: block;
+}
+#philosophy .brand-philosophy-layout:has(> img[hidden]) .brand-philosophy-copy {
+  max-width: none;
+  text-align: center;
+}
+#philosophy .brand-philosophy-layout:has(> img[hidden]) .brand-rule,
+#philosophy .brand-philosophy-layout:has(> img[hidden]) .brand-philosophy-copy > p:not(.brand-eyebrow) {
+  margin-inline: auto;
+}
