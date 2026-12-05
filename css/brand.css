@@ -174,7 +174,7 @@
 
 /* Brand overview: four sections, scoped to this page. */
 .brand-page .brand-section-nav { background: var(--light); border-bottom: 1px solid var(--line); }
-.brand-page .brand-section-links { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; }
+.brand-page .brand-section-links { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; }
 .brand-page .brand-section-links a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:70px; padding:10px 4px; text-align:center; text-decoration:none; color:var(--black); border-bottom:3px solid transparent; overflow-wrap:anywhere; }
 .brand-page .brand-section-links a span:lang(en) { font-size:clamp(.72rem,1.2vw,.88rem); font-weight:800; }
 .brand-page .brand-section-links a span:not(:lang(en)) { font-size:.9rem; }
@@ -429,3 +429,11 @@
 #mission .brand-mission-layout:has(> img[hidden]) .brand-mission-copy > p:not(.brand-eyebrow) {
   margin-inline: auto;
 }
+
+/* VISION — brand aspirations; keep the existing section layouts unchanged. */
+.brand-page .brand-vision { background:var(--navy); color:var(--light); }
+.brand-page .brand-vision .brand-eyebrow { color:var(--yellow); }
+@media (max-width: 720px) {
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-section-links a:last-child:nth-child(5) { grid-column:1 / -1; }
+}
+:where(html[data-view-mode="mobile"]) .brand-page .brand-section-links a:last-child:nth-child(5) { grid-column:1 / -1; }
