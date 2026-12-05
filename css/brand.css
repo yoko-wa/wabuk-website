@@ -413,6 +413,11 @@
   :where(html:not([data-view-mode="pc"])) #mission .brand-mission-copy { justify-self: center; }
 }
 :where(html[data-view-mode="mobile"]) #mission .brand-mission-copy { justify-self: center; }
+/* The pop-out illustration carries its own transparent edge; do not mask the hair. */
+#mission .brand-mission-image[src$="brand-mission-moong-popout.webp"] {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
 /* Keep the original centered Mission content visible until the asset is available. */
 #mission .brand-mission-image[hidden] { display: none; }
 #mission .brand-mission-layout:has(> img[hidden]) { display: block; }
