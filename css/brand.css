@@ -501,3 +501,23 @@
   :where(html:not([data-view-mode="pc"])) .brand-page .brand-section-links a:last-child:nth-child(5) { grid-column:1 / -1; }
 }
 :where(html[data-view-mode="mobile"]) .brand-page .brand-section-links a:last-child:nth-child(5) { grid-column:1 / -1; }
+
+/* VISION artwork — use the same edge fade as OUR STORY, without cropping. */
+#vision .brand-vision-image {
+  display: block;
+  width: 100%;
+  max-width: 525px;
+  height: auto;
+  justify-self: center;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+                      linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+              linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+#vision .brand-vision-image[hidden] { display: none; }
+#vision .brand-vision-image:not([hidden]) + .brand-vision-placeholder { display: none; }
+@media (min-width: 901px) {
+  html:not([data-view-mode="mobile"]) #vision .brand-vision-image { transform: translateX(16px); }
+}
