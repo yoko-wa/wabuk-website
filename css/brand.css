@@ -481,6 +481,14 @@
   font-size: 16px;
   line-height: 1.7;
 }
+#vision .brand-vision-copy > p.brand-quote {
+  margin: 16px auto 16px 0;
+  padding-inline-start: 12px;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.45;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
 @media (min-width: 901px) {
   html:not([data-view-mode="mobile"]) #vision .brand-vision-placeholder { transform: translateX(16px); }
 }
