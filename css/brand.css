@@ -437,6 +437,41 @@
 /* VISION — brand aspirations; keep the existing section layouts unchanged. */
 .brand-page .brand-vision { background:var(--navy); color:var(--light); }
 .brand-page .brand-vision .brand-eyebrow { color:var(--yellow); }
+#vision { padding-block: clamp(24px, 4vw, 56px); }
+#vision .brand-vision-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 525px;
+  aspect-ratio: 1264 / 843;
+  box-sizing: border-box;
+  justify-self: center;
+  border: 1px dashed rgba(250,250,250,.28);
+  border-radius: 12px;
+  color: rgba(250,250,250,.7);
+  font-size: .85rem;
+}
+#vision .brand-vision-copy {
+  align-self: center;
+  width: 100%;
+  max-width: 32rem;
+  text-align: left;
+}
+#vision .brand-eyebrow { margin-bottom: 8px; }
+#vision .brand-vision-copy .brand-rule { margin-inline: 0 auto; }
+#vision .brand-vision-copy > p:not(.brand-eyebrow) {
+  margin: 12px auto 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+@media (min-width: 901px) {
+  html:not([data-view-mode="mobile"]) #vision .brand-vision-placeholder { transform: translateX(16px); }
+}
+@media (max-width: 720px) {
+  :where(html:not([data-view-mode="pc"])) #vision .brand-vision-copy { justify-self: center; }
+}
+:where(html[data-view-mode="mobile"]) #vision .brand-vision-copy { justify-self: center; }
+
 @media (max-width: 720px) {
   :where(html:not([data-view-mode="pc"])) .brand-page .brand-section-links a:last-child:nth-child(5) { grid-column:1 / -1; }
 }
