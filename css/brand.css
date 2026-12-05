@@ -373,3 +373,54 @@
 #philosophy .brand-philosophy-layout:has(> img[hidden]) .brand-philosophy-copy > p:not(.brand-eyebrow) {
   margin-inline: auto;
 }
+
+/* MISSION — image left, copy right; preserve the established red background. */
+#mission:has(.brand-mission-image:not([hidden])) { padding-block: clamp(24px, 4vw, 56px); }
+#mission .brand-mission-copy {
+  align-self: center;
+  width: 100%;
+  max-width: 32rem;
+  text-align: left;
+}
+#mission .brand-eyebrow { margin-bottom: 8px; }
+#mission .brand-mission-copy .brand-rule { margin-inline: 0 auto; }
+#mission .brand-mission-copy > p:not(.brand-eyebrow) {
+  margin: 12px auto 0 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+#mission .brand-mission-image {
+  display: block;
+  width: 100%;
+  max-width: 525px;
+  aspect-ratio: 1264 / 843;
+  height: auto;
+  object-fit: contain;
+  justify-self: center;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+              linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+  mask-size: 100% 100%, 100% 84%;
+  mask-position: center;
+  mask-repeat: no-repeat;
+}
+@media (min-width: 901px) {
+  html:not([data-view-mode="mobile"]) #mission .brand-mission-image {
+    transform: translateX(16px);
+  }
+}
+@media (max-width: 720px) {
+  :where(html:not([data-view-mode="pc"])) #mission .brand-mission-copy { justify-self: center; }
+}
+:where(html[data-view-mode="mobile"]) #mission .brand-mission-copy { justify-self: center; }
+/* Keep the original centered Mission content visible until the asset is available. */
+#mission .brand-mission-image[hidden] { display: none; }
+#mission .brand-mission-layout:has(> img[hidden]) { display: block; }
+#mission .brand-mission-layout:has(> img[hidden]) .brand-mission-copy {
+  max-width: none;
+  text-align: center;
+}
+#mission .brand-mission-layout:has(> img[hidden]) .brand-rule,
+#mission .brand-mission-layout:has(> img[hidden]) .brand-mission-copy > p:not(.brand-eyebrow) {
+  margin-inline: auto;
+}
