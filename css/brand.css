@@ -183,10 +183,10 @@
 .brand-page .brand-eyebrow { color:var(--red); font-weight:800; font-size:.85rem; letter-spacing:.10em; margin:0 0 14px; line-height:1.5; }
 .brand-page .brand-story .brand-text { margin-top:16px; }
 .brand-page .brand-story .button { margin-top:22px; }
-.brand-page .brand-philosophy { background:var(--navy); color:var(--light); }
+.brand-page .brand-philosophy { background:var(--red); color:var(--light); }
 .brand-page .brand-center { text-align:center; }
 .brand-page .brand-center > p:not(.brand-eyebrow) { max-width:48rem; margin:12px auto 0; font-size:clamp(1rem,1.4vw,1.125rem); line-height:1.75; word-break:keep-all; }
-.brand-page .brand-philosophy .brand-eyebrow { color:var(--yellow); }
+.brand-page .brand-philosophy .brand-eyebrow { color:var(--light); }
 .brand-page .brand-rule { width:48px; height:4px; margin:clamp(14px,1.5vw,20px) auto; background:var(--yellow); border-radius:2px; }
 .brand-page .brand-values { background:var(--light); text-align:center; }
 .brand-page .brand-values-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,24px); margin-top:clamp(20px,2vw,28px); }
@@ -196,8 +196,8 @@
 .brand-page .brand-value-card .brand-eyebrow { margin:0 0 8px; font-size:.78rem; letter-spacing:.04em; }
 .brand-page .brand-value-card h3 { margin:0; font-size:clamp(1.25rem,1.7vw,1.5rem); line-height:1.3; }
 .brand-page .brand-value-card > p:last-child { margin:14px 0 0; line-height:1.75; word-break:keep-all; font-size:1rem; }
-.brand-page .brand-mission { background:var(--red); color:var(--light); }
-.brand-page .brand-mission .brand-eyebrow { color:var(--light); }
+.brand-page .brand-mission { background:var(--navy); color:var(--light); }
+.brand-page .brand-mission .brand-eyebrow { color:var(--yellow); }
 @media (max-width: 900px) {
   :where(html:not([data-view-mode="pc"])) .brand-page .brand-values-grid { grid-template-columns:minmax(0,1fr); }
 }
@@ -374,7 +374,7 @@
   margin-inline: auto;
 }
 
-/* MISSION — image left, copy right; preserve the established red background. */
+/* MISSION — image left, copy right; use the navy background. */
 #mission:has(.brand-mission-image:not([hidden])) { padding-block: clamp(24px, 4vw, 56px); }
 #mission .brand-mission-copy {
   align-self: center;
