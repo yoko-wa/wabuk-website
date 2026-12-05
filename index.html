@@ -55,7 +55,7 @@ html[data-view-mode="pc"] .mv-close{position:absolute;z-index:1;top:8px;right:8p
 html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
 </style>
   <style>
-    /* HOME promotion carousel: edit the five .promotion-slide entries below. */
+    /* HOME promotion carousel: edit the six .promotion-slide entries below. */
     .promotion-slider{position:relative;background:var(--cream);border-bottom:6px solid var(--yellow);overflow:hidden;color:var(--black)}
     .promotion-viewport{overflow:hidden;position:relative;height:clamp(340px,calc(50 * var(--wabuk-vw, 1vw)),570px)}
     .promotion-track{height:100%;display:flex;will-change:transform;transition:transform .42s ease}
@@ -235,6 +235,9 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     /* The image banner sets the shared desktop row height; video never expands it. */
     #promotion-slider .promotion-viewport{aspect-ratio:12/5;height:auto}
     #promotion-slider .promotion-slide .promotion-art{object-fit:cover}
+    #promotion-slider .promotion-slide[data-promotion="6"]{background:#650b08;color:var(--light)}
+    #promotion-slider .promotion-slide[data-promotion="6"] .promotion-art{object-fit:contain}
+    #promotion-slider .promotion-slide[data-promotion="6"] .promotion-placeholder :is(p,.promotion-label){color:var(--light)}
     @media(min-width:721px){
       html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])){align-items:stretch}
       html:not([data-view-mode="mobile"]) .home-featured:has(.home-ad:not([hidden])) #promotion-slider{min-height:0}
@@ -404,31 +407,36 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     <section id="promotion-slider" class="promotion-slider" aria-label="와벅 프로모션" aria-roledescription="캐러셀">
       <div class="promotion-viewport">
         <div class="promotion-track">
-          <article class="promotion-slide" data-promotion="1" role="group" aria-roledescription="슬라이드" aria-label="1 / 5">
+          <article class="promotion-slide" data-promotion="1" role="group" aria-roledescription="슬라이드" aria-label="1 / 6">
             <div class="promotion-placeholder"><p class="promotion-label" lang="en">PROMOTION 01</p><h2>감자튀김</h2><p>갓 튀긴 감자튀김 콘셉트</p></div>
             <img class="promotion-art" data-src="assets/promotion-01.webp" alt="감자튀김" hidden decoding="async">
             
           </article>
-          <article class="promotion-slide" data-promotion="2" role="group" aria-roledescription="슬라이드" aria-label="2 / 5" aria-hidden="true" inert>
+          <article class="promotion-slide" data-promotion="2" role="group" aria-roledescription="슬라이드" aria-label="2 / 6" aria-hidden="true" inert>
             <div class="promotion-placeholder"><p class="promotion-label" lang="en">PROMOTION 02</p><h2>호주의 넓은 들판</h2><p>목초지 이미지 · 실제 식재료 원산지는 미확정입니다.</p></div>
             <img class="promotion-art" data-src="assets/promotion-02.webp" alt="호주의 넓은 들판" hidden decoding="async">
             <p class="promotion-disclosure" hidden>목초지 이미지 · 실제 식재료 원산지는 미확정입니다.</p>
           </article>
-          <article class="promotion-slide" data-promotion="3" role="group" aria-roledescription="슬라이드" aria-label="3 / 5" aria-hidden="true" inert>
+          <article class="promotion-slide" data-promotion="3" role="group" aria-roledescription="슬라이드" aria-label="3 / 6" aria-hidden="true" inert>
             <div class="promotion-placeholder"><p class="promotion-label" lang="en">PROMOTION 03</p><h2>베이컨잼 벅 세트</h2><p>개발 중인 메뉴 콘셉트</p></div>
             <img class="promotion-art" data-src="assets/promotion-03.webp" alt="베이컨잼 벅 세트" hidden decoding="async">
             <p class="promotion-disclosure" hidden>개발 중인 메뉴 콘셉트</p>
           </article>
-          <article class="promotion-slide" data-promotion="4" role="group" aria-roledescription="슬라이드" aria-label="4 / 5" aria-hidden="true" inert>
+          <article class="promotion-slide" data-promotion="4" role="group" aria-roledescription="슬라이드" aria-label="4 / 6" aria-hidden="true" inert>
             <div class="promotion-official">
               <img src="assets/Wabuck_Logo_V3_Reverse.svg?v=bi-v3" alt="Wabuck BURGER" width="1494" height="538">
               <p>한입에 담긴 작은 행복</p>
             </div>
           </article>
-          <article class="promotion-slide" data-promotion="5" role="group" aria-roledescription="슬라이드" aria-label="5 / 5" aria-hidden="true" inert>
+          <article class="promotion-slide" data-promotion="5" role="group" aria-roledescription="슬라이드" aria-label="5 / 6" aria-hidden="true" inert>
             <div class="promotion-placeholder"><p class="promotion-label" lang="en">PROMOTION 05</p><h2>와이의 크리스마스</h2><p>와벅 시즌 이미지</p></div>
             <img class="promotion-art" data-src="assets/promotion-05.webp" alt="와이의 크리스마스" hidden decoding="async">
             
+          </article>
+          <article class="promotion-slide" data-promotion="6" role="group" aria-roledescription="슬라이드" aria-label="6 / 6" aria-hidden="true" inert>
+            <div class="promotion-placeholder"><p class="promotion-label" lang="en">PROMOTION 06</p><h2>환상의 레이어드! 램버거</h2><p>개발 중인 메뉴 콘셉트</p></div>
+            <img class="promotion-art" data-src="assets/promotion-06.webp" alt="환상의 레이어드! 와벅이 선보이는 램버거 — 개발 중인 메뉴 콘셉트" hidden decoding="async">
+            <p class="promotion-disclosure" hidden>개발 중인 메뉴 콘셉트</p>
           </article>
         </div>
       <button class="promotion-arrow promotion-prev" type="button" aria-label="이전 프로모션" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -439,6 +447,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
         <button class="promotion-dot" type="button" data-slide="2" aria-label="3번째 프로모션 보기"></button>
         <button class="promotion-dot" type="button" data-slide="3" aria-label="4번째 프로모션 보기"></button>
         <button class="promotion-dot" type="button" data-slide="4" aria-label="5번째 프로모션 보기"></button>
+        <button class="promotion-dot" type="button" data-slide="5" aria-label="6번째 프로모션 보기"></button>
         <button class="promotion-pause" type="button" aria-label="자동 슬라이드 일시정지"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.4"/><rect x="14" y="4" width="5" height="16" rx="1.4"/></svg></button>
       </div>
       </div>
