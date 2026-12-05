@@ -323,6 +323,17 @@
   font-size: 16px;
   line-height: 1.7;
 }
+#philosophy .brand-philosophy-copy > p.brand-quote {
+  margin: 16px 0 16px auto;
+  padding-inline-start: 0;
+  padding-inline-end: 12px;
+  border-inline-start: 0;
+  border-inline-end: 4px solid var(--brand-yellow);
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.45;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
 #philosophy .brand-philosophy-image {
   display: block;
   width: 100%;
