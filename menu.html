@@ -238,19 +238,23 @@
       const cards = [...document.querySelectorAll('#burger-products .burger-card')];
       const empty = document.querySelector('.burger-filter-empty');
       let activeFilter = null;
+      function setBurgerFilter(next) {
+        activeFilter = next;
+        filters.forEach(item => item.setAttribute('aria-pressed',
+          String(item.dataset.burgerFilter === activeFilter)));
+        cards.forEach(card => {
+          card.hidden = activeFilter !== null &&
+            !card.dataset.burgerCategory.split(/\s+/).includes(activeFilter);
+        });
+        empty.hidden = cards.some(card => !card.hidden);
+      }
       filters.forEach(button => {
         button.addEventListener('click', () => {
           const next = button.dataset.burgerFilter;
-          activeFilter = activeFilter === next ? null : next;
-          filters.forEach(item => item.setAttribute('aria-pressed',
-            String(item.dataset.burgerFilter === activeFilter)));
-          cards.forEach(card => {
-            card.hidden = activeFilter !== null &&
-              !card.dataset.burgerCategory.split(/\s+/).includes(activeFilter);
-          });
-          empty.hidden = cards.some(card => !card.hidden);
+          setBurgerFilter(activeFilter === next ? null : next);
         });
       });
+      setBurgerFilter('special');
       filterGroup.hidden = false;
       document.querySelector('.burger-filter-hint').hidden = false;
     })();
