@@ -417,10 +417,16 @@
 }
 :where(html[data-view-mode="mobile"]) #mission .brand-mission-layout { grid-template-columns: minmax(0, 1fr); }
 :where(html[data-view-mode="mobile"]) #mission .brand-mission-copy { justify-self: center; }
-/* The pop-out illustration carries its own transparent edge; do not mask the hair. */
+/* Blend the outermost image pixels into the section color without masking the hair tuft. */
 #mission .brand-mission-image[src$="brand-mission-moong-popout.webp"] {
-  mask-image: none;
-  -webkit-mask-image: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+                      linear-gradient(to bottom, transparent, #000 3%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+              linear-gradient(to bottom, transparent, #000 3%, #000 93%, transparent);
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 /* Keep the original centered Mission content visible until the asset is available. */
 #mission .brand-mission-image[hidden] { display: none; }
