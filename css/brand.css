@@ -188,7 +188,7 @@
 .brand-page .brand-center > p:not(.brand-eyebrow) { max-width:48rem; margin:12px auto 0; font-size:clamp(1rem,1.4vw,1.125rem); line-height:1.75; word-break:keep-all; }
 .brand-page .brand-philosophy .brand-eyebrow { color:var(--yellow); }
 .brand-page .brand-rule { width:48px; height:4px; margin:clamp(14px,1.5vw,20px) auto; background:var(--yellow); border-radius:2px; }
-.brand-page .brand-values { background:var(--mayo); text-align:center; }
+.brand-page .brand-values { background:var(--light); text-align:center; }
 .brand-page .brand-values-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,24px); margin-top:clamp(20px,2vw,28px); }
 .brand-page .brand-value-card { display:flex; flex-direction:column; align-items:center; min-width:0; padding:clamp(20px,3vw,38px); border:1px solid var(--line); border-radius:18px; background:var(--light); }
 .brand-page .brand-value-icon { width:64px; height:64px; display:grid; place-items:center; border-radius:50%; color:var(--red); background:var(--mayo); margin-bottom:18px; }
@@ -276,7 +276,7 @@
   }
 }
 
-#about-details { padding-block: clamp(24px, 4vw, 56px); }
+#about-details { padding-block: clamp(24px, 4vw, 56px); background: var(--mayo); }
 
 #about-details .brand-about-copy {
   align-self: center;
