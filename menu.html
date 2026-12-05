@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/menu.css?v=menu-grid-2">
+  <link rel="stylesheet" href="css/menu.css?v=burger-subcategory-1">
 </head>
 
 <body>
@@ -67,9 +67,17 @@
     <section class="burger-section menu-category-panel" id="menu" role="tabpanel" aria-labelledby="tab-burger" tabindex="0">
       <div class="container">
         <h2 id="burger-title">버거</h2>
+        <div class="burger-subcategories" role="group" aria-label="버거 세부 카테고리" hidden>
+          <button type="button" data-burger-filter="special" aria-pressed="false" aria-controls="burger-products"><span lang="en">SPECIAL</span><span>스페셜버거</span></button>
+          <button type="button" data-burger-filter="beef" aria-pressed="false" aria-controls="burger-products"><span lang="en">BEEF</span><span>비프버거</span></button>
+          <button type="button" data-burger-filter="chicken" aria-pressed="false" aria-controls="burger-products"><span lang="en">CHICKEN</span><span>치킨버거</span></button>
+          <button type="button" data-burger-filter="other" aria-pressed="false" aria-controls="burger-products"><span lang="en">OTHER</span><span>기타</span></button>
+        </div>
+        <p class="burger-filter-hint" hidden>선택한 분류를 다시 누르면 전체 버거가 표시됩니다.</p>
+        <p class="menu-category-empty burger-filter-empty" role="status" hidden>해당 버거 메뉴를 준비 중입니다.</p>
 
-        <div class="burger-grid">
-          <article class="burger-card">
+        <div class="burger-grid" id="burger-products">
+          <article class="burger-card" data-burger-category="beef">
             <img class="burger-photo" src="assets/bacon-jam-burger.webp"
                  alt="베이컨잼 벅" fetchpriority="high">
             <div class="burger-copy">
@@ -78,7 +86,7 @@
             </div>
           </article>
 
-          <article class="burger-card">
+          <article class="burger-card" data-burger-category="beef">
             <img class="burger-photo" src="assets/classic-burger.webp"
                  alt="클래식 버거">
             <div class="burger-copy">
@@ -87,7 +95,7 @@
             </div>
           </article>
 
-          <article class="burger-card">
+          <article class="burger-card" data-burger-category="chicken">
             <img class="burger-photo" src="assets/cajun-chicken-burger.webp"
                  alt="케이준 치킨 벅">
             <div class="burger-copy">
@@ -137,6 +145,27 @@
         });
       });
       activate(tabs[0]);
+
+      const filterGroup = document.querySelector('.burger-subcategories');
+      const filters = [...filterGroup.querySelectorAll('[data-burger-filter]')];
+      const cards = [...document.querySelectorAll('#burger-products .burger-card')];
+      const empty = document.querySelector('.burger-filter-empty');
+      let activeFilter = null;
+      filters.forEach(button => {
+        button.addEventListener('click', () => {
+          const next = button.dataset.burgerFilter;
+          activeFilter = activeFilter === next ? null : next;
+          filters.forEach(item => item.setAttribute('aria-pressed',
+            String(item.dataset.burgerFilter === activeFilter)));
+          cards.forEach(card => {
+            card.hidden = activeFilter !== null &&
+              !card.dataset.burgerCategory.split(/\s+/).includes(activeFilter);
+          });
+          empty.hidden = cards.some(card => !card.hidden);
+        });
+      });
+      filterGroup.hidden = false;
+      document.querySelector('.burger-filter-hint').hidden = false;
     })();
   </script>
 
