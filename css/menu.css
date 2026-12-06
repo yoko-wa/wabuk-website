@@ -10,8 +10,12 @@
 
 .menu-page .menu-banner {
   padding-block: clamp(44px, calc(7 * var(--wabuk-vw, 1vw)), 84px);
-  background: var(--menu-navy);
-  color: var(--menu-cream);
+}
+
+/* Menu-only two-tone palette; override the shared subpage header colors. */
+body .menu-page .menu-banner {
+  background: var(--cheese);
+  color: var(--black);
 }
 
 .menu-page .menu-banner h1 {
@@ -28,7 +32,7 @@
   height: 5px;
   margin-top: 20px;
   border-radius: 999px;
-  background: var(--menu-yellow);
+  background: var(--red);
 }
 
 .menu-page .burger-section {
@@ -54,9 +58,9 @@
   grid-template-rows: auto 1fr;
   align-items: start;
   overflow: hidden;
-  border: 1px solid var(--menu-line);
+  border: 1px solid #E7DCC4;
   border-radius: 22px;
-  background: #FAFAFA;
+  background: #FFFFFF;
 }
 
 .menu-page .burger-card--featured {
@@ -64,7 +68,7 @@
   grid-template-columns: 1fr;
   grid-template-rows: 1fr auto;
   align-items: stretch;
-  background: var(--menu-cream);
+  background: #FFFFFF;
 }
 
 .menu-page .burger-photo {
