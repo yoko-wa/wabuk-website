@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=mobile-mission-wrap-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-active-section-1">
 </head>
 <body>
   <header class="site-header">
@@ -63,7 +63,7 @@
 
     <nav class="brand-section-nav" aria-label="브랜드 페이지 목차">
       <div class="container brand-section-links">
-        <a href="#about-details"><span lang="en">OUR STORY</span><span>브랜드 소개</span></a>
+        <a href="#about-details" aria-current="location"><span lang="en">OUR STORY</span><span>브랜드 소개</span></a>
         <a href="#mission"><span lang="en">MISSION</span><span>미션</span></a>
         <a href="#vision"><span lang="en">VISION</span><span>비전</span></a>
         <a href="#philosophy"><span lang="en">PHILOSOPHY</span><span>철학</span></a>
@@ -179,6 +179,24 @@
   </footer>
   <script>
     (() => {
+      const sectionLinks = Array.from(document.querySelectorAll('.brand-section-nav a'));
+      const selectSection = (hash) => {
+        const selected = sectionLinks.find((item) => item.hash === hash) || sectionLinks[0];
+        sectionLinks.forEach((item) => {
+          if (item === selected) item.setAttribute('aria-current', 'location');
+          else item.removeAttribute('aria-current');
+        });
+      };
+      selectSection(location.hash);
+      window.addEventListener('hashchange', () => selectSection(location.hash));
+      window.addEventListener('popstate', () => selectSection(location.hash));
+      sectionLinks.forEach((item) => {
+        item.addEventListener('click', (event) => {
+          if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          selectSection(item.hash);
+        });
+      });
+
       const link = document.querySelector('.brand-section-nav a[href="#about-details"]');
       const story = document.getElementById('about-details');
       if (!link || !story) return;
