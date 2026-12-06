@@ -671,3 +671,73 @@ body :is(.menu-page .menu-banner, .brand-page .brand-banner, .philosophy-page .p
   font-size: 15px;
   line-height: 1.2;
 }
+
+/* Unified MENU / BRAND / NEWS / STORE banner.
+   Minimum height follows MENU's original padding and text-line metrics.
+   On narrow screens allow one extra description line for all four pages. */
+body :is(.menu-page .menu-banner, .brand-page .brand-hero, .news-page .news-banner, .store-page .store-banner) {
+  --page-banner-pad: clamp(12px, calc(1.95 * var(--wabuk-vw, 1vw)), 27px);
+  --page-banner-title: clamp(33px, calc(3.75 * var(--wabuk-vw, 1vw)), 45px);
+  --page-banner-description: clamp(16px, calc(1.725 * var(--wabuk-vw, 1vw)), 21px);
+  --page-banner-description-lines: 1;
+  --page-banner-height: calc(2 * var(--page-banner-pad) + 18px + 5px + 1.12 * var(--page-banner-title) + 12px + 6px + 1.4 * var(--page-banner-description) * var(--page-banner-description-lines) + 2px);
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: var(--page-banner-height);
+  padding-block: var(--page-banner-pad);
+  background: var(--cheese);
+  color: var(--black);
+  text-align: center;
+  border-bottom: 2px solid var(--cheese);
+  box-shadow: inset 0 -1px 0 rgba(32, 32, 32, 0.10),
+              0 5px 12px rgba(32, 32, 32, 0.06);
+}
+@media (max-width: 560px) {
+  body :is(.menu-page .menu-banner, .brand-page .brand-hero, .news-page .news-banner, .store-page .store-banner) {
+    --page-banner-description-lines: 2;
+  }
+}
+html[data-view-mode="mobile"] body :is(.menu-page .menu-banner, .brand-page .brand-hero, .news-page .news-banner, .store-page .store-banner) {
+  --page-banner-description-lines: 2;
+}
+/* Temporarily suppress the BRAND hero photo; the original asset is retained. */
+body .brand-page .brand-hero .brand-hero-photo { display: none; }
+body .brand-page .brand-hero { padding-block: 6px; }
+body .brand-page .brand-hero .brand-hero-inner { padding-block: 0; }
+body .brand-page .brand-hero .brand-hero-copy {
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+body .brand-page .brand-hero .brand-hero-label {
+  color: var(--black);
+  margin: 0 0 3px;
+  font: 800 15px/1.2 var(--font-en);
+  letter-spacing: .12em;
+}
+body .brand-page .brand-hero h1 {
+  color: var(--black);
+  font-size: clamp(21px, calc(2.65 * var(--wabuk-vw, 1vw)), 36px);
+  line-height: 1.12;
+  text-shadow: none;
+}
+body .brand-page .brand-hero h1 br { display: none; }
+body .brand-page .brand-hero .brand-hero-rule {
+  width: 44px;
+  height: 4px;
+  margin: 5px auto;
+  background: var(--red);
+}
+body .brand-page .brand-hero .brand-hero-mission {
+  color: var(--black);
+  margin: 0 0 2px;
+  font-size: clamp(13px, calc(1.25 * var(--wabuk-vw, 1vw)), 17px);
+  line-height: 1.3;
+}
+body .brand-page .brand-hero .brand-hero-description {
+  color: var(--black);
+  font-size: clamp(12px, calc(1.05 * var(--wabuk-vw, 1vw)), 14px);
+  line-height: 1.35;
+  margin: 0;
+}
