@@ -374,7 +374,7 @@
           setBurgerFilter(activeFilter === next ? null : next);
         });
       });
-      setBurgerFilter('special');
+      setBurgerFilter(null);
       filterGroup.hidden = false;
       document.querySelector('.burger-filter-hint').hidden = false;
     })();
