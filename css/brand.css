@@ -179,6 +179,8 @@
 .brand-page .brand-section-links a span:lang(en) { font-size:clamp(.72rem,1.2vw,.88rem); font-weight:800; }
 .brand-page .brand-section-links a span:not(:lang(en)) { font-size:.9rem; }
 .brand-page .brand-section-links a:hover, .brand-page .brand-section-links a:focus-visible { color:var(--red); border-bottom-color:var(--red); background:var(--mayo); }
+.brand-page .brand-section-links a[aria-current="location"] { background:var(--cheese); color:var(--black); border-bottom-color:transparent; }
+.brand-page .brand-section-links a[aria-current="location"]:focus-visible { outline:2px solid var(--black); outline-offset:-4px; }
 .brand-page .brand-section { padding-block:clamp(36px,5.5vw,76px); scroll-margin-top:110px; }
 .brand-page .brand-eyebrow { color:var(--red); font-weight:800; font-size:.85rem; letter-spacing:.10em; margin:0 0 14px; line-height:1.5; }
 .brand-page .brand-story .brand-text { margin-top:16px; }
