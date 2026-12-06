@@ -39,7 +39,7 @@ body .menu-page .menu-banner {
 }
 
 .menu-page .burger-section {
-  padding-block: clamp(24px, calc(3 * var(--wabuk-vw, 1vw)), 38px) clamp(48px, calc(7 * var(--wabuk-vw, 1vw)), 92px);
+  padding-block: clamp(32px, calc(5 * var(--wabuk-vw, 1vw)), 68px) clamp(48px, calc(7 * var(--wabuk-vw, 1vw)), 92px);
 }
 
 .menu-page .burger-section h2 {
@@ -185,32 +185,23 @@ body .menu-page .menu-banner {
 
 
 /* MENU category navigation */
-/* A shallow floating tab bar bridges the banner and the menu body. */
 .menu-page .menu-category-bar {
-  position: relative;
-  z-index: 1;
-  margin-top: -12px;
-  padding-block: 0;
+  padding-block: 22px 0;
 }
 .menu-page .menu-category-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(6px, 1vw, 12px);
-  max-width: 840px;
+  max-width: 720px;
   margin-inline: auto;
-  padding: 10px;
-  border: 1px solid #E7DCC4;
-  border-radius: 16px;
-  background: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(32, 32, 32, 0.07);
 }
 .menu-page .menu-category-tabs button {
   min-width: 0;
-  min-height: 52px;
+  min-height: 48px;
   padding: 12px 4px;
   border: 1px solid var(--red);
   border-radius: 10px;
-  background: #FFFFFF;
+  background: var(--light);
   color: var(--red);
   font-family: var(--font-en);
   font-size: clamp(11px, 2.4vw, 16px);
@@ -221,7 +212,6 @@ body .menu-page .menu-banner {
 .menu-page .menu-category-tabs button[aria-selected="true"] {
   background: var(--red);
   color: var(--light);
-  box-shadow: 0 2px 6px rgba(217, 45, 32, 0.13);
 }
 .menu-page .menu-category-tabs button[aria-selected="false"]:hover {
   background: var(--mayo);
@@ -242,36 +232,6 @@ body .menu-page .menu-banner {
   color: var(--muted);
   background: var(--mayo);
   border-radius: 18px;
-}
-
-/* Mobile and explicit mobile view: prevent the tab bar from covering the banner copy. */
-@media (max-width: 720px) {
-  :where(html:not([data-view-mode="pc"])) .menu-page .menu-category-bar {
-    margin-top: -6px;
-  }
-  :where(html:not([data-view-mode="pc"])) .menu-page .menu-category-tabs {
-    padding: 7px;
-    gap: 6px;
-    border-radius: 13px;
-  }
-  :where(html:not([data-view-mode="pc"])) .menu-page .menu-category-tabs button {
-    min-height: 48px;
-    font-size: clamp(11px, 2.4vw, 14px);
-    padding-inline: 2px;
-  }
-}
-:where(html[data-view-mode="mobile"]) .menu-page .menu-category-bar {
-  margin-top: -6px;
-}
-:where(html[data-view-mode="mobile"]) .menu-page .menu-category-tabs {
-  padding: 7px;
-  gap: 6px;
-  border-radius: 13px;
-}
-:where(html[data-view-mode="mobile"]) .menu-page .menu-category-tabs button {
-  min-height: 48px;
-  font-size: clamp(11px, 2.4vw, 14px);
-  padding-inline: 2px;
 }
 
 /* BURGER subcategory filters; leave the main category tabs unchanged. */
