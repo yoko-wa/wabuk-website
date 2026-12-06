@@ -546,3 +546,28 @@
   align-content: center;
   min-width: 0;
 }
+
+/* Mission: wrap complete short phrases on mobile, not isolated words.
+   Respect the manual PC/mobile view switch. */
+@media (max-width: 720px) {
+  :where(html:not([data-view-mode="pc"])) #mission .brand-mobile-phrase {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  :where(html:not([data-view-mode="pc"])) #mission .brand-mission-copy > p:not(.brand-eyebrow):not(.brand-quote) {
+    text-wrap: pretty;
+  }
+}
+:where(html[data-view-mode="mobile"]) #mission .brand-mobile-phrase {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:where(html[data-view-mode="mobile"]) #mission .brand-mission-copy > p:not(.brand-eyebrow):not(.brand-quote) {
+  text-wrap: pretty;
+}
