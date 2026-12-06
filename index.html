@@ -170,7 +170,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
   </style>
   <style>
     /* Home promotion and optional compact brand commercial. */
-    .home-featured{width:min(calc(100% - 48px),var(--width));margin:clamp(16px,2.5vw,32px) auto 0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
+    .home-featured{width:min(calc(100% - 48px),var(--width));margin:clamp(40px,calc(6 * var(--wabuk-vw, 1vw)),72px) auto 0;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:center}
     .home-featured .promotion-slider{border-radius:var(--radius,20px);isolation:isolate;min-width:0;box-shadow:0 5px 18px #18294214}
     .home-featured:has(.home-ad:not([hidden])){grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}
     .home-featured:has(.home-ad:not([hidden])) .promotion-viewport{height:clamp(310px,32vw,410px)}
@@ -195,12 +195,12 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     .home-ad-caption h2{margin:0;font-size:clamp(17px,1.7vw,22px);line-height:1.35;letter-spacing:-.04em;font-weight:900;color:var(--light)}
     .home-ad-caption p{margin:5px 0 0;font-size:.82rem;color:var(--mayo)}
     @media(max-width:720px){
-      :where(html:not([data-view-mode="pc"])) .home-featured{width:calc(100% - 28px);gap:14px;margin-top:14px}
+      :where(html:not([data-view-mode="pc"])) .home-featured{width:calc(100% - 28px);gap:14px}
       :where(html:not([data-view-mode="pc"])) .home-featured:has(.home-ad:not([hidden])){grid-template-columns:minmax(0,1fr)}
       :where(html:not([data-view-mode="pc"])) .home-featured:has(.home-ad:not([hidden])) .promotion-viewport{height:clamp(260px,calc(72 * var(--wabuk-vw,1vw)),390px)}
       :where(html:not([data-view-mode="pc"])) .home-featured :is(.promotion-slider,.home-ad){border-radius:14px}
     }
-    html[data-view-mode="mobile"] .home-featured{width:calc(100% - 28px);gap:14px;margin-top:14px}
+    html[data-view-mode="mobile"] .home-featured{width:calc(100% - 28px);gap:14px}
     html[data-view-mode="mobile"] .home-featured:has(.home-ad:not([hidden])){grid-template-columns:minmax(0,1fr)}
     html[data-view-mode="mobile"] .home-featured:has(.home-ad:not([hidden])) .promotion-viewport{height:clamp(260px,calc(72 * var(--wabuk-vw,1vw)),390px)}
     html[data-view-mode="mobile"] .home-featured :is(.promotion-slider,.home-ad){border-radius:14px}
