@@ -532,3 +532,17 @@
 @media (min-width: 901px) {
   html:not([data-view-mode="mobile"]) #vision .brand-vision-image { transform: translateX(16px); }
 }
+
+/* Equal-height Story, Mission, Vision and Philosophy sections.
+   The tallest natural section (normally Mission) determines the shared
+   responsive row height; content stays centered without clipping. */
+.brand-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto repeat(4, 1fr) auto;
+}
+.brand-page > :is(#about-details, #mission, #vision, #philosophy) {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
