@@ -573,3 +573,42 @@
 :where(html[data-view-mode="mobile"]) #mission .brand-mission-copy > p:not(.brand-eyebrow):not(.brand-quote) {
   text-wrap: pretty;
 }
+
+/* Sticky brand section navigation, independent of the shared main header. */
+html.brand-document {
+  scroll-padding-top: calc(var(--brand-header-height, 104px) + var(--brand-nav-height, 71px));
+}
+.brand-page .brand-section-nav {
+  position: sticky;
+  top: var(--brand-header-height, 104px);
+  z-index: 9;
+  align-self: start;
+}
+.brand-page .brand-section { scroll-margin-top: 12px; }
+
+/* A single compact row keeps the sticky navigation from covering mobile content. */
+@media (max-width: 720px) {
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-section-links {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding-inline: 0;
+  }
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-section-links a {
+    min-height: 58px;
+    padding: 6px 2px;
+    gap: 3px;
+  }
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-section-links a:last-child:nth-child(5) { grid-column: auto; }
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-section-links a span:lang(en) {
+    font-size: clamp(.52rem, 2.2vw, .68rem);
+    line-height: 1.2;
+  }
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-section-links a span:not(:lang(en)) { font-size: .72rem; line-height: 1.3; }
+}
+html[data-view-mode="mobile"] .brand-page .brand-section-links {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-inline: 0;
+}
+html[data-view-mode="mobile"] .brand-page .brand-section-links a { min-height: 58px; padding: 6px 2px; gap: 3px; }
+html[data-view-mode="mobile"] .brand-page .brand-section-links a:last-child:nth-child(5) { grid-column: auto; }
+html[data-view-mode="mobile"] .brand-page .brand-section-links a span:lang(en) { font-size: .62rem; line-height: 1.2; }
+html[data-view-mode="mobile"] .brand-page .brand-section-links a span:not(:lang(en)) { font-size: .72rem; line-height: 1.3; }
