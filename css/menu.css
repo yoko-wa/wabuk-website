@@ -186,7 +186,7 @@ body .menu-page .menu-banner {
 
 /* MENU category navigation */
 .menu-page .menu-category-bar {
-  padding-block: 32px 0;
+  padding-block: clamp(32px, calc(5 * var(--wabuk-vw, 1vw)), 68px) 0;
 }
 .menu-page .menu-category-tabs {
   display: grid;
