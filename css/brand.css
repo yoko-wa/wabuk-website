@@ -216,14 +216,14 @@
 /* ABOUT — emotional hero, independent of the shared compact page heading. */
 .brand-page .brand-hero {
   position:relative; isolation:isolate; display:grid; align-items:center;
-  min-height:clamp(360px,33vw,510px); background:var(--navy);
+  min-height:clamp(180px,16.5vw,255px); background:var(--navy);
   color:var(--light); border-bottom:3px solid var(--yellow); scroll-margin-top:100px;
 }
 .brand-page .brand-hero-photo {
   position:absolute; inset:0 0 0 22%; z-index:-1; margin:0; overflow:hidden;
 }
 .brand-page .brand-hero-photo img {
-  display:block; width:100%; height:100%; object-fit:cover; object-position:100% 0%;
+  display:block; width:100%; height:100%; object-fit:contain; object-position:right center;
 }
 .brand-page .brand-hero-photo::after {
   content:""; position:absolute; inset:0; pointer-events:none;
@@ -233,37 +233,37 @@
   position:absolute; right:16px; bottom:14px; z-index:1;
   padding:5px 9px; background:#202020dc; color:var(--light); border-radius:4px; font-size:.72rem;
 }
-.brand-page .brand-hero-inner { padding-block:clamp(36px,5vw,65px); }
+.brand-page .brand-hero-inner { padding-block:clamp(14px,1.6vw,24px); }
 .brand-page .brand-hero-copy { max-width:32rem; position:relative; }
 .brand-page .brand-hero-label {
-  margin:0 0 18px; font-size:.85rem; font-weight:800; letter-spacing:.16em; color:var(--yellow);
+  margin:0 0 7px; font-size:.75rem; font-weight:800; letter-spacing:.16em; color:var(--yellow);
 }
 .brand-page .brand-hero h1 {
-  margin:0; font-size:clamp(32px,4.2vw,60px); font-weight:900; letter-spacing:-.045em; line-height:1.22;
+  margin:0; font-size:clamp(24px,2.7vw,36px); font-weight:900; letter-spacing:-.045em; line-height:1.15;
   word-break:keep-all; color:var(--light); text-shadow:0 2px 12px #182942;
 }
-.brand-page .brand-hero-rule { width:48px; height:4px; margin:24px 0; background:var(--yellow); border-radius:2px; }
-.brand-page .brand-hero-mission { margin:0 0 12px; font-size:clamp(18px,1.9vw,24px); font-weight:700; word-break:keep-all; }
-.brand-page .brand-hero-description { margin:0; font-size:clamp(15px,1.5vw,18px); line-height:1.75; color:var(--mayo); word-break:keep-all; }
+.brand-page .brand-hero-rule { width:40px; height:3px; margin:8px 0; background:var(--yellow); border-radius:2px; }
+.brand-page .brand-hero-mission { margin:0 0 5px; font-size:clamp(14px,1.3vw,18px); font-weight:700; word-break:keep-all; }
+.brand-page .brand-hero-description { margin:0; font-size:clamp(13px,1.1vw,15px); line-height:1.45; color:var(--mayo); word-break:keep-all; }
 .brand-page .brand-about-art { max-width:500px; width:100%; justify-self:center; box-sizing:border-box; background:var(--mayo); border:0; }
 .brand-page .brand-about-art img { width:100%; height:auto; }
 .brand-page .brand-about-art figcaption { margin:10px 4px 2px; font-size:.75rem; color:var(--black); text-align:right; }
 @media (max-width: 720px) {
   :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero { min-height:0; }
-  :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero-photo { position:relative; inset:auto; z-index:auto; aspect-ratio:1672/941; }
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero-photo { position:relative; inset:auto; z-index:auto; aspect-ratio:3.2/1; background:var(--navy); }
   :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero-photo img { object-fit:contain; object-position:center; }
   :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero-photo::after { background:linear-gradient(0deg,#18294266,transparent 30%); }
-  :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero-inner { padding-block:34px 42px; }
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero-inner { padding-block:12px 16px; }
   :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero-copy { max-width:none; }
-  :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero h1 { font-size:clamp(29px,7vw,42px); }
+  :where(html:not([data-view-mode="pc"])) .brand-page .brand-hero h1 { font-size:clamp(22px,5.6vw,30px); }
 }
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero { min-height:0; }
-:where(html[data-view-mode="mobile"]) .brand-page .brand-hero-photo { position:relative; inset:auto; z-index:auto; aspect-ratio:1672/941; }
+:where(html[data-view-mode="mobile"]) .brand-page .brand-hero-photo { position:relative; inset:auto; z-index:auto; aspect-ratio:3.2/1; background:var(--navy); }
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero-photo img { object-fit:contain; object-position:center; }
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero-photo::after { background:linear-gradient(0deg,#18294266,transparent 30%); }
-:where(html[data-view-mode="mobile"]) .brand-page .brand-hero-inner { padding-block:34px 42px; }
+:where(html[data-view-mode="mobile"]) .brand-page .brand-hero-inner { padding-block:12px 16px; }
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero-copy { max-width:none; }
-:where(html[data-view-mode="mobile"]) .brand-page .brand-hero h1 { font-size:clamp(29px,7vw,42px); }
+:where(html[data-view-mode="mobile"]) .brand-page .brand-hero h1 { font-size:clamp(22px,5.6vw,30px); }
 
 /* Fade only the outer edge of the Our Story illustration. */
 #about-details .brand-story-layout > img {
