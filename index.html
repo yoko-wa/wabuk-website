@@ -294,7 +294,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
   </style>
   <style>
     /* HOME quick links: reserve the original card image proportions for future artwork. */
-    #home > #menu .section-title { margin-bottom: 25px; }
+    #home > #menu .section-title { margin-bottom: 25px; font-size: clamp(27px, calc(3.9 * var(--wabuk-vw, 1vw)), 42px); }
     #home > #menu .home-shortcut {
       display: block;
       color: inherit;
@@ -706,10 +706,10 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     })();
     </script>
 
-    <!-- 와벅 바로가기: 이미지 공간은 추후 공식 이미지 추가용 -->
+    <!-- 와벅 둘러보기: 이미지 공간은 추후 공식 이미지 추가용 -->
     <section class="section" id="menu" aria-labelledby="menu-title">
       <div class="container">
-        <h2 class="section-title" id="menu-title">와벅 바로가기</h2>
+        <h2 class="section-title" id="menu-title">와벅 둘러보기</h2>
         <div class="card-grid">
           <a class="card home-shortcut" href="menu.html">
             <div class="home-shortcut-image" data-shortcut-image="menu" aria-hidden="true"></div>
