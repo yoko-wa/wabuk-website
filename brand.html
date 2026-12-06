@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="brand-document">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-active-section-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-sticky-nav-1">
 </head>
 <body>
   <header class="site-header">
@@ -179,7 +179,14 @@
   </footer>
   <script>
     (() => {
-      const sectionLinks = Array.from(document.querySelectorAll('.brand-section-nav a'));
+      const nav = document.querySelector('.brand-section-nav');
+      const header = document.querySelector('.site-header');
+      const sectionLinks = Array.from(nav.querySelectorAll('a'));
+      const sections = sectionLinks.map((item) => document.getElementById(item.hash.slice(1)));
+      const root = document.documentElement;
+      let headerHeight = 0;
+      let navHeight = 0;
+      let framePending = false;
       const selectSection = (hash) => {
         const selected = sectionLinks.find((item) => item.hash === hash) || sectionLinks[0];
         sectionLinks.forEach((item) => {
@@ -187,15 +194,55 @@
           else item.removeAttribute('aria-current');
         });
       };
+      const measure = () => {
+        headerHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
+        navHeight = Math.ceil(nav.getBoundingClientRect().height);
+        root.style.setProperty('--brand-header-height', headerHeight + 'px');
+        root.style.setProperty('--brand-nav-height', navHeight + 'px');
+      };
+      const updateSection = () => {
+        const unobstructed = Math.max(0, window.innerHeight - headerHeight - navHeight);
+        const marker = headerHeight + navHeight + Math.min(80, unobstructed * 0.2);
+        let current = sections[0];
+        sections.forEach((section) => {
+          if (section && section.getBoundingClientRect().top <= marker) current = section;
+        });
+        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+          current = sections[sections.length - 1];
+        }
+        if (current) selectSection('#' + current.id);
+      };
+      const scheduleUpdate = () => {
+        if (framePending) return;
+        framePending = true;
+        requestAnimationFrame(() => {
+          framePending = false;
+          updateSection();
+        });
+      };
+      const onResize = () => {
+        measure();
+        scheduleUpdate();
+      };
+      measure();
       selectSection(location.hash);
-      window.addEventListener('hashchange', () => selectSection(location.hash));
-      window.addEventListener('popstate', () => selectSection(location.hash));
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', onResize);
+      window.addEventListener('load', onResize);
+      window.addEventListener('hashchange', scheduleUpdate);
+      window.addEventListener('popstate', scheduleUpdate);
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(onResize);
+        if (header) observer.observe(header);
+        observer.observe(nav);
+      }
       sectionLinks.forEach((item) => {
         item.addEventListener('click', (event) => {
           if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           selectSection(item.hash);
         });
       });
+      scheduleUpdate();
 
       const link = document.querySelector('.brand-section-nav a[href="#about-details"]');
       const story = document.getElementById('about-details');
@@ -203,11 +250,11 @@
       link.addEventListener('click', (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        const header = document.querySelector('.site-header');
-        const headerHeight = header ? header.getBoundingClientRect().height : 0;
-        const available = Math.max(0, window.innerHeight - headerHeight);
+        measure();
+        const fixedHeight = headerHeight + navHeight;
+        const available = Math.max(0, window.innerHeight - fixedHeight);
         const rect = story.getBoundingClientRect();
-        const offset = headerHeight + Math.max(0, (available - rect.height) / 2);
+        const offset = fixedHeight + Math.max(0, (available - rect.height) / 2);
         const top = Math.max(0, window.scrollY + rect.top - offset);
         if (location.hash !== '#about-details') history.pushState(null, '', '#about-details');
         story.focus({ preventScroll: true });
