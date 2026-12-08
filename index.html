@@ -318,6 +318,14 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       height: 100%;
       object-fit: cover;
     }
+    /* Keep the complete group illustration visible in both card aspect ratios. */
+    #home > #menu .home-shortcut-image[data-shortcut-image="brand"] {
+      background: #FFF0DB;
+    }
+    #home > #menu .home-shortcut-image[data-shortcut-image="brand"] img {
+      object-fit: contain;
+      object-position: center;
+    }
     #home > #menu .home-shortcut .card-body {
       display: flex;
       align-items: center;
@@ -695,7 +703,9 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
           </a>
 
           <a class="card home-shortcut" href="brand.html">
-            <div class="home-shortcut-image" data-shortcut-image="brand" aria-hidden="true"></div>
+            <div class="home-shortcut-image" data-shortcut-image="brand" aria-hidden="true">
+              <img src="assets/home-brand-mascots.webp" width="1200" height="900" alt="" loading="lazy" decoding="async" onerror="this.hidden=true">
+            </div>
             <div class="card-body">
               <h3>브랜드</h3>
               <svg class="home-shortcut-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
