@@ -690,7 +690,8 @@ body .brand-page .brand-hero .brand-hero-sequence > :is(.brand-hero-phrase, h1) 
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-body .brand-page .brand-hero .brand-hero-phrase {
+body .brand-page .brand-hero .brand-hero-sequence > .brand-hero-phrase {
+  font-family: var(--font-ko);
   font-weight: 400;
   letter-spacing: 0;
   opacity: 0;
