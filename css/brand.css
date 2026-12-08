@@ -542,7 +542,8 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto repeat(5, auto);
 }
-.brand-page > :is(#about-details, #mission, #vision, #philosophy, #values) {
+.brand-page > :is(#about-details, #mission, #vision, #philosophy, #values),
+.brand-page .brand-slides > .brand-section {
   display: grid;
   align-content: center;
   min-width: 0;
@@ -815,5 +816,41 @@ html.brand-document.brand-page-transition {
   body .brand-page .brand-top-stack .brand-hero {
     min-height: 0;
     padding-block: 6px;
+  }
+}
+
+/* Horizontal brand pages. Native stacked content remains available without JS. */
+.brand-page .brand-slide-window,
+.brand-page .brand-slides {
+  min-width: 0;
+  width: 100%;
+}
+html.brand-document.brand-horizontal {
+  scroll-snap-type: none;
+}
+.brand-horizontal .brand-page {
+  grid-template-rows: auto auto;
+}
+.brand-horizontal .brand-slide-window {
+  overflow: hidden;
+  overflow: clip;
+  height: var(--brand-slide-height, auto);
+  touch-action: pan-y pinch-zoom;
+}
+.brand-horizontal .brand-slides {
+  display: flex;
+  align-items: flex-start;
+  transform: translateX(calc(var(--brand-slide-index, 0) * -100%));
+}
+.brand-horizontal .brand-slides > .brand-section {
+  flex: 0 0 100%;
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: 0;
+  scroll-snap-align: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-horizontal .brand-slides.is-ready {
+    transition: transform .6s cubic-bezier(.22,1,.36,1);
   }
 }
