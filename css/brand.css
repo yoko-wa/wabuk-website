@@ -715,3 +715,47 @@ body .brand-page .brand-hero .brand-hero-sequence > .brand-hero-phrase {
   from { opacity: 0; filter: blur(8px); }
   to { opacity: 1; filter: blur(0); }
 }
+
+/* Join the sticky brand navigation to the main header without a shadow seam. */
+html.brand-document .site-header {
+  box-shadow: none;
+}
+.brand-page .brand-section-nav {
+  margin-block: 0;
+  padding-block: 0;
+  top: var(--brand-header-height, 98px);
+}
+
+/* Melted Wabuck Cheese: one fill per active-section change. */
+.brand-page .brand-section-links a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.brand-page .brand-section-links a > span {
+  position: relative;
+  z-index: 1;
+}
+@supports ((mask-image: url("")) or (-webkit-mask-image: url(""))) {
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-page .brand-section-links a[aria-current="location"] {
+      background: var(--light);
+    }
+    .brand-page .brand-section-links a[aria-current="location"]::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 155%;
+      background: var(--cheese);
+      pointer-events: none;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0H100V78C91 78 94 95 86 95C77 95 82 76 71 76C59 76 64 108 52 108C40 108 45 83 34 83C23 83 28 96 18 96C8 96 12 76 0 78Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 110' preserveAspectRatio='none'%3E%3Cpath fill='black' d='M0 0H100V78C91 78 94 95 86 95C77 95 82 76 71 76C59 76 64 108 52 108C40 108 45 83 34 83C23 83 28 96 18 96C8 96 12 76 0 78Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      animation: wabuck-cheese-flow .95s cubic-bezier(.25,.7,.32,1) both;
+    }
+  }
+}
+@keyframes wabuck-cheese-flow {
+  0% { transform: translateY(-100%); }
+  65% { transform: translateY(-16%); }
+  100% { transform: translateY(0); }
+}
