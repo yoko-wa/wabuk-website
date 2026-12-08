@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-sticky-hero-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-horizontal-1">
 </head>
 <body>
   <header class="site-header">
@@ -78,6 +78,8 @@
     </nav>
     </div>
 
+    <div class="brand-slide-window">
+    <div class="brand-slides">
     <section id="about-details" tabindex="-1" class="brand-story brand-section" aria-labelledby="brand-story-title">
       <div class="container brand-story-layout">
         <img src="assets/5632188a-f79b-4901-bf83-a307e15c320f.webp" width="1264" height="843"
@@ -168,6 +170,8 @@
         </div>
       </div>
     </section>
+    </div>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -186,178 +190,160 @@
   </footer>
   <script>
     (() => {
-      const nav = document.querySelector('.brand-section-nav');
+      const root = document.documentElement;
       const header = document.querySelector('.site-header');
       const stack = document.querySelector('.brand-top-stack');
-      const sectionLinks = Array.from(nav.querySelectorAll('a'));
-      const sections = sectionLinks.map((item) => document.getElementById(item.hash.slice(1)));
-      const root = document.documentElement;
-      let headerHeight = 0;
+      const viewport = document.querySelector('.brand-slide-window');
+      const track = document.querySelector('.brand-slides');
+      const links = Array.from(document.querySelectorAll('.brand-section-nav a'));
+      const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+      if (!stack || !viewport || !track || !sections.length || sections.some(section => !section)) return;
+
+      const desktop = matchMedia('(min-width: 721px) and (hover: hover) and (pointer: fine)');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const indexFromHash = () => sections.findIndex(section => '#' + section.id === location.hash);
+      let index = Math.max(0, indexFromHash());
       let fixedHeight = 0;
-      let framePending = false;
-      const selectSection = (hash) => {
-        const selected = sectionLinks.find((item) => item.hash === hash) || sectionLinks[0];
-        sectionLinks.forEach((item) => {
-          if (item === selected) {
-            if (item.getAttribute('aria-current') !== 'location') item.setAttribute('aria-current', 'location');
-          } else if (item.hasAttribute('aria-current')) {
-            item.removeAttribute('aria-current');
-          }
-        });
-      };
+      let wheelUntil = 0;
+      let animationUntil = 0;
+      let layoutFrame = 0;
+
       const measure = () => {
-        headerHeight = header ? header.getBoundingClientRect().height : 0;
+        const headerHeight = header ? header.getBoundingClientRect().height : 0;
         fixedHeight = Math.max(0, headerHeight + stack.getBoundingClientRect().height - 1);
         root.style.setProperty('--brand-header-height', headerHeight + 'px');
         root.style.setProperty('--brand-fixed-height', fixedHeight + 'px');
+        viewport.style.setProperty('--brand-slide-height', Math.ceil(sections[index].getBoundingClientRect().height) + 'px');
       };
-      const updateSection = () => {
-        if (root.classList.contains('brand-page-transition')) return;
-        const unobstructed = Math.max(0, window.innerHeight - fixedHeight);
-        const marker = fixedHeight + Math.min(80, unobstructed * 0.2);
-        let current = sections[0];
-        sections.forEach((section) => {
-          if (section && section.getBoundingClientRect().top <= marker) current = section;
-        });
-        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
-          current = sections[sections.length - 1];
-        }
-        if (current) selectSection('#' + current.id);
-      };
-      const scheduleUpdate = () => {
-        if (framePending) return;
-        framePending = true;
-        requestAnimationFrame(() => {
-          framePending = false;
-          updateSection();
+      const scheduleMeasure = () => {
+        if (layoutFrame) return;
+        layoutFrame = requestAnimationFrame(() => {
+          layoutFrame = 0;
+          measure();
         });
       };
-      const onResize = () => {
+      const render = () => {
+        track.style.setProperty('--brand-slide-index', index);
+        links.forEach((link, i) => {
+          if (i === index) {
+            if (link.getAttribute('aria-current') !== 'location') link.setAttribute('aria-current', 'location');
+          } else if (link.hasAttribute('aria-current')) {
+            link.removeAttribute('aria-current');
+          }
+        });
+        sections.forEach((section, i) => {
+          if (i === index) {
+            section.removeAttribute('inert');
+            section.removeAttribute('aria-hidden');
+          } else {
+            section.setAttribute('inert', '');
+            section.setAttribute('aria-hidden', 'true');
+          }
+        });
         measure();
-        scheduleUpdate();
       };
-      measure();
-      selectSection(location.hash);
-      window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', onResize);
-      window.addEventListener('load', onResize);
-      window.addEventListener('hashchange', scheduleUpdate);
-      window.addEventListener('popstate', scheduleUpdate);
+      const alignContent = () => {
+        const top = Math.max(0, window.scrollY + viewport.getBoundingClientRect().top - fixedHeight);
+        if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: 'instant' });
+      };
+      const moveTo = (next, historyMode = 'replace', focus = false) => {
+        if (next < 0 || next >= sections.length) return false;
+        const previous = sections[index];
+        const changed = next !== index;
+        if (changed && previous.contains(document.activeElement)) focus = true;
+        index = next;
+        // Move focus out before making the previous section inert.
+        if (focus) links[index].focus({ preventScroll: true });
+        if (changed) animationUntil = performance.now() + (reduced.matches ? 0 : 600);
+        render();
+        const hash = '#' + sections[index].id;
+        if (historyMode && location.hash !== hash) {
+          if (historyMode === 'push') history.pushState(null, '', hash);
+          else history.replaceState(null, '', hash);
+        }
+        alignContent();
+        return changed;
+      };
+
+      root.classList.add('brand-horizontal');
+      render();
+      if (indexFromHash() >= 0) alignContent();
+      requestAnimationFrame(() => requestAnimationFrame(() => track.classList.add('is-ready')));
+      window.addEventListener('resize', scheduleMeasure);
+      window.addEventListener('load', scheduleMeasure);
+      if (document.fonts) document.fonts.ready.then(scheduleMeasure);
       if ('ResizeObserver' in window) {
-        const observer = new ResizeObserver(onResize);
+        const observer = new ResizeObserver(scheduleMeasure);
         if (header) observer.observe(header);
         observer.observe(stack);
+        sections.forEach(section => observer.observe(section));
       }
-      // Desktop: one deliberate wheel gesture advances one section.
-      // Touch, keyboard and oversized sections retain native scrolling.
-      const desktop = matchMedia('(min-width: 721px) and (hover: hover) and (pointer: fine)');
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      let transition = null;
-      let wheelUntil = 0;
-      const inset = () => fixedHeight;
-      const targetTop = section => Math.max(0, Math.min(
-        window.scrollY + section.getBoundingClientRect().top - inset(),
-        root.scrollHeight - window.innerHeight
-      ));
-      const stopTransition = () => {
-        if (transition) cancelAnimationFrame(transition.frame);
-        transition = null;
-        root.classList.remove('brand-page-transition');
-        scheduleUpdate();
-      };
-      const moveTo = (section, updateHash = false, focus = false) => {
-        stopTransition();
-        measure();
-        if (updateHash && location.hash !== '#' + section.id) {
-          history.pushState(null, '', '#' + section.id);
-        }
-        if (focus) section.focus({ preventScroll: true });
-        const top = targetTop(section);
-        if (reduced.matches) {
-          window.scrollTo({ top, behavior: 'instant' });
-          selectSection('#' + section.id);
-          return;
-        }
-        const from = window.scrollY;
-        const began = performance.now();
-        const state = { frame: 0, section };
-        transition = state;
-        root.classList.add('brand-page-transition');
-        selectSection('#' + section.id);
-        const step = now => {
-          if (transition !== state) return;
-          const t = Math.min(1, (now - began) / 600);
-          const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-          window.scrollTo({ top: from + (top - from) * eased, behavior: 'instant' });
-          if (t < 1) state.frame = requestAnimationFrame(step);
-          else {
-            transition = null;
-            root.classList.remove('brand-page-transition');
-            scheduleUpdate();
-          }
-        };
-        state.frame = requestAnimationFrame(step);
-      };
-      sectionLinks.forEach(item => {
-        item.addEventListener('click', event => {
+      links.forEach((link, i) => {
+        link.addEventListener('click', event => {
           if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          const section = document.getElementById(item.hash.slice(1));
-          if (!section) return;
           event.preventDefault();
-          moveTo(section, true, true);
+          moveTo(i, 'push', true);
         });
       });
+      const followHash = () => {
+        const next = indexFromHash();
+        if (next >= 0) moveTo(next, null);
+        else if (!location.hash) moveTo(0, null);
+      };
+      window.addEventListener('hashchange', followHash);
+      window.addEventListener('popstate', followHash);
+
+      // Vertical mouse wheel advances horizontally only at the panel's edges.
       window.addEventListener('wheel', event => {
-        if (!desktop.matches || root.dataset.viewMode === 'mobile' || reduced.matches ||
-            event.ctrlKey || event.shiftKey || event.defaultPrevented ||
-            Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !event.deltaY ||
-            (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+        if (!desktop.matches || root.dataset.viewMode === 'mobile' ||
+            event.ctrlKey || event.shiftKey || event.defaultPrevented || !event.deltaY ||
+            Math.abs(event.deltaY) <= Math.abs(event.deltaX) ||
+            (event.target instanceof Element && event.target.closest('.site-footer, input, textarea, select, [contenteditable="true"]'))) return;
+        const rect = viewport.getBoundingClientRect();
+        if (rect.bottom <= fixedHeight + 1 || rect.top >= window.innerHeight) return;
+        const direction = event.deltaY > 0 ? 1 : -1;
+        const next = index + direction;
         const now = performance.now();
-        if (transition || now < wheelUntil) {
+        if (now < animationUntil || now < wheelUntil) {
           event.preventDefault();
           wheelUntil = now + 180;
           return;
         }
-        const line = inset();
-        const first = sections[0].getBoundingClientRect();
-        const last = sections[sections.length - 1].getBoundingClientRect();
-        if (first.top > line + 3) {
-          if (event.deltaY > 0 && first.top < window.innerHeight) {
-            event.preventDefault();
-            wheelUntil = now + 180;
-            moveTo(sections[0]);
-          }
-          return;
-        }
-        if (last.bottom <= line) return;
-        const index = sections.findIndex(section => {
-          const rect = section.getBoundingClientRect();
-          return rect.top <= line + 3 && rect.bottom > line + 3;
-        });
-        if (index < 0) return;
-        const rect = sections[index].getBoundingClientRect();
-        const down = event.deltaY > 0;
-        if (down && rect.bottom > window.innerHeight + 4) return;
-        if (!down && rect.top < line - 4) return;
-        const next = sections[index + (down ? 1 : -1)];
-        if (!next) return; // Allow access to the introductory banner and footer.
+        // Allow normal scrolling to read tall sections and reach the footer.
+        if (direction > 0 && rect.bottom > window.innerHeight + 4) return;
+        if (direction < 0 && rect.top < fixedHeight - 4) return;
+        if (next < 0 || next >= sections.length) return;
         event.preventDefault();
         wheelUntil = now + 180;
         moveTo(next);
       }, { passive: false });
-      const interrupt = () => {
-        if (!transition) return;
-        stopTransition();
-      };
-      window.addEventListener('pointerdown', interrupt, { passive: true });
-      window.addEventListener('touchstart', interrupt, { passive: true });
-      window.addEventListener('keydown', event => {
-        if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Escape'].includes(event.key)) interrupt();
+
+      // A horizontal swipe changes pages; vertical touch scrolling stays native.
+      let touch = null;
+      viewport.addEventListener('touchstart', event => {
+        touch = event.touches.length === 1
+          ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+          : null;
+      }, { passive: true });
+      viewport.addEventListener('touchcancel', () => { touch = null; }, { passive: true });
+      viewport.addEventListener('touchend', event => {
+        if (!touch || !event.changedTouches.length) { touch = null; return; }
+        const dx = event.changedTouches[0].clientX - touch.x;
+        const dy = event.changedTouches[0].clientY - touch.y;
+        touch = null;
+        if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+          moveTo(index + (dx < 0 ? 1 : -1));
+        }
+      }, { passive: true });
+      document.addEventListener('keydown', event => {
+        if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+            !['ArrowLeft', 'ArrowRight'].includes(event.key) ||
+            (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"], button, a:not(.brand-section-nav a)'))) return;
+        const next = index + (event.key === 'ArrowRight' ? 1 : -1);
+        if (next < 0 || next >= sections.length) return;
+        event.preventDefault();
+        moveTo(next, 'replace', true);
       });
-      window.addEventListener('popstate', interrupt);
-      window.addEventListener('resize', interrupt);
-      if (reduced.addEventListener) reduced.addEventListener('change', interrupt);
-      scheduleUpdate();
     })();
   </script>
 </body>
