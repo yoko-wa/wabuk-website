@@ -855,3 +855,44 @@ html.brand-document.brand-horizontal {
     transition: transform .6s cubic-bezier(.22,1,.36,1);
   }
 }
+
+/* BRAND only: compact fixed footer, with measured space reserved for it. */
+html.brand-document.brand-horizontal { scroll-padding-bottom: var(--brand-footer-height, 64px); }
+html.brand-horizontal body { padding-bottom: var(--brand-footer-height, 64px); }
+.brand-horizontal .brand-slides > .brand-section {
+  min-height: max(0px, calc(100vh - var(--brand-fixed-height, 320px) - var(--brand-footer-height, 64px)));
+  min-height: max(0px, calc(100dvh - var(--brand-fixed-height, 320px) - var(--brand-footer-height, 64px)));
+}
+html.brand-horizontal .site-footer {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  box-shadow: 0 -1px 8px #20202019;
+}
+html.brand-horizontal .site-footer > .container {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+html.brand-horizontal .site-footer .footer-brand { flex: none; }
+html.brand-horizontal .site-footer .footer-logo { width: 88px; height: auto; margin: 0; }
+html.brand-horizontal .site-footer .footer-symbol { width: 30px; height: 30px; margin: 0; }
+html.brand-horizontal .site-footer .footer-brand + small { margin: 0; font-size: .72rem; line-height: 1.35; }
+html.brand-horizontal .site-footer .view-switch { flex: none; width: auto; margin: 0; padding: 0; }
+html.brand-horizontal .site-footer .view-switch[hidden] { display: none; }
+@media (max-width: 540px) {
+  html.brand-horizontal:not([data-view-mode="pc"]) .site-footer { flex-wrap: wrap; justify-content: center; gap: 4px 10px; padding-block-start: 5px; }
+  html.brand-horizontal:not([data-view-mode="pc"]) .site-footer > .container { flex: 0 1 auto; justify-content: center; gap: 7px; }
+}
+html.brand-horizontal[data-view-mode="mobile"] .site-footer { flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+html.brand-horizontal[data-view-mode="mobile"] .site-footer > .container { flex: 0 1 auto; justify-content: center; gap: 7px; }
