@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-hero-sequence-3">
+  <link rel="stylesheet" href="css/brand.css?v=brand-cheese-nav-1">
 </head>
 <body>
   <header class="site-header">
@@ -195,13 +195,16 @@
       const selectSection = (hash) => {
         const selected = sectionLinks.find((item) => item.hash === hash) || sectionLinks[0];
         sectionLinks.forEach((item) => {
-          if (item === selected) item.setAttribute('aria-current', 'location');
-          else item.removeAttribute('aria-current');
+          if (item === selected) {
+            if (item.getAttribute('aria-current') !== 'location') item.setAttribute('aria-current', 'location');
+          } else if (item.hasAttribute('aria-current')) {
+            item.removeAttribute('aria-current');
+          }
         });
       };
       const measure = () => {
-        headerHeight = header ? Math.ceil(header.getBoundingClientRect().height) : 0;
-        navHeight = Math.ceil(nav.getBoundingClientRect().height);
+        headerHeight = header ? header.getBoundingClientRect().height : 0;
+        navHeight = nav.getBoundingClientRect().height;
         root.style.setProperty('--brand-header-height', headerHeight + 'px');
         root.style.setProperty('--brand-nav-height', navHeight + 'px');
       };
