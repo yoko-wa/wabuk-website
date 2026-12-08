@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-mobile-tab-fit-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-mobile-panel-fit-1">
 </head>
 <body>
   <header class="site-header">
@@ -232,8 +232,26 @@
         const schedule = () => {
           if (!frame) frame = requestAnimationFrame(sync);
         };
-        const resize = () => { measureNav(); schedule(); };
+        const editorial = sections.map(section => ({
+          section,
+          layout: section.querySelector('.brand-story-layout'),
+          copy: section.querySelector('.brand-story-layout > div:not(.brand-vision-placeholder)')
+        })).filter(item => item.layout && item.copy);
+        const fitArtwork = () => {
+          editorial.forEach(({ section, layout, copy }) => {
+            const style = getComputedStyle(section);
+            const gap = parseFloat(getComputedStyle(layout).rowGap) || 0;
+            const reserve = Math.ceil(copy.getBoundingClientRect().height +
+              (parseFloat(style.paddingTop) || 0) +
+              (parseFloat(style.paddingBottom) || 0) + gap + 2) + 'px';
+            if (section.style.getPropertyValue('--brand-mobile-art-reserved') !== reserve) {
+              section.style.setProperty('--brand-mobile-art-reserved', reserve);
+            }
+          });
+        };
+        const resize = () => { measureNav(); fitArtwork(); schedule(); };
         measureNav();
+        fitArtwork();
         sync();
         window.addEventListener('scroll', schedule, { passive: true });
         window.addEventListener('resize', resize, { passive: true });
@@ -242,6 +260,7 @@
         if ('ResizeObserver' in window) {
           const observer = new ResizeObserver(resize);
           observer.observe(stack);
+          editorial.forEach(({ copy }) => observer.observe(copy));
           sections.forEach(section => observer.observe(section));
         }
         links.forEach((link, i) => {
