@@ -334,3 +334,17 @@ body .menu-page .menu-banner {
               linear-gradient(to bottom, transparent, #000 var(--photo-feather), #000 calc(100% - var(--photo-feather)), transparent);
   mask-composite: intersect;
 }
+
+/* Mobile product photos: preserve original sharpness; desktop remains unchanged. */
+@media (max-width: 720px) {
+  html:not([data-view-mode="pc"]) .menu-page :is(#burger-products, #side-products) img.burger-photo:not([hidden]) {
+    filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+html[data-view-mode="mobile"] .menu-page :is(#burger-products, #side-products) img.burger-photo:not([hidden]) {
+  filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
