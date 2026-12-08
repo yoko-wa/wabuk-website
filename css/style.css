@@ -741,3 +741,26 @@ body .brand-page .brand-hero .brand-hero-description {
   line-height: 1.35;
   margin: 0;
 }
+
+/* Match the BRAND hero typography on the other three yellow page banners.
+   Keep their existing content, spacing, minimum height and palette. */
+body :is(.menu-page .menu-banner, .news-page .news-banner, .store-page .store-banner) .page-label {
+  font: normal 800 15px/1.2 var(--font-en);
+  letter-spacing: .12em;
+}
+body :is(.menu-page .menu-banner, .news-page .news-banner, .store-page .store-banner) h1 {
+  font-family: var(--brand-font);
+  font-weight: 900;
+  font-style: normal;
+  font-size: clamp(21px, calc(2.65 * var(--wabuk-vw, 1vw)), 36px);
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+body :is(.menu-page .menu-banner, .news-page .news-banner, .store-page .store-banner) p:not(.page-label) {
+  font-family: var(--font-ko);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+}
