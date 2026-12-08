@@ -669,3 +669,46 @@ html[data-view-mode="mobile"] .brand-page .brand-section-links a span:not(:lang(
     transform: translateX(16px);
   }
 }
+
+/* ABOUT WABUCK: fixed label, three introductory phrases, then the permanent title.
+   Stack the phrases in one grid cell so the banner never shifts as text changes. */
+body .brand-page .brand-hero .brand-hero-sequence {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  margin-block: 7px 0;
+}
+body .brand-page .brand-hero .brand-hero-sequence > :is(.brand-hero-phrase, h1) {
+  grid-area: 1 / 1;
+  margin: 0;
+  color: var(--black);
+  font-size: clamp(21px, calc(2.65 * var(--wabuk-vw, 1vw)), 36px);
+  font-weight: 900;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+  text-align: center;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+body .brand-page .brand-hero .brand-hero-phrase {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-hero-sequence > .brand-hero-phrase {
+    animation: wabuck-hero-phrase 2.6s ease-in-out both;
+    animation-delay: calc(var(--phrase-index, 0) * 2.6s);
+  }
+  .brand-hero-sequence > h1 {
+    animation: wabuck-hero-final .55s ease-out 7.8s both;
+  }
+}
+@keyframes wabuck-hero-phrase {
+  0% { opacity: 0; }
+  16%, 84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes wabuck-hero-final {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
