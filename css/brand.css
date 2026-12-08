@@ -920,3 +920,50 @@ html.brand-horizontal[data-view-mode="mobile"] .site-footer { flex-wrap: nowrap;
 html.brand-horizontal[data-view-mode="mobile"] .site-footer > .container { flex: 1 1 0; gap: 5px; }
 html.brand-horizontal[data-view-mode="mobile"] .site-footer .footer-symbol { width: 26px; height: 26px; }
 html.brand-horizontal[data-view-mode="mobile"] .site-footer .footer-brand + small { font-size: .65rem; }
+
+/* Mobile BRAND: normal header/footer and a single sticky section navigation.
+   Native vertical snapping preserves scrolling inside taller editorial sections. */
+html.brand-document.brand-mobile {
+  scroll-padding-top: var(--brand-mobile-nav-height, 58px);
+  scroll-padding-bottom: 0;
+  scroll-snap-type: y mandatory;
+}
+html.brand-mobile .site-header {
+  position: relative;
+  top: auto;
+  scroll-snap-align: start;
+}
+html.brand-mobile .brand-page {
+  display: block;
+}
+html.brand-mobile .brand-top-stack {
+  position: static;
+}
+html.brand-mobile .brand-section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+html.brand-mobile .brand-slides {
+  display: block;
+  transform: none;
+}
+html.brand-mobile .brand-slide-window {
+  height: auto;
+  overflow: visible;
+  touch-action: auto;
+}
+html.brand-mobile .brand-slides > .brand-section {
+  min-height: max(0px, calc(100vh - var(--brand-mobile-nav-height, 58px)));
+  min-height: max(0px, calc(100dvh - var(--brand-mobile-nav-height, 58px)));
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+html.brand-mobile .site-footer {
+  scroll-snap-align: end;
+  scroll-snap-stop: always;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.brand-document.brand-mobile { scroll-snap-type: y proximity; }
+}
