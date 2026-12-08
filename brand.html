@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-mobile-vertical-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-mobile-values-1">
 </head>
 <body>
   <header class="site-header">
@@ -210,11 +210,11 @@
       if (isMobile()) {
         const nav = document.querySelector('.brand-section-nav');
         root.classList.add('brand-mobile');
-        stack.after(nav); // The button bar sticks independently of the intro banner.
+        // Keep the intro banner and button bar together as one sticky stack.
         let frame = 0;
         let active = -1;
         const measureNav = () => root.style.setProperty('--brand-mobile-nav-height',
-          Math.ceil(nav.getBoundingClientRect().height) + 'px');
+          Math.ceil(stack.getBoundingClientRect().height) + 'px');
         const sync = () => {
           frame = 0;
           const boundary = Math.max(0, nav.getBoundingClientRect().bottom) + 8;
@@ -241,7 +241,7 @@
         if (document.fonts) document.fonts.ready.then(resize);
         if ('ResizeObserver' in window) {
           const observer = new ResizeObserver(resize);
-          observer.observe(nav);
+          observer.observe(stack);
           sections.forEach(section => observer.observe(section));
         }
         links.forEach((link, i) => {
