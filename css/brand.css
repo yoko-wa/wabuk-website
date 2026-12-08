@@ -612,3 +612,60 @@ html[data-view-mode="mobile"] .brand-page .brand-section-links a { min-height: 5
 html[data-view-mode="mobile"] .brand-page .brand-section-links a:last-child:nth-child(5) { grid-column: auto; }
 html[data-view-mode="mobile"] .brand-page .brand-section-links a span:lang(en) { font-size: .62rem; line-height: 1.2; }
 html[data-view-mode="mobile"] .brand-page .brand-section-links a span:not(:lang(en)) { font-size: .72rem; line-height: 1.3; }
+
+/* Mirror the four editorial sections on wide screens only.
+   Keep the existing mobile reading order, artwork, and missing-image fallbacks. */
+@media (min-width: 721px) {
+  html:not([data-view-mode="mobile"]) :is(#about-details, #vision) .brand-story-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  }
+  html:not([data-view-mode="mobile"]) :is(#about-details, #vision) .brand-story-layout > :is(img, .brand-vision-placeholder) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  html:not([data-view-mode="mobile"]) :is(#about-details, #vision) :is(.brand-about-copy, .brand-vision-copy) {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right;
+  }
+  html:not([data-view-mode="mobile"]) :is(#about-details, #vision) :is(.brand-about-copy, .brand-vision-copy) > p:not(.brand-eyebrow) {
+    margin-inline: auto 0;
+  }
+  html:not([data-view-mode="mobile"]) :is(#about-details, #vision) :is(.brand-about-copy, .brand-vision-copy) > p.brand-quote {
+    padding-inline: 0 12px;
+    border-inline-start: 0;
+    border-inline-end: 4px solid var(--brand-yellow);
+  }
+  html:not([data-view-mode="mobile"]) :is(#mission, #philosophy) .brand-story-layout:has(> img:not([hidden])) {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  }
+  html:not([data-view-mode="mobile"]) :is(#mission, #philosophy) .brand-story-layout > img:not([hidden]) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  html:not([data-view-mode="mobile"]) :is(#mission, #philosophy) .brand-story-layout:has(> img:not([hidden])) > :is(.brand-mission-copy, .brand-philosophy-copy) {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    text-align: left;
+  }
+  html:not([data-view-mode="mobile"]) :is(#mission, #philosophy) .brand-story-layout:has(> img:not([hidden])) > :is(.brand-mission-copy, .brand-philosophy-copy) > p:not(.brand-eyebrow) {
+    margin-inline: 0 auto;
+  }
+  html:not([data-view-mode="mobile"]) :is(#mission, #philosophy) .brand-story-layout:has(> img:not([hidden])) > :is(.brand-mission-copy, .brand-philosophy-copy) > p.brand-quote {
+    padding-inline: 12px 0;
+    border-inline-start: 4px solid var(--brand-yellow);
+    border-inline-end: 0;
+  }
+}
+@media (min-width: 901px) {
+  html:not([data-view-mode="mobile"]) #about-details .brand-story-layout > img,
+  html:not([data-view-mode="mobile"]) #vision :is(.brand-vision-image, .brand-vision-placeholder) {
+    transform: translateX(-16px);
+  }
+  html:not([data-view-mode="mobile"]) #mission .brand-mission-image,
+  html:not([data-view-mode="mobile"]) #philosophy .brand-philosophy-image {
+    transform: translateX(16px);
+  }
+}
