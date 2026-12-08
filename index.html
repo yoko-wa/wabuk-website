@@ -326,6 +326,25 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       object-fit: contain;
       object-position: center;
     }
+    /* Store concept: keep the complete interior image and identify the rendering. */
+    #home > #menu .home-shortcut-image[data-shortcut-image="store"] {
+      position: relative;
+      background: var(--mayo);
+    }
+    #home > #menu .home-shortcut-image[data-shortcut-image="store"] img {
+      object-fit: contain;
+      object-position: center;
+    }
+    #home > #menu .home-store-concept-label {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: rgba(32,32,32,.82);
+      color: #FFFFFF;
+      font: 400 .68rem/1.5 var(--font-ko);
+    }
     #home > #menu .home-shortcut .card-body {
       display: flex;
       align-items: center;
@@ -695,7 +714,10 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
           </a>
 
           <a class="card home-shortcut" href="store.html">
-            <div class="home-shortcut-image" data-shortcut-image="store" aria-hidden="true"></div>
+            <div class="home-shortcut-image" data-shortcut-image="store">
+              <img src="assets/home-store-interior.webp" width="1400" height="788" alt="와벅 매장의 실내 인테리어 예상 이미지" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=true">
+              <span class="home-store-concept-label">AI 연출 이미지 · 매장 콘셉트</span>
+            </div>
             <div class="card-body">
               <h3>매장</h3>
               <svg class="home-shortcut-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
