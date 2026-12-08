@@ -1060,3 +1060,12 @@ html.brand-mobile body .brand-page .brand-top-stack .brand-hero {
 html.brand-mobile :is(#mission, #philosophy) .brand-story-layout > img:not([hidden]) {
   order: -1;
 }
+
+/* Mobile: keep PHILOSOPHY on one line within the existing equal-width tabs. */
+html.brand-mobile .brand-section-links a[href="#philosophy"] > span:lang(en) {
+  font-size: min(.62rem, 2.2vw, calc((100vw - 56px) / 38));
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+  letter-spacing: -.015em;
+}
