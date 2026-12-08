@@ -718,6 +718,24 @@ body .brand-page .brand-hero .brand-hero-sequence > .brand-hero-phrase {
   to { opacity: 1; filter: blur(0); }
 }
 
+/* Mobile: keep the final title crisp after its entrance, without a persistent filter layer. */
+@keyframes wabuck-hero-final-mobile {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 720px) {
+    html:not([data-view-mode="pc"]) .brand-hero-sequence > h1 {
+      animation-name: wabuck-hero-final-mobile;
+      filter: none;
+    }
+  }
+  html[data-view-mode="mobile"] .brand-hero-sequence > h1 {
+    animation-name: wabuck-hero-final-mobile;
+    filter: none;
+  }
+}
+
 /* Join the sticky brand navigation to the main header without a divider or pixel seam. */
 html.brand-document .site-header {
   border-bottom: 0;
