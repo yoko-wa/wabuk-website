@@ -321,3 +321,15 @@ body .menu-page .menu-banner {
   height: 48px;
   flex: none;
 }
+
+/* Soft photo edges: BURGER and SIDE only; preserve the original product image. */
+.menu-page :is(#burger-products, #side-products) img.burger-photo:not([hidden]) {
+  --photo-feather: 5%;
+  background: #FFFFFF;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--photo-feather), #000 calc(100% - var(--photo-feather)), transparent),
+                      linear-gradient(to bottom, transparent, #000 var(--photo-feather), #000 calc(100% - var(--photo-feather)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 var(--photo-feather), #000 calc(100% - var(--photo-feather)), transparent),
+              linear-gradient(to bottom, transparent, #000 var(--photo-feather), #000 calc(100% - var(--photo-feather)), transparent);
+  mask-composite: intersect;
+}
