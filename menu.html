@@ -412,6 +412,50 @@
     })();
   </script>
 
+  <script>
+    // Reveal product cards once, in menu order, as they enter the viewport.
+    (() => {
+      if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
+      const cards = Array.from(document.querySelectorAll('.menu-page .burger-grid > .burger-card'));
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const active = new Set();
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry =>
+          entry.isIntersecting && !entry.target.closest('[hidden]')
+        ).sort((a, b) => cards.indexOf(a.target) - cards.indexOf(b.target));
+
+        visible.forEach((entry, index) => {
+          observer.unobserve(entry.target);
+          if (motion.matches) return;
+          try {
+            const animation = entry.target.animate(
+              [{ opacity: 0, transform: 'translateY(12px)' },
+               { opacity: 1, transform: 'translateY(0)' }],
+              { duration: 500, delay: Math.min(index, 3) * 80,
+                easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }
+            );
+            active.add(animation);
+            const cleanup = () => active.delete(animation);
+            animation.addEventListener('finish', cleanup, { once: true });
+            animation.addEventListener('cancel', cleanup, { once: true });
+          } catch (_) {
+            // Leave the card visible if animation is unsupported or fails.
+          }
+        });
+      }, { threshold: 0 });
+      cards.forEach(card => observer.observe(card));
+
+      const onMotionChange = event => {
+        if (event.matches) {
+          active.forEach(animation => animation.cancel());
+          active.clear();
+        }
+      };
+      if (motion.addEventListener) motion.addEventListener('change', onMotionChange);
+      else if (motion.addListener) motion.addListener(onMotionChange);
+    })();
+  </script>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-brand">
