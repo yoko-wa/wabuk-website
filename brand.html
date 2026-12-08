@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-fullpage-2">
+  <link rel="stylesheet" href="css/brand.css?v=brand-sticky-hero-1">
 </head>
 <body>
   <header class="site-header">
@@ -45,6 +45,7 @@
   </header>
 
     <main class="brand-page">
+    <div class="brand-top-stack">
     <section id="about" class="brand-hero" aria-labelledby="brand-hero-title">
       <template id="brand-hero-photo-template">
       <figure class="brand-hero-photo">
@@ -75,6 +76,7 @@
         <a href="#values"><span lang="en">CORE VALUES</span><span>가치</span></a>
       </div>
     </nav>
+    </div>
 
     <section id="about-details" tabindex="-1" class="brand-story brand-section" aria-labelledby="brand-story-title">
       <div class="container brand-story-layout">
@@ -186,11 +188,12 @@
     (() => {
       const nav = document.querySelector('.brand-section-nav');
       const header = document.querySelector('.site-header');
+      const stack = document.querySelector('.brand-top-stack');
       const sectionLinks = Array.from(nav.querySelectorAll('a'));
       const sections = sectionLinks.map((item) => document.getElementById(item.hash.slice(1)));
       const root = document.documentElement;
       let headerHeight = 0;
-      let navHeight = 0;
+      let fixedHeight = 0;
       let framePending = false;
       const selectSection = (hash) => {
         const selected = sectionLinks.find((item) => item.hash === hash) || sectionLinks[0];
@@ -204,14 +207,14 @@
       };
       const measure = () => {
         headerHeight = header ? header.getBoundingClientRect().height : 0;
-        navHeight = nav.getBoundingClientRect().height;
+        fixedHeight = Math.max(0, headerHeight + stack.getBoundingClientRect().height - 1);
         root.style.setProperty('--brand-header-height', headerHeight + 'px');
-        root.style.setProperty('--brand-nav-height', navHeight + 'px');
+        root.style.setProperty('--brand-fixed-height', fixedHeight + 'px');
       };
       const updateSection = () => {
         if (root.classList.contains('brand-page-transition')) return;
-        const unobstructed = Math.max(0, window.innerHeight - headerHeight - navHeight);
-        const marker = headerHeight + navHeight + Math.min(80, unobstructed * 0.2);
+        const unobstructed = Math.max(0, window.innerHeight - fixedHeight);
+        const marker = fixedHeight + Math.min(80, unobstructed * 0.2);
         let current = sections[0];
         sections.forEach((section) => {
           if (section && section.getBoundingClientRect().top <= marker) current = section;
@@ -243,7 +246,7 @@
       if ('ResizeObserver' in window) {
         const observer = new ResizeObserver(onResize);
         if (header) observer.observe(header);
-        observer.observe(nav);
+        observer.observe(stack);
       }
       // Desktop: one deliberate wheel gesture advances one section.
       // Touch, keyboard and oversized sections retain native scrolling.
@@ -251,7 +254,7 @@
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       let transition = null;
       let wheelUntil = 0;
-      const inset = () => Math.max(0, headerHeight + navHeight - 1);
+      const inset = () => fixedHeight;
       const targetTop = section => Math.max(0, Math.min(
         window.scrollY + section.getBoundingClientRect().top - inset(),
         root.scrollHeight - window.innerHeight
