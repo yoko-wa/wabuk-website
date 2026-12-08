@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-fullpage-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-fullpage-2">
 </head>
 <body>
   <header class="site-header">
@@ -318,7 +318,15 @@
         const line = inset();
         const first = sections[0].getBoundingClientRect();
         const last = sections[sections.length - 1].getBoundingClientRect();
-        if (first.top > line + 3 || last.bottom <= line) return;
+        if (first.top > line + 3) {
+          if (event.deltaY > 0 && first.top < window.innerHeight) {
+            event.preventDefault();
+            wheelUntil = now + 180;
+            moveTo(sections[0]);
+          }
+          return;
+        }
+        if (last.bottom <= line) return;
         const index = sections.findIndex(section => {
           const rect = section.getBoundingClientRect();
           return rect.top <= line + 3 && rect.bottom > line + 3;
