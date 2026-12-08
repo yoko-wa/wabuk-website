@@ -535,18 +535,19 @@
   html:not([data-view-mode="mobile"]) #vision .brand-vision-image { transform: translateX(16px); }
 }
 
-/* Equal-height Story, Mission, Vision and Philosophy sections.
-   The tallest natural section (normally Mission) determines the shared
-   responsive row height; content stays centered without clipping. */
+/* Full-page brand sections: each fills the visible area below both sticky bars.
+   Minimum height, rather than fixed height, keeps longer content readable. */
 .brand-page {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto repeat(4, 1fr) auto;
+  grid-template-rows: auto auto repeat(5, auto);
 }
-.brand-page > :is(#about-details, #mission, #vision, #philosophy) {
+.brand-page > :is(#about-details, #mission, #vision, #philosophy, #values) {
   display: grid;
   align-content: center;
   min-width: 0;
+  min-height: calc(100vh - var(--brand-header-height, 95px) - var(--brand-nav-height, 71px) + 1px);
+  min-height: calc(100dvh - var(--brand-header-height, 95px) - var(--brand-nav-height, 71px) + 1px);
 }
 
 /* Mission: wrap complete short phrases on mobile, not isolated words.
@@ -761,4 +762,29 @@ html.brand-document .site-header {
   0% { transform: translateY(-100%); }
   65% { transform: translateY(-16%); }
   100% { transform: translateY(0); }
+}
+
+/* Native scroll snap on touch/mobile; never force a short viewport to clip text. */
+html.brand-document {
+  scroll-padding-top: calc(var(--brand-header-height, 95px) + var(--brand-nav-height, 71px) - 1px);
+}
+.brand-page > .brand-section {
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.brand-document {
+    scroll-snap-type: y proximity;
+  }
+  html.brand-document .brand-hero {
+    scroll-snap-align: start;
+  }
+  html.brand-document .site-footer {
+    scroll-snap-align: end;
+  }
+  @media (min-width: 721px) and (hover: hover) and (pointer: fine) {
+    html.brand-document:not([data-view-mode="mobile"]) {
+      scroll-snap-type: none;
+    }
+  }
 }
