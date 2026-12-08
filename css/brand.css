@@ -1055,3 +1055,8 @@ html.brand-mobile body .brand-page .brand-top-stack .brand-hero {
     animation-name: wabuck-hero-phrase-mobile;
   }
 }
+
+/* Mobile only: show the artwork before the copy in Mission and Philosophy. */
+html.brand-mobile :is(#mission, #philosophy) .brand-story-layout > img:not([hidden]) {
+  order: -1;
+}
