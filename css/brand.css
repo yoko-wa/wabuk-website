@@ -1083,7 +1083,7 @@ html.brand-mobile .brand-page {
 html.brand-mobile .brand-slides > .brand-section {
   min-height: var(--brand-mobile-panel-height);
 }
-html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) {
+html.brand-mobile :is(#about-details, #mission, #vision, #philosophy).brand-section {
   padding-block: clamp(10px, 2dvh, 18px);
 }
 html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout {
