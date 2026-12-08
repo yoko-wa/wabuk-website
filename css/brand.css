@@ -1032,12 +1032,26 @@ html.brand-mobile #values .brand-value-card > p:last-child {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-/* Free space on short phones without clipping the animated heading or value text. */
+/* Keep the mobile intro banner at its compact content height at every viewport height.
+   Browser toolbar expansion/collapse must not switch the banner's minimum height. */
+html.brand-mobile body .brand-page .brand-top-stack .brand-hero {
+  min-height: 0;
+  padding-block: 6px;
+}
 @media (max-height: 720px) {
-  html.brand-mobile body .brand-page .brand-top-stack .brand-hero {
-    min-height: 0;
-  }
   html.brand-mobile #values {
     padding-block: 10px;
+  }
+}
+
+/* All intro phrases share a grid cell; animate opacity only on mobile so
+   changing letter spacing cannot rewrap text or resize the sticky banner. */
+@keyframes wabuck-hero-phrase-mobile {
+  0%, 100% { opacity: 0; }
+  16%, 84% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.brand-mobile .brand-hero-sequence > .brand-hero-phrase {
+    animation-name: wabuck-hero-phrase-mobile;
   }
 }
