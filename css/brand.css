@@ -716,14 +716,17 @@ body .brand-page .brand-hero .brand-hero-sequence > .brand-hero-phrase {
   to { opacity: 1; filter: blur(0); }
 }
 
-/* Join the sticky brand navigation to the main header without a shadow seam. */
+/* Join the sticky brand navigation to the main header without a divider or pixel seam. */
 html.brand-document .site-header {
+  border-bottom: 0;
   box-shadow: none;
 }
 .brand-page .brand-section-nav {
   margin-block: 0;
   padding-block: 0;
-  top: var(--brand-header-height, 98px);
+  border-top: 0;
+  box-shadow: none;
+  top: calc(var(--brand-header-height, 95px) - 1px);
 }
 
 /* Melted Wabuck Cheese: one fill per active-section change. */
