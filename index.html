@@ -305,10 +305,11 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     @media (hover: hover) {
       #home > #menu .home-shortcut:hover .card-body { background: var(--mayo); }
     }
+    /* All three shortcut image areas follow the brand artwork's 4:3 ratio. */
     #home > #menu .home-shortcut-image {
       display: block;
       width: 100%;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       background: var(--paper);
     }
@@ -317,23 +318,14 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
     }
-    /* Keep the complete group illustration visible in both card aspect ratios. */
     #home > #menu .home-shortcut-image[data-shortcut-image="brand"] {
       background: #FFF0DB;
     }
-    #home > #menu .home-shortcut-image[data-shortcut-image="brand"] img {
-      object-fit: contain;
-      object-position: center;
-    }
-    /* Store concept: keep the complete interior image and identify the rendering. */
     #home > #menu .home-shortcut-image[data-shortcut-image="store"] {
       position: relative;
       background: var(--mayo);
-    }
-    #home > #menu .home-shortcut-image[data-shortcut-image="store"] img {
-      object-fit: contain;
-      object-position: center;
     }
     #home > #menu .home-store-concept-label {
       position: absolute;
@@ -353,10 +345,6 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     }
     #home > #menu .home-shortcut h3 { margin: 0; }
     #home > #menu .home-shortcut-arrow { flex: none; width: 20px; height: 20px; }
-    @media (max-width: 720px) {
-      :where(html:not([data-view-mode="pc"])) #home > #menu .home-shortcut-image { aspect-ratio: 4 / 3; }
-    }
-    :where(html[data-view-mode="mobile"]) #home > #menu .home-shortcut-image { aspect-ratio: 4 / 3; }
   </style>
 </head>
 <body>
