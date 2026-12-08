@@ -788,3 +788,8 @@ html.brand-document {
     }
   }
 }
+
+/* Let scripted navigation move smoothly before native snapping resumes. */
+html.brand-document.brand-page-transition {
+  scroll-snap-type: none;
+}
