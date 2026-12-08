@@ -326,6 +326,7 @@ body .menu-page .menu-banner {
 .menu-page :is(#burger-products, #side-products) img.burger-photo:not([hidden]) {
   --photo-feather: 5%;
   background: #FFFFFF;
+  filter: saturate(0.93) contrast(0.97) blur(0.2px);
   -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--photo-feather), #000 calc(100% - var(--photo-feather)), transparent),
                       linear-gradient(to bottom, transparent, #000 var(--photo-feather), #000 calc(100% - var(--photo-feather)), transparent);
   -webkit-mask-composite: source-in;
