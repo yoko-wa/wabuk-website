@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-cheese-nav-2">
+  <link rel="stylesheet" href="css/brand.css?v=brand-fullpage-1">
 </head>
 <body>
   <header class="site-header">
@@ -91,7 +91,7 @@
       </div>
     </section>
 
-    <section id="mission" class="brand-section brand-mission" aria-labelledby="brand-mission-title">
+    <section id="mission" tabindex="-1" class="brand-section brand-mission" aria-labelledby="brand-mission-title">
       <div class="container brand-story-layout brand-mission-layout">
         <div class="brand-center brand-mission-copy">
           <p class="brand-eyebrow" lang="en">02 — MISSION</p>
@@ -108,7 +108,7 @@
       </div>
     </section>
 
-    <section id="vision" class="brand-section brand-vision" aria-labelledby="brand-vision-title">
+    <section id="vision" tabindex="-1" class="brand-section brand-vision" aria-labelledby="brand-vision-title">
       <div class="container brand-story-layout brand-vision-layout">
         <img class="brand-vision-image" src="assets/brand-vision-voyage.webp" width="1620" height="971"
              alt="이누를 선장으로 와벅 캐릭터 일곱 명이 넓은 바다를 향해 항해하는 일러스트"
@@ -124,7 +124,7 @@
       </div>
     </section>
 
-    <section id="philosophy" class="brand-section brand-philosophy" aria-labelledby="brand-philosophy-title">
+    <section id="philosophy" tabindex="-1" class="brand-section brand-philosophy" aria-labelledby="brand-philosophy-title">
       <div class="container brand-story-layout brand-philosophy-layout">
         <div class="brand-center brand-philosophy-copy">
           <p class="brand-eyebrow" lang="en">04 — PHILOSOPHY</p>
@@ -140,7 +140,7 @@
       </div>
     </section>
 
-    <section id="values" class="brand-section brand-values" aria-labelledby="brand-values-title">
+    <section id="values" tabindex="-1" class="brand-section brand-values" aria-labelledby="brand-values-title">
       <div class="container">
         <p class="brand-eyebrow" lang="en">05 — CORE VALUES</p>
         <h2 id="brand-values-title">우리가 지키는 가치</h2>
@@ -209,6 +209,7 @@
         root.style.setProperty('--brand-nav-height', navHeight + 'px');
       };
       const updateSection = () => {
+        if (root.classList.contains('brand-page-transition')) return;
         const unobstructed = Math.max(0, window.innerHeight - headerHeight - navHeight);
         const marker = headerHeight + navHeight + Math.min(80, unobstructed * 0.2);
         let current = sections[0];
@@ -244,30 +245,108 @@
         if (header) observer.observe(header);
         observer.observe(nav);
       }
-      sectionLinks.forEach((item) => {
-        item.addEventListener('click', (event) => {
+      // Desktop: one deliberate wheel gesture advances one section.
+      // Touch, keyboard and oversized sections retain native scrolling.
+      const desktop = matchMedia('(min-width: 721px) and (hover: hover) and (pointer: fine)');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      let transition = null;
+      let wheelUntil = 0;
+      const inset = () => Math.max(0, headerHeight + navHeight - 1);
+      const targetTop = section => Math.max(0, Math.min(
+        window.scrollY + section.getBoundingClientRect().top - inset(),
+        root.scrollHeight - window.innerHeight
+      ));
+      const stopTransition = () => {
+        if (transition) cancelAnimationFrame(transition.frame);
+        transition = null;
+        root.classList.remove('brand-page-transition');
+        scheduleUpdate();
+      };
+      const moveTo = (section, updateHash = false, focus = false) => {
+        stopTransition();
+        measure();
+        if (updateHash && location.hash !== '#' + section.id) {
+          history.pushState(null, '', '#' + section.id);
+        }
+        if (focus) section.focus({ preventScroll: true });
+        const top = targetTop(section);
+        if (reduced.matches) {
+          window.scrollTo({ top, behavior: 'instant' });
+          selectSection('#' + section.id);
+          return;
+        }
+        const from = window.scrollY;
+        const began = performance.now();
+        const state = { frame: 0, section };
+        transition = state;
+        root.classList.add('brand-page-transition');
+        selectSection('#' + section.id);
+        const step = now => {
+          if (transition !== state) return;
+          const t = Math.min(1, (now - began) / 600);
+          const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          window.scrollTo({ top: from + (top - from) * eased, behavior: 'instant' });
+          if (t < 1) state.frame = requestAnimationFrame(step);
+          else {
+            transition = null;
+            root.classList.remove('brand-page-transition');
+            scheduleUpdate();
+          }
+        };
+        state.frame = requestAnimationFrame(step);
+      };
+      sectionLinks.forEach(item => {
+        item.addEventListener('click', event => {
           if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-          selectSection(item.hash);
+          const section = document.getElementById(item.hash.slice(1));
+          if (!section) return;
+          event.preventDefault();
+          moveTo(section, true, true);
         });
       });
-      scheduleUpdate();
-
-      const link = document.querySelector('.brand-section-nav a[href="#about-details"]');
-      const story = document.getElementById('about-details');
-      if (!link || !story) return;
-      link.addEventListener('click', (event) => {
-        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      window.addEventListener('wheel', event => {
+        if (!desktop.matches || root.dataset.viewMode === 'mobile' || reduced.matches ||
+            event.ctrlKey || event.shiftKey || event.defaultPrevented ||
+            Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !event.deltaY ||
+            (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+        const now = performance.now();
+        if (transition || now < wheelUntil) {
+          event.preventDefault();
+          wheelUntil = now + 180;
+          return;
+        }
+        const line = inset();
+        const first = sections[0].getBoundingClientRect();
+        const last = sections[sections.length - 1].getBoundingClientRect();
+        if (first.top > line + 3 || last.bottom <= line) return;
+        const index = sections.findIndex(section => {
+          const rect = section.getBoundingClientRect();
+          return rect.top <= line + 3 && rect.bottom > line + 3;
+        });
+        if (index < 0) return;
+        const rect = sections[index].getBoundingClientRect();
+        const down = event.deltaY > 0;
+        if (down && rect.bottom > window.innerHeight + 4) return;
+        if (!down && rect.top < line - 4) return;
+        const next = sections[index + (down ? 1 : -1)];
+        if (!next) return; // Allow access to the introductory banner and footer.
         event.preventDefault();
-        measure();
-        const fixedHeight = headerHeight + navHeight;
-        const available = Math.max(0, window.innerHeight - fixedHeight);
-        const rect = story.getBoundingClientRect();
-        const offset = fixedHeight + Math.max(0, (available - rect.height) / 2);
-        const top = Math.max(0, window.scrollY + rect.top - offset);
-        if (location.hash !== '#about-details') history.pushState(null, '', '#about-details');
-        story.focus({ preventScroll: true });
-        window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        wheelUntil = now + 180;
+        moveTo(next);
+      }, { passive: false });
+      const interrupt = () => {
+        if (!transition) return;
+        stopTransition();
+      };
+      window.addEventListener('pointerdown', interrupt, { passive: true });
+      window.addEventListener('touchstart', interrupt, { passive: true });
+      window.addEventListener('keydown', event => {
+        if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ','Escape'].includes(event.key)) interrupt();
       });
+      window.addEventListener('popstate', interrupt);
+      window.addEventListener('resize', interrupt);
+      if (reduced.addEventListener) reduced.addEventListener('change', interrupt);
+      scheduleUpdate();
     })();
   </script>
 </body>
