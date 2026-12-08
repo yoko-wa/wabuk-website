@@ -179,10 +179,7 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
     .home-ad video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--black);object-fit:contain}
     .home-ad-player{position:relative;isolation:isolate}
     .home-ad-player video{pointer-events:none}
-    .home-ad-volume{position:absolute;z-index:1;right:10px;top:50%;transform:translateY(-50%) translateX(4px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;width:42px;height:min(152px,calc(100% - 12px));padding:8px 4px;border:1px solid #FAFAFA45;border-radius:24px;background:#182942DB;color:var(--light);box-shadow:0 2px 8px #0003;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
-    .home-ad-player:has(input:focus-visible) .home-ad-volume,.home-ad-player.is-volume-visible .home-ad-volume{opacity:1;pointer-events:auto;transform:translateY(-50%)}
-    @media(hover:hover) and (pointer:fine){.home-ad-player:hover .home-ad-volume{opacity:1;pointer-events:auto;transform:translateY(-50%)}}
-    @media(prefers-reduced-motion:reduce){.home-ad-volume{transition:none}}
+    .home-ad-volume{position:absolute;z-index:1;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;width:42px;height:min(152px,calc(100% - 12px));padding:8px 4px;border:1px solid #FAFAFA45;border-radius:24px;background:#182942DB;color:var(--light);box-shadow:0 2px 8px #0003;opacity:1;pointer-events:auto}
     .home-ad-volume svg{width:18px;height:18px;flex:none;order:2}
     .home-ad-volume input{appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;flex:1 1 auto;min-height:0;width:30px;height:100%;margin:0;background:transparent;cursor:pointer;touch-action:none;--volume:0%;order:1}
     .home-ad-volume input::-webkit-slider-runnable-track{width:5px;height:100%;border-radius:5px;background:linear-gradient(to top,var(--cheese) 0%,var(--cheese) var(--volume),#FAFAFA66 var(--volume),#FAFAFA66 100%)}
@@ -613,36 +610,6 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       const volume = document.getElementById('home-ad-volume');
       const volumeValue = document.getElementById('home-ad-volume-value');
       const volumeControl = volume.closest('.home-ad-volume');
-      const player = volumeControl.closest('.home-ad-player');
-      let hideVolumeTimer;
-      function showTouchVolume() {
-        clearTimeout(hideVolumeTimer);
-        player.classList.add('is-volume-visible');
-      }
-      function hideTouchVolumeLater() {
-        clearTimeout(hideVolumeTimer);
-        hideVolumeTimer = setTimeout(() => {
-          player.classList.remove('is-volume-visible');
-          if (document.activeElement === volume) volume.blur();
-        }, 3000);
-      }
-      player.addEventListener('pointerdown', event => {
-        if (event.pointerType === 'mouse') return;
-        showTouchVolume();
-      });
-      player.addEventListener('pointerup', event => {
-        if (event.pointerType !== 'mouse') hideTouchVolumeLater();
-      });
-      player.addEventListener('pointercancel', hideTouchVolumeLater);
-      player.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse' && document.activeElement === volume) volume.blur();
-      });
-      document.addEventListener('pointerdown', event => {
-        if (!player.contains(event.target)) {
-          clearTimeout(hideVolumeTimer);
-          player.classList.remove('is-volume-visible');
-        }
-      });
       let introReady = false;
       let mediaReady = false;
       video.muted = true;
