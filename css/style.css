@@ -29,6 +29,7 @@
   --font-ko: "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --brand-font: "Montserrat", "SUIT Variable", "WaBuk Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --red: #D92D20;
+  --deep-red: #C5281C; /* Wabuck Deep Red — secondary, accessible UI accent */
   --light: #FAFAFA;
   --black: #202020;
   --navy: #182942;
@@ -763,4 +764,30 @@ body :is(.menu-page .menu-banner, .news-page .news-banner, .store-page .store-ba
   font-weight: 400;
   font-style: normal;
   letter-spacing: 0;
+}
+
+/* Wabuck Deep Red — accessible text and interface accents (2026-12-09).
+   Preserve official Red on logo, headers, decorative bars and artwork.
+   Against Mayo #F5EBD7: 4.80:1; against Light #FAFAFA: 5.45:1.
+   Do not use Deep Red as small text on Cheese #FFB627 (3.24:1). */
+body .brand-page :is(#about-details, #mission, #philosophy, #values) .brand-eyebrow,
+body .brand-page #values .brand-value-number {
+  color: var(--deep-red);
+}
+body .brand-page .brand-section-links a:not([aria-current="location"]):is(:hover, :focus-visible) {
+  color: var(--deep-red);
+}
+body .menu-page .menu-category-tabs button[aria-selected="false"],
+body .menu-page .burger-subcategories button[aria-pressed="true"],
+body .news-page .news-filters button[aria-pressed="true"],
+body .news-page .news-card:hover .news-link {
+  color: var(--deep-red);
+}
+body .menu-page .menu-category-tabs button[aria-selected="true"],
+body .news-page [data-news-status="active"] .news-tag {
+  background-color: var(--deep-red);
+  color: var(--light);
+}
+body .button:not(:hover) {
+  --orange: var(--deep-red);
 }
