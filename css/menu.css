@@ -348,3 +348,133 @@ html[data-view-mode="mobile"] .menu-page :is(#burger-products, #side-products) i
   -webkit-mask-image: none;
   mask-image: none;
 }
+
+
+/* Menu gallery refresh: clear, compact navigation and food-first cards. */
+.menu-page .menu-category-bar {
+  position: sticky;
+  top: var(--menu-header-height, 95px);
+  z-index: 8;
+  width: 100%;
+  padding: 18px 24px 14px;
+  background: var(--mayo);
+  border-bottom: 1px solid var(--menu-line);
+}
+.menu-page .menu-category-tabs {
+  max-width: 720px;
+}
+.menu-page .burger-subcategories {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 720px;
+  margin: 10px auto 0;
+  gap: 6px;
+}
+.menu-page .burger-subcategories button {
+  min-height: 46px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 4px;
+  padding: 6px 2px;
+  cursor: pointer;
+  word-break: keep-all;
+}
+.menu-page .burger-subcategories button[aria-pressed="true"] {
+  background: var(--light);
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.menu-page .menu-category-panel {
+  scroll-margin-top: calc(var(--menu-nav-height, 128px) + var(--menu-header-height, 95px) - 0px);
+}
+html:has(.menu-page) {
+  scroll-padding-top: 0;
+}
+.menu-page .burger-section {
+  padding-block: clamp(20px, 3vw, 40px) clamp(40px, 6vw, 80px);
+}
+.menu-page .burger-section h2 {
+  margin-bottom: 18px;
+}
+.menu-page .burger-card {
+  border: 1px solid #20202014;
+  border-radius: 12px;
+  box-shadow: none;
+  background: #FFFFFF;
+}
+.menu-page .burger-grid {
+  gap: 18px;
+}
+.menu-page .burger-card img.burger-photo:not([hidden]) {
+  background: #FFFFFF;
+  object-fit: contain;
+}
+.menu-page :is(#burger-products, #side-products) img.burger-photo:not([hidden]) {
+  filter: none;
+  -webkit-mask: none;
+  mask: none;
+}
+.menu-page .burger-copy {
+  padding: 12px 18px 20px;
+}
+.menu-page .burger-copy h3 {
+  font-family: var(--font-ko);
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+  margin-bottom: 4px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.menu-page .burger-copy p {
+  font-family: var(--font-ko);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.menu-page .burger-copy h3:last-child {
+  margin-bottom: 0;
+}
+.menu-page .burger-photo[hidden] {
+  display: none !important;
+}
+@media (max-width: 720px) {
+  html:not([data-view-mode="pc"]) .menu-page .menu-category-bar {
+    padding: 10px 12px 8px;
+  }
+  html:not([data-view-mode="pc"]) .menu-page .burger-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  html:not([data-view-mode="pc"]) .menu-page .burger-copy {
+    padding: 8px 10px 12px;
+  }
+  html:not([data-view-mode="pc"]) .menu-page .burger-copy h3 {
+    font-size: 15px;
+  }
+  html:not([data-view-mode="pc"]) .menu-page .burger-copy p {
+    font-size: 12px;
+  }
+  html:not([data-view-mode="pc"]) .menu-page .burger-subcategories button {
+    min-height: 44px;
+    font-size: 11px;
+  }
+  html:not([data-view-mode="pc"]) .menu-page .burger-subcategories button span[lang="en"] {
+    font-size: 9px;
+  }
+}
+html[data-view-mode="mobile"] .menu-page .menu-category-bar { padding: 10px 12px 8px; }
+html[data-view-mode="mobile"] .menu-page .burger-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+html[data-view-mode="mobile"] .menu-page .burger-copy { padding: 8px 10px 12px; }
+html[data-view-mode="mobile"] .menu-page .burger-copy h3 { font-size: 15px; }
+html[data-view-mode="mobile"] .menu-page .burger-copy p { font-size: 12px; }
+html[data-view-mode="mobile"] .menu-page .burger-subcategories button { min-height: 44px; font-size: 11px; }
+html[data-view-mode="mobile"] .menu-page .burger-subcategories button span[lang="en"] { font-size: 9px; }
+@media (max-width: 340px) {
+  html:not([data-view-mode="pc"]) .menu-page .burger-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
