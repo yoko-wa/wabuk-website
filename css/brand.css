@@ -1441,67 +1441,30 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
 }
 
 
-/* Brand reading palette — approved E arrangement, shared by PC and mobile.
-   Mayo / Cheese / Navy / Mayo / Red. Preserve the original artwork and layouts. */
-.brand-page #about-details {
+/* Modern Warmth — approved brand palette. */
+.brand-page :is(#about-details, #mission, #philosophy, #values) {
   background: var(--mayo);
-  color: var(--black);
-}
-.brand-page #mission {
-  background: var(--cheese);
   color: var(--black);
 }
 .brand-page #vision {
   background: var(--navy);
   color: var(--light);
 }
-.brand-page #philosophy {
-  background: var(--mayo);
-  color: var(--black);
-}
-.brand-page #values {
-  background: var(--red);
-  color: var(--light);
-}
-.brand-page :is(#about-details, #philosophy) .brand-eyebrow,
-.brand-page #values .brand-value-card .brand-eyebrow {
+.brand-page :is(#about-details, #mission, #philosophy, #values) .brand-eyebrow {
   color: var(--red);
 }
-.brand-page #mission .brand-eyebrow {
-  color: var(--navy);
-}
-.brand-page #values > .container > .brand-eyebrow,
 .brand-page #values #brand-values-title {
-  color: #FFFFFF;
-}
-.brand-page #vision .brand-eyebrow {
-  color: var(--yellow);
-}
-.brand-page :is(#about-details, #mission, #philosophy) .brand-story-layout h2,
-.brand-page #values .brand-value-card h3 {
   color: var(--black);
 }
-.brand-page :is(#about-details, #mission, #philosophy) .brand-story-layout p:not(.brand-eyebrow) {
+.brand-page #vision .brand-eyebrow {
+  color: var(--cheese);
+}
+.brand-page :is(#about-details, #mission, #philosophy) .brand-story-layout :is(h2, p:not(.brand-eyebrow)),
+.brand-page #values .brand-value-card h3 {
   color: var(--black);
 }
 .brand-page #vision .brand-story-layout :is(h2, p:not(.brand-eyebrow)) {
   color: var(--light);
-}
-.brand-page #mission .brand-story-layout > div > p.brand-quote {
-  color: var(--navy);
-  border-color: var(--red);
-}
-.brand-page #philosophy .brand-story-layout > div > p.brand-quote {
-  border-color: var(--red);
-}
-/* Keep the accent visible even when responsive rules set a yellow border. */
-#mission .brand-mission-copy > p.brand-quote {
-  border-inline-start-color: var(--red) !important;
-  border-inline-end-color: var(--red) !important;
-}
-.brand-page #values .brand-value-card {
-  background: var(--light);
-  color: var(--black);
 }
 
 /* Red-backed illustrations are self-contained editorial images on the new
@@ -1642,4 +1605,115 @@ html.brand-mobile .brand-page #values .brand-value-card h3::after {
 html.brand-mobile .brand-page #values .brand-value-card > p:last-child {
   grid-column: 1 / -1;
   margin: 5px 0 0;
+}
+
+/* Modern Warmth — shared editorial system (2026-12-09).
+   Preserve existing section order, responsive scroll logic and original assets. */
+.brand-page {
+  --brand-editorial-width: 1160px;
+  --brand-editorial-gap: clamp(28px, 4vw, 56px);
+  --brand-editorial-radius: 12px;
+  --brand-editorial-accent: var(--red);
+}
+.brand-page #vision { --brand-editorial-accent: var(--cheese); }
+.brand-page .brand-section .brand-eyebrow {
+  font-family: var(--font-en);
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.brand-page #values .brand-value-card {
+  background: var(--light);
+  border-color: rgba(32,32,32,.12);
+  border-radius: var(--brand-editorial-radius);
+  box-shadow: 0 3px 12px rgba(32,32,32,.06);
+}
+.brand-page #values .brand-value-card h3 {
+  font-family: var(--font-ko);
+  font-weight: 900;
+}
+@media (min-width: 721px) {
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy, #values).brand-section {
+    padding-block: clamp(24px, 4vh, 52px);
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout,
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #values > .container {
+    width: min(calc(100% - 96px), var(--brand-editorial-width));
+    margin-inline: auto;
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout:has(> img:not([hidden])),
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--brand-editorial-gap);
+    align-items: center;
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > :is(.brand-about-copy, .brand-mission-copy, .brand-vision-copy, .brand-philosophy-copy) {
+    max-width: 100%;
+    min-width: 0;
+    padding-inline: 0;
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-copy { grid-column: 1; grid-row: 1; }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-layout > :is(.brand-vision-image, .brand-vision-placeholder) { grid-column: 2; grid-row: 1; }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > img:not([hidden]) {
+    width: auto !important;
+    height: auto;
+    max-width: min(100%, 525px);
+    max-height: clamp(190px, 45vh, 420px);
+    justify-self: center;
+    align-self: center;
+    object-fit: contain;
+    border-radius: var(--brand-editorial-radius);
+    -webkit-mask: none;
+    mask: none;
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#mission, #vision, #philosophy) .brand-story-layout > img:not([hidden]) {
+    max-width: min(100%, 525px);
+    max-height: clamp(190px, 45vh, 420px);
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) h2 {
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.22;
+    letter-spacing: -.035em;
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > div:not(.brand-vision-placeholder) > p:not(.brand-eyebrow):not(.brand-quote) {
+    font-size: clamp(15px, 1.35vw, 17px);
+    line-height: 1.8;
+    margin-block: 10px 0;
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > div:not(.brand-vision-placeholder) > p.brand-quote {
+    font-size: clamp(18px, 1.65vw, 22px);
+    margin-block: 16px 14px;
+    border-inline-start-color: var(--brand-editorial-accent);
+    border-inline-end-color: var(--brand-editorial-accent);
+  }
+}
+html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) > .container {
+  width: min(calc(100% - 40px), var(--brand-editorial-width));
+}
+html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) h2 {
+  font-family: var(--font-ko);
+  font-size: clamp(24px, 6vw, 28px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial .brand-editorial-copy > p.brand-quote {
+  font-size: clamp(16px, 4.2vw, 18px);
+  padding-inline: 12px 0;
+  border-inline-start: 4px solid var(--brand-editorial-accent);
+  border-inline-end: 0;
+}
+html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial .brand-editorial-copy > img.brand-editorial-art:not([hidden]) {
+  width: auto !important;
+  max-width: min(100%, 525px) !important;
+  object-fit: contain;
+  border-radius: var(--brand-editorial-radius);
+  -webkit-mask: none;
+  mask: none;
+}
+html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial .brand-editorial-copy > p:not(.brand-eyebrow):not(.brand-quote) {
+  font-size: clamp(14px, 3.7vw, 15px);
+  line-height: 1.65;
+}
+html.brand-mobile .brand-page #values .brand-value-card {
+  border-radius: 8px;
 }
