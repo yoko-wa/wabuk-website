@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-banner-type-1">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/menu.css?v=menu-photo-tone-2">
+  <link rel="stylesheet" href="css/menu.css?v=menu-gallery-1">
 </head>
 
 <body>
@@ -56,24 +56,24 @@
       </div>
     </div>
 
-    <div class="container menu-category-bar">
+    <div class="menu-category-bar">
       <div class="menu-category-tabs" role="tablist" aria-label="메뉴 카테고리" lang="en">
         <button type="button" role="tab" id="tab-burger" aria-controls="menu" aria-selected="true">BURGER</button>
         <button type="button" role="tab" id="tab-side" aria-controls="menu-side" aria-selected="false" tabindex="-1">SIDE</button>
         <button type="button" role="tab" id="tab-beverage" aria-controls="menu-beverage" aria-selected="false" tabindex="-1">BEVERAGE</button>
       </div>
-    </div>
-
-    <section class="burger-section menu-category-panel" id="menu" role="tabpanel" aria-labelledby="tab-burger" tabindex="0">
-      <div class="container">
-        <h2 id="burger-title">버거</h2>
         <div class="burger-subcategories" role="group" aria-label="버거 세부 카테고리" hidden>
+          <button type="button" data-burger-filter="all" aria-pressed="true" aria-controls="burger-products"><span lang="en">ALL</span><span>전체보기</span></button>
           <button type="button" data-burger-filter="special" aria-pressed="false" aria-controls="burger-products"><span lang="en">PREMIUM</span><span>프리미엄버거</span></button>
           <button type="button" data-burger-filter="beef" aria-pressed="false" aria-controls="burger-products"><span lang="en">BEEF</span><span>비프버거</span></button>
           <button type="button" data-burger-filter="chicken" aria-pressed="false" aria-controls="burger-products"><span lang="en">CHICKEN</span><span>치킨버거</span></button>
           <button type="button" data-burger-filter="other" aria-pressed="false" aria-controls="burger-products"><span lang="en">OTHER</span><span>기타</span></button>
         </div>
-        <p class="burger-filter-hint" hidden>선택한 분류를 다시 누르면 전체 버거가 표시됩니다.</p>
+    </div>
+
+    <section class="burger-section menu-category-panel" id="menu" role="tabpanel" aria-labelledby="tab-burger" tabindex="0">
+      <div class="container">
+        <h2 id="burger-title">버거</h2>
         <p class="menu-category-empty burger-filter-empty" role="status" hidden>해당 버거 메뉴를 준비 중입니다.</p>
 
         <div class="burger-grid" id="burger-products">
@@ -81,6 +81,7 @@
             <img class="burger-photo" src="assets/christmas-lamb-burger.webp" alt="리치 램버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>리치 램버거</h3>
+              <p>양고기의 풍미를 담은 버거.</p>
             </div>
           </article>
 
@@ -106,6 +107,7 @@
             <img class="burger-photo" src="assets/nashville-burger.webp" alt="멜로우 네슈빌버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>멜로우 네슈빌버거</h3>
+              <p>네슈빌 스타일의 치킨버거.</p>
             </div>
           </article>
 
@@ -131,6 +133,7 @@
             <img class="burger-photo" src="assets/bacon-cheese-burger.webp" alt="베이컨 토마토 치즈버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>베이컨 토마토 치즈버거</h3>
+              <p>베이컨과 토마토, 치즈의 조화.</p>
             </div>
           </article>
 
@@ -138,6 +141,7 @@
             <img class="burger-photo" src="assets/triple-cheese-burger.webp" alt="트리플 치즈버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>트리플 치즈버거</h3>
+              <p>세 겹으로 즐기는 치즈버거.</p>
             </div>
           </article>
 
@@ -145,6 +149,7 @@
             <img class="burger-photo" src="assets/double-cheese-burger.webp" alt="더블 치즈버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>더블 치즈버거</h3>
+              <p>두 겹으로 즐기는 치즈버거.</p>
             </div>
           </article>
 
@@ -152,6 +157,7 @@
             <img class="burger-photo" src="assets/cheese-burger.webp" alt="치즈버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>치즈버거</h3>
+              <p>치즈의 풍미를 즐기는 버거.</p>
             </div>
           </article>
 
@@ -159,6 +165,7 @@
             <img class="burger-photo" src="assets/hamburger.webp" alt="햄버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>햄버거</h3>
+              <p>기본에 충실한 클래식 햄버거.</p>
             </div>
           </article>
 
@@ -166,6 +173,7 @@
             <img class="burger-photo" src="assets/special-spicy-crispy-chicken-burger.webp" alt="더블 핫 크런치버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>더블 핫 크런치버거</h3>
+              <p>매콤한 크런치 치킨을 두 겹으로.</p>
             </div>
           </article>
 
@@ -173,6 +181,7 @@
             <img class="burger-photo" src="assets/spicy-crispy-chicken-burger.webp" alt="핫 크런치버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>핫 크런치버거</h3>
+              <p>매콤한 크런치 치킨버거.</p>
             </div>
           </article>
 
@@ -180,6 +189,7 @@
             <img class="burger-photo" src="assets/special-cajun-chicken-burger.webp" alt="스페셜 케이준 치킨버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>스페셜 케이준 치킨버거</h3>
+              <p>케이준 스타일의 스페셜 치킨버거.</p>
             </div>
           </article>
 
@@ -187,6 +197,7 @@
             <img class="burger-photo" src="assets/cajun-chicken-burger.webp" alt="케이준치킨버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>케이준치킨버거</h3>
+              <p>케이준 스타일의 치킨버거.</p>
             </div>
           </article>
 
@@ -194,6 +205,7 @@
             <img class="burger-photo" src="assets/double-bulgogi-burger.webp" alt="더블 불고기 버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>더블 불고기 버거</h3>
+              <p>불고기 풍미를 두 겹으로 즐기는 버거.</p>
             </div>
           </article>
 
@@ -201,6 +213,7 @@
             <img class="burger-photo" src="assets/bulgogi-burger.webp" alt="불고기버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>불고기버거</h3>
+              <p>불고기 소스의 풍미를 담은 버거.</p>
             </div>
           </article>
 
@@ -208,6 +221,7 @@
             <img class="burger-photo" src="assets/shrimp-burger.webp" alt="새우버거" loading="lazy" decoding="async">
             <div class="burger-copy">
               <h3>새우버거</h3>
+              <p>새우의 풍미를 즐기는 버거.</p>
             </div>
           </article>
         </div>
@@ -225,6 +239,7 @@
             </div>
             <div class="burger-copy">
               <h3>감자튀김</h3>
+              <p>버거와 함께 즐기는 감자튀김.</p>
             </div>
           </article>
 
@@ -236,6 +251,7 @@
             </div>
             <div class="burger-copy">
               <h3>치즈스틱 2조각</h3>
+              <p>치즈스틱 두 조각.</p>
             </div>
           </article>
 
@@ -247,6 +263,7 @@
             </div>
             <div class="burger-copy">
               <h3>버팔로봉 2조각</h3>
+              <p>버팔로봉 두 조각.</p>
             </div>
           </article>
 
@@ -258,6 +275,7 @@
             </div>
             <div class="burger-copy">
               <h3>버팔로봉 4조각</h3>
+              <p>버팔로봉 네 조각.</p>
             </div>
           </article>
 
@@ -269,6 +287,7 @@
             </div>
             <div class="burger-copy">
               <h3>레몬페퍼윙 2조각</h3>
+              <p>레몬페퍼 스타일의 윙 두 조각.</p>
             </div>
           </article>
 
@@ -280,6 +299,7 @@
             </div>
             <div class="burger-copy">
               <h3>레몬페퍼윙 4조각</h3>
+              <p>레몬페퍼 스타일의 윙 네 조각.</p>
             </div>
           </article>
         </div>
@@ -361,14 +381,33 @@
   <script>
     (() => {
       const tabs = [...document.querySelectorAll('.menu-category-tabs [role="tab"]')];
-      function activate(tab, focus = false) {
+      const categoryBar = document.querySelector('.menu-category-bar');
+      const header = document.querySelector('.site-header');
+      const filterGroup = document.querySelector('.burger-subcategories');
+      const filters = [...filterGroup.querySelectorAll('[data-burger-filter]')];
+      const cards = [...document.querySelectorAll('#burger-products .burger-card')];
+      const empty = document.querySelector('.burger-filter-empty');
+      const measure = () => {
+        document.documentElement.style.setProperty('--menu-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+        document.documentElement.style.setProperty('--menu-nav-height', Math.ceil(categoryBar.getBoundingClientRect().height) + 'px');
+      };
+      const revealStart = () => {
+        const panel = document.querySelector('.menu-category-panel:not([hidden])');
+        if (panel && panel.getBoundingClientRect().top < categoryBar.getBoundingClientRect().bottom - 4) {
+          panel.scrollIntoView({block:'start', behavior:'instant'});
+        }
+      };
+      function activate(tab, focus = false, reveal = true) {
         tabs.forEach(item => {
           const selected = item === tab;
           item.setAttribute('aria-selected', String(selected));
           item.tabIndex = selected ? 0 : -1;
           document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
         });
-        if (focus) tab.focus();
+        filterGroup.hidden = tab.id !== 'tab-burger';
+        measure();
+        if (focus) tab.focus({preventScroll:true});
+        if (reveal) revealStart();
       }
       tabs.forEach((tab, index) => {
         tab.addEventListener('click', () => activate(tab));
@@ -383,32 +422,33 @@
           activate(tabs[next], true);
         });
       });
-      activate(tabs[0]);
-
-      const filterGroup = document.querySelector('.burger-subcategories');
-      const filters = [...filterGroup.querySelectorAll('[data-burger-filter]')];
-      const cards = [...document.querySelectorAll('#burger-products .burger-card')];
-      const empty = document.querySelector('.burger-filter-empty');
-      let activeFilter = null;
-      function setBurgerFilter(next) {
+      let activeFilter = 'all';
+      function setBurgerFilter(next, reveal = true) {
         activeFilter = next;
         filters.forEach(item => item.setAttribute('aria-pressed',
           String(item.dataset.burgerFilter === activeFilter)));
         cards.forEach(card => {
-          card.hidden = activeFilter !== null &&
+          card.hidden = activeFilter !== 'all' &&
             !card.dataset.burgerCategory.split(/\s+/).includes(activeFilter);
         });
         empty.hidden = cards.some(card => !card.hidden);
+        if (reveal) revealStart();
       }
       filters.forEach(button => {
         button.addEventListener('click', () => {
           const next = button.dataset.burgerFilter;
-          setBurgerFilter(activeFilter === next ? null : next);
+          setBurgerFilter(activeFilter === next ? 'all' : next);
         });
       });
-      setBurgerFilter(null);
-      filterGroup.hidden = false;
-      document.querySelector('.burger-filter-hint').hidden = false;
+      setBurgerFilter('all', false);
+      activate(tabs[0], false, false);
+      window.addEventListener('resize', measure, {passive:true});
+      window.addEventListener('load', measure);
+      if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(measure);
+        observer.observe(header);
+        observer.observe(categoryBar);
+      }
     })();
   </script>
 
