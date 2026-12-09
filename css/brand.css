@@ -1717,3 +1717,38 @@ html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy
 html.brand-mobile .brand-page #values .brand-value-card {
   border-radius: 8px;
 }
+
+/* Modern Warmth — typography refinement.
+   Keep mobile tab widths and existing viewport-aware artwork budget. */
+body .brand-page .brand-hero .brand-hero-sequence > h1 {
+  font-family: var(--font-ko);
+  font-weight: 900;
+}
+.brand-page .brand-hero-label,
+.brand-page .brand-section-links a span:lang(en) {
+  font-family: var(--font-en);
+  font-weight: 800;
+}
+.brand-page .brand-section-links a span:not(:lang(en)) {
+  font-family: var(--font-ko);
+  font-weight: 700;
+}
+html.brand-document .brand-page .brand-section .brand-story-layout p.brand-quote {
+  font-family: var(--font-ko);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.brand-page #values .brand-value-card > p:last-child {
+  font-family: var(--font-ko);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.7;
+}
+html.brand-mobile .brand-page #values .brand-value-card h3 {
+  font-size: 17px;
+  line-height: 1.25;
+}
+html.brand-mobile .brand-page #values .brand-value-card > p:last-child {
+  font-size: clamp(14px, 3.7vw, 15px);
+  line-height: 1.55;
+}
