@@ -1619,7 +1619,7 @@ html.brand-mobile .brand-page #values .brand-value-card > p:last-child {
 .brand-page .brand-section .brand-eyebrow {
   font-family: var(--font-en);
   font-weight: 800;
-  letter-spacing: .09em;
+  letter-spacing: .08em;
 }
 .brand-page #values .brand-value-card {
   background: var(--light);
@@ -1670,17 +1670,17 @@ html.brand-mobile .brand-page #values .brand-value-card > p:last-child {
     max-height: clamp(190px, 45vh, 420px);
   }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) h2 {
-    font-size: clamp(28px, 3.2vw, 44px);
-    line-height: 1.22;
-    letter-spacing: -.035em;
+    font-size: clamp(36px, 3.5vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -.04em;
   }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > div:not(.brand-vision-placeholder) > p:not(.brand-eyebrow):not(.brand-quote) {
-    font-size: clamp(15px, 1.35vw, 17px);
+    font-size: clamp(17px, 1.4vw, 18px);
     line-height: 1.8;
     margin-block: 10px 0;
   }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > div:not(.brand-vision-placeholder) > p.brand-quote {
-    font-size: clamp(18px, 1.65vw, 22px);
+    font-size: clamp(20px, 1.65vw, 22px);
     margin-block: 16px 14px;
     border-inline-start-color: var(--brand-editorial-accent);
     border-inline-end-color: var(--brand-editorial-accent);
@@ -1691,13 +1691,13 @@ html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy
 }
 html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) h2 {
   font-family: var(--font-ko);
-  font-size: clamp(24px, 6vw, 28px);
+  font-size: clamp(26px, 6.5vw, 30px);
   font-weight: 900;
   line-height: 1.2;
-  letter-spacing: -.035em;
+  letter-spacing: -.04em;
 }
 html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial .brand-editorial-copy > p.brand-quote {
-  font-size: clamp(16px, 4.2vw, 18px);
+  font-size: clamp(17px, 4.4vw, 18px);
   padding-inline: 12px 0;
   border-inline-start: 4px solid var(--brand-editorial-accent);
   border-inline-end: 0;
@@ -1711,7 +1711,7 @@ html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy
   mask: none;
 }
 html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial .brand-editorial-copy > p:not(.brand-eyebrow):not(.brand-quote) {
-  font-size: clamp(14px, 3.7vw, 15px);
+  font-size: clamp(15px, 3.8vw, 16px);
   line-height: 1.65;
 }
 html.brand-mobile .brand-page #values .brand-value-card {
@@ -1745,10 +1745,45 @@ html.brand-document .brand-page .brand-section .brand-story-layout p.brand-quote
   line-height: 1.7;
 }
 html.brand-mobile .brand-page #values .brand-value-card h3 {
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.25;
 }
 html.brand-mobile .brand-page #values .brand-value-card > p:last-child {
-  font-size: clamp(14px, 3.7vw, 15px);
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Modern Warmth — enlarged reading scale.
+   Responsive text remains in flow; short screens may grow rather than clip. */
+@media (min-width: 721px) {
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) > .container .brand-eyebrow:not(.brand-value-card .brand-eyebrow) {
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: .08em;
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > h2 {
+    font-size: clamp(36px, 3.5vw, 48px);
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #values .brand-value-card h3 {
+    font-size: 24px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1000px) {
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) h2,
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > h2 {
+    font-size: clamp(30px, 3.8vw, 36px);
+  }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > div:not(.brand-vision-placeholder) > p:not(.brand-eyebrow):not(.brand-quote) {
+    font-size: 16px;
+  }
+}
+html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) > .container .brand-eyebrow:not(.brand-value-card .brand-eyebrow) {
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+@media (max-width: 360px) {
+  html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy, #values) h2 {
+    font-size: 24px;
+  }
 }
