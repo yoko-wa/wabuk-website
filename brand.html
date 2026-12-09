@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-intro-responsive-3">
+  <link rel="stylesheet" href="css/brand.css?v=brand-mobile-stable-4">
 </head>
 <body>
   <header class="site-header">
@@ -213,8 +213,11 @@
         // Keep the intro banner and button bar together as one sticky stack.
         let frame = 0;
         let active = -1;
-        const measureNav = () => root.style.setProperty('--brand-mobile-nav-height',
-          Math.ceil(stack.getBoundingClientRect().height) + 'px');
+        const measureNav = () => {
+          const height = Math.ceil(stack.getBoundingClientRect().height) + 'px';
+          if (root.style.getPropertyValue('--brand-mobile-nav-height') !== height)
+            root.style.setProperty('--brand-mobile-nav-height', height);
+        };
         // Hysteresis prevents repeated resizing around the collapse threshold.
         let navigationPendingUntil = 0;
         const setBannerCompact = (compact, immediate = false) => {
@@ -280,9 +283,9 @@
           editorial.forEach(({ section, layout, copy }) => {
             const style = getComputedStyle(section);
             const artHeight = Array.from(copy.querySelectorAll('.brand-editorial-art'))
-              .reduce((total, art) => total + art.getBoundingClientRect().height, 0);
+              .reduce((total, art) => total + art.offsetHeight, 0);
             const gap = parseFloat(getComputedStyle(layout).rowGap) || 0;
-            const reserve = Math.ceil(copy.getBoundingClientRect().height - artHeight +
+            const reserve = Math.ceil(copy.offsetHeight - artHeight +
               (parseFloat(style.paddingTop) || 0) +
               (parseFloat(style.paddingBottom) || 0) + gap + 2) + 'px';
             if (section.style.getPropertyValue('--brand-mobile-art-reserved') !== reserve) {
@@ -546,6 +549,7 @@
       let animations = [];
       let savedVisibility = '';
       let runToken = 0;
+      let mobilePlayed = false;
       const layout = story.querySelector('.brand-story-layout');
       let preview = null;
       let previewTimer = 0;
@@ -635,7 +639,7 @@
         });
       };
       const start = () => {
-        if (attempted || running || reduced.matches || !visible() || image.hidden || !image.complete || !image.naturalWidth) return;
+        if (attempted || running || reduced.matches || (mobile() && mobilePlayed) || !visible() || image.hidden || !image.complete || !image.naturalWidth) return;
         const target = image.getBoundingClientRect();
         if (target.width < 50 || target.height < 50) return;
         const storyRect = story.getBoundingClientRect();
@@ -659,7 +663,13 @@
         const token = ++runToken;
         savedVisibility = image.style.visibility;
         try {
-          if (!cinematic) {
+          if (mobile()) {
+            // Keep text fully readable and avoid opacity/scale flashes during
+            // native scrolling. A small composited translation plays only once.
+            mobilePlayed = true;
+            animate(image, [{transform:'translateY(5px)'}, {transform:'translateY(0)'}],
+              {duration:280, easing:'cubic-bezier(.22,1,.36,1)'});
+          } else if (!cinematic) {
             animate(image, [{opacity: .25, transform: 'scale(.97)'}, {opacity: 1, transform:'scale(1)'}],
               {duration: 420, easing:'cubic-bezier(.22,1,.36,1)'});
             reveal(0, 48, 340);
@@ -758,9 +768,13 @@
           retries = 0;
           if (!mobile() && !preview) prepare();
         }
-        if (!visible() || attempted || running || reduced.matches || pending) return;
+        if (!visible() || attempted || running || reduced.matches || pending || (mobile() && mobilePlayed)) return;
         // Begin as soon as layout is ready; start() checks the actual slide geometry.
-        if (mobile()) { start(); return; }
+        if (mobile()) {
+          // Wait for native scrolling to settle before animating the artwork.
+          pending = setTimeout(() => { pending = 0; start(); }, 140);
+          return;
+        }
         if (!preview) { attempted = true; return; }
         const delay = Math.max(16, 32 - (performance.now() - enteredAt));
         pending = setTimeout(() => { pending = 0; start(); }, delay);
@@ -781,9 +795,10 @@
       });
       image.addEventListener('load', schedule);
       window.addEventListener('load', schedule, {once:true});
-      window.addEventListener('resize', () => { if (running) stop(); schedule(); }, {passive:true});
+      window.addEventListener('resize', () => { if (running && !mobile()) stop(); schedule(); }, {passive:true});
       window.addEventListener('scroll', () => {
         if (running && !visible()) stop();
+        if (mobile() && pending) { clearTimeout(pending); pending = 0; }
         schedule();
       }, {passive:true});
       document.addEventListener('keydown', event => {
