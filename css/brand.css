@@ -1547,3 +1547,98 @@ html.brand-document.brand-horizontal:not([data-view-mode="mobile"]) .brand-page 
 .brand-page #about-details .brand-story-layout img {
   filter: url(#wabuck-story-warm-grade);
 }
+
+/* CORE VALUES — approved modern brand cards (A).
+   Desktop: editorial hierarchy; mobile: compact three-card stack. */
+.brand-page #values .brand-value-card {
+  position: relative;
+  align-items: flex-start;
+  text-align: left;
+  padding: clamp(22px, 2.7vw, 34px);
+  background: var(--mayo);
+  color: var(--black);
+  border: 1px solid rgba(32,32,32,.10);
+  border-radius: 10px;
+  box-shadow: 0 5px 14px rgba(32,32,32,.12);
+}
+.brand-page #values .brand-value-number {
+  position: absolute;
+  top: clamp(22px, 2.7vw, 34px);
+  right: clamp(22px, 2.7vw, 34px);
+  color: var(--red);
+  font-family: var(--font-en);
+  font-size: .9rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.brand-page #values .brand-value-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 0 20px;
+  background: transparent;
+  border-radius: 0;
+  justify-items: start;
+}
+.brand-page #values .brand-value-icon svg {
+  width: 44px;
+  height: 44px;
+}
+.brand-page #values .brand-value-card .brand-eyebrow {
+  margin: 0 0 6px;
+}
+.brand-page #values .brand-value-card h3::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 1px;
+  background: var(--cheese);
+}
+.brand-page #values .brand-value-card > p:last-child {
+  margin: 12px 0 0;
+  text-align: left;
+}
+/* Retain the existing compact mobile card structure and full text. */
+html.brand-mobile .brand-page #values .brand-value-card {
+  display: grid;
+  grid-template-columns: 32px minmax(0,1fr) auto;
+  grid-template-rows: auto auto auto;
+  align-items: center;
+  padding: 8px 12px;
+  gap: 1px 9px;
+  border-radius: 8px;
+}
+html.brand-mobile .brand-page #values .brand-value-number {
+  position: static;
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: start;
+  justify-self: end;
+  font-size: .72rem;
+  line-height: 1.3;
+}
+html.brand-mobile .brand-page #values .brand-value-icon {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+html.brand-mobile .brand-page #values .brand-value-icon svg {
+  width: 29px;
+  height: 29px;
+}
+html.brand-mobile .brand-page #values .brand-value-card .brand-eyebrow {
+  margin: 0;
+}
+html.brand-mobile .brand-page #values .brand-value-card h3::after {
+  display: inline-block;
+  width: 20px;
+  height: 3px;
+  margin: 0 0 0 8px;
+  vertical-align: middle;
+}
+html.brand-mobile .brand-page #values .brand-value-card > p:last-child {
+  grid-column: 1 / -1;
+  margin: 5px 0 0;
+}
