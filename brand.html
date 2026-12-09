@@ -84,7 +84,7 @@
       <div class="container brand-story-layout">
         <img src="assets/5632188a-f79b-4901-bf83-a307e15c320f.webp" width="1264" height="843"
              style="display:block; width:100%; max-width:525px; height:auto; justify-self:center"
-             alt="사무실에서 하루를 마무리하며 와벅 버거 세트를 떠올리는 와이" loading="lazy" decoding="async">
+             alt="사무실에서 하루를 마무리하며 와벅 버거 세트를 떠올리는 와이" loading="eager" decoding="async">
         <div class="brand-about-copy">
           <p class="brand-eyebrow" lang="en">01 — OUR STORY</p>
           <h2 id="brand-story-title">평범한 하루,<br>기다려지는 한 끼.</h2>
@@ -491,6 +491,148 @@
         event.preventDefault();
         moveTo(next, 'replace', true);
       });
+    })();
+  </script>
+
+  <script>
+    // Wabuck story cinematic intro: free, native Web Animations, no video or paid service.
+    (() => {
+      const story = document.getElementById('about-details');
+      const image = story?.querySelector('img');
+      const copy = story?.querySelector('.brand-about-copy');
+      const nav = document.querySelector('.brand-section-nav');
+      const storyLink = nav?.querySelector('a[href="#about-details"]');
+      const viewport = document.querySelector('.brand-slide-window');
+      const footer = document.querySelector('.site-footer');
+      const root = document.documentElement;
+      if (!story || !image || !copy || !storyLink || !viewport || !Element.prototype.animate) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const mobile = () => root.dataset.viewMode === 'mobile' ||
+        (root.dataset.viewMode !== 'pc' && matchMedia('(max-width: 720px)').matches);
+      const visible = () => {
+        const r = story.getBoundingClientRect();
+        const top = nav.getBoundingClientRect().bottom;
+        const bottom = mobile() ? innerHeight : Math.min(innerHeight, footer?.getBoundingClientRect().top ?? innerHeight);
+        return storyLink.getAttribute('aria-current') === 'location' &&
+          r.bottom > top + 80 && r.top < bottom - 80;
+      };
+      let played = false;
+      try { played = sessionStorage.getItem('wabuck-story-intro-v1') === '1'; } catch (_) {}
+      let running = false;
+      let overlay = null;
+      let pending = 0;
+      let animations = [];
+      let savedVisibility = '';
+      const stop = () => {
+        if (pending) { clearTimeout(pending); pending = 0; }
+        if (!running) return;
+        running = false;
+        animations.forEach(animation => animation.cancel());
+        animations = [];
+        overlay?.remove();
+        overlay = null;
+        image.style.visibility = savedVisibility;
+      };
+      const remember = () => {
+        played = true;
+        try { sessionStorage.setItem('wabuck-story-intro-v1', '1'); } catch (_) {}
+      };
+      const animate = (node, frames, options) => {
+        const result = node.animate(frames, options);
+        animations.push(result);
+        return result;
+      };
+      const reveal = (delay, stagger, duration) => {
+        Array.from(copy.children).forEach((node, i) => {
+          animate(node, [
+            { opacity: 0, transform: 'translateY(12px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration, delay: delay + i * stagger, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+        });
+      };
+      const start = () => {
+        if (played || running || reduced.matches || !visible() || !image.complete || !image.naturalWidth) return;
+        const target = image.getBoundingClientRect();
+        if (target.width < 50 || target.height < 50) return;
+        const panel = viewport.getBoundingClientRect();
+        const top = Math.max(panel.top, nav.getBoundingClientRect().bottom, 0);
+        const bottom = Math.min(panel.bottom, innerHeight, footer?.getBoundingClientRect().top ?? innerHeight);
+        const left = Math.max(0, panel.left);
+        const right = Math.min(innerWidth, panel.right);
+        if (!mobile() && (bottom - top < 180 || right - left < 240 ||
+            target.top < top - 2 || target.bottom > bottom + 2)) return;
+        remember();
+        running = true;
+        savedVisibility = image.style.visibility;
+        try {
+          if (mobile()) {
+            animate(image, [{opacity: .25, transform: 'scale(.97)'}, {opacity: 1, transform:'scale(1)'}],
+              {duration: 520, easing:'ease-out'});
+            reveal(0, 75, 430);
+          } else {
+            // The original image remains in normal layout; an inert visual clone
+            // moves from the visible content region back to its measured position.
+            overlay = document.createElement('div');
+            overlay.setAttribute('aria-hidden', 'true');
+            Object.assign(overlay.style, {
+              position: 'fixed', zIndex: '7', pointerEvents: 'none', overflow: 'hidden',
+              left: left + 'px', top: top + 'px', width: (right-left) + 'px',
+              height: (bottom-top) + 'px', background: 'var(--mayo)',
+              borderRadius: '0', boxSizing: 'border-box'
+            });
+            const artwork = image.cloneNode(false);
+            artwork.removeAttribute('id');
+            artwork.removeAttribute('loading');
+            artwork.alt = '';
+            Object.assign(artwork.style, {
+              display:'block', width:'100%', maxWidth:'none', height:'100%',
+              maxHeight:'none', objectFit:'contain', transformOrigin:'50% 45%',
+              borderRadius:'0', margin:'0', visibility:'visible'
+            });
+            overlay.appendChild(artwork);
+            document.body.appendChild(overlay);
+            image.style.visibility = 'hidden';
+            const endRadius = getComputedStyle(image).borderRadius;
+            const initial = { left: left+'px', top:top+'px', width:(right-left)+'px', height:(bottom-top)+'px', borderRadius:'0', backgroundColor:'var(--mayo)' };
+            const final = { left:target.left+'px', top:target.top+'px', width:target.width+'px', height:target.height+'px', borderRadius:endRadius, backgroundColor:'var(--mayo)' };
+            const movement = animate(overlay, [initial, {...initial, offset:.37}, final],
+              { duration: 2300, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards' });
+            animate(artwork, [
+              {transform:'scale(1.035)'}, {transform:'scale(1.065)', offset:.29},
+              {transform:'scale(1.035)', offset:.39}, {transform:'scale(1)'}
+            ], {duration:2300, easing:'ease-in-out', fill:'forwards'});
+            reveal(1750, 90, 550);
+            movement.finished.then(() => {
+              if (!running) return;
+              overlay?.remove();
+              overlay = null;
+              image.style.visibility = savedVisibility;
+            }).catch(() => {});
+          }
+          const group = animations.slice();
+          Promise.allSettled(group.map(a => a.finished)).then(() => { if (running) stop(); });
+        } catch (_) { stop(); }
+      };
+      const schedule = () => {
+        if (running && !visible()) stop();
+        if (played || running || reduced.matches || !visible() || pending) return;
+        pending = setTimeout(() => { pending = 0; start(); }, mobile() ? 100 : 650);
+      };
+      // Selection changes, navigation and resize must never trap a visitor in the intro.
+      if ('MutationObserver' in window) new MutationObserver(schedule).observe(storyLink, {attributes:true, attributeFilter:['aria-current']});
+      if ('IntersectionObserver' in window) new IntersectionObserver(schedule).observe(story);
+      image.addEventListener('load', schedule, {once:true});
+      window.addEventListener('load', schedule, {once:true});
+      window.addEventListener('resize', stop, {passive:true});
+      window.addEventListener('scroll', () => { if (running && !mobile()) stop(); else schedule(); }, {passive:true});
+      window.addEventListener('wheel', () => { if (running) stop(); }, {passive:true});
+      nav.addEventListener('click', stop);
+      document.addEventListener('keydown', event => {
+        if (['Escape','ArrowLeft','ArrowRight','Tab'].includes(event.key)) stop();
+      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+      if (reduced.addEventListener) reduced.addEventListener('change', stop);
+      schedule();
     })();
   </script>
 </body>
