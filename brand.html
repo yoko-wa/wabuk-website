@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-mobile-scroll-banner-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-mobile-editorial-1">
 </head>
 <body>
   <header class="site-header">
@@ -253,16 +253,34 @@
         const schedule = () => {
           if (!frame) frame = requestAnimationFrame(sync);
         };
+        // Move the original artwork, not a duplicate, between subtitle and body on mobile.
         const editorial = sections.map(section => ({
           section,
           layout: section.querySelector('.brand-story-layout'),
           copy: section.querySelector('.brand-story-layout > div:not(.brand-vision-placeholder)')
         })).filter(item => item.layout && item.copy);
+        editorial.forEach(({ layout, copy }) => {
+          const quote = copy.querySelector('.brand-quote');
+          if (!quote) return;
+          const art = Array.from(layout.children).filter(node =>
+            node.matches('img, .brand-vision-placeholder'));
+          if (!art.length) return;
+          const fragment = document.createDocumentFragment();
+          art.forEach(node => {
+            node.classList.add('brand-editorial-art');
+            fragment.appendChild(node);
+          });
+          quote.after(fragment);
+          copy.classList.add('brand-editorial-copy');
+          layout.classList.add('brand-mobile-editorial');
+        });
         const fitArtwork = () => {
           editorial.forEach(({ section, layout, copy }) => {
             const style = getComputedStyle(section);
+            const artHeight = Array.from(copy.querySelectorAll('.brand-editorial-art'))
+              .reduce((total, art) => total + art.getBoundingClientRect().height, 0);
             const gap = parseFloat(getComputedStyle(layout).rowGap) || 0;
-            const reserve = Math.ceil(copy.getBoundingClientRect().height +
+            const reserve = Math.ceil(copy.getBoundingClientRect().height - artHeight +
               (parseFloat(style.paddingTop) || 0) +
               (parseFloat(style.paddingBottom) || 0) + gap + 2) + 'px';
             if (section.style.getPropertyValue('--brand-mobile-art-reserved') !== reserve) {
