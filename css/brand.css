@@ -265,11 +265,12 @@
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero-copy { max-width:none; }
 :where(html[data-view-mode="mobile"]) .brand-page .brand-hero h1 { font-size:clamp(22px,5.6vw,30px); }
 
-/* Fade only the outer edge of the Our Story illustration. */
-#about-details .brand-story-layout > img {
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
-              linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-  mask-composite: intersect;
+/* Our Story: gentle asymmetric corners, without fading the illustration. */
+#about-details .brand-story-layout img {
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 4% 9% 5% 10% / 7% 5% 10% 6%;
+  object-fit: contain;
 }
 
 @media (min-width: 901px) {
@@ -1230,9 +1231,13 @@ html.brand-mobile .brand-mobile-editorial .brand-editorial-copy > img.brand-edit
   aspect-ratio: auto;
 }
 html.brand-mobile #about-details .brand-mobile-editorial .brand-editorial-copy > img.brand-editorial-art {
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
-              linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
-  mask-composite: intersect;
+  /* Override legacy inline width so the curved boundary follows the image
+     rather than a letterboxed container on short mobile screens. */
+  width: auto !important;
+  max-width: min(100%, 525px) !important;
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 4% 9% 5% 10% / 7% 5% 10% 6%;
 }
 html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial .brand-editorial-copy > p:not(.brand-eyebrow):not(.brand-quote) {
   font-family: var(--font-ko);
