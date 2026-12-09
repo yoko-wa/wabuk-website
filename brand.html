@@ -515,9 +515,56 @@
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const mobile = () => root.dataset.viewMode === 'mobile' ||
         (root.dataset.viewMode !== 'pc' && matchMedia('(max-width: 720px)').matches);
-      // WAI: gently deform a single original texture, avoiding duplicate cutout edges.
-      // Coordinates are normalized from the inspected 1264 x 843 story illustration.
-      const makeWaiMotion = source => {
+      // Local image motion: one texture, smoothly weighted displacement, no cutout seams.
+      // Regions are normalized from the four inspected original illustrations.
+      const motionFields = {
+        'about-details': [
+          'float wai=region(uv,vec2(.352,.484),vec2(.165,.275));',
+          'float meal=region(uv,vec2(.728,.237),vec2(.168,.166));',
+          'p.y+=.0045*breath*wai; p.x+=.0012*breath*wai;',
+          'p.y+=.0060*envelope*meal;'
+        ],
+        mission: [
+          // The transparent cutout's raised fists, ears and forelock; avoid W insignia.
+          'float fistL=region(uv,vec2(.279,.714),vec2(.095,.145));',
+          'float fistR=region(uv,vec2(.712,.799),vec2(.090,.135));',
+          'float earL=region(uv,vec2(.175,.465),vec2(.103,.205));',
+          'float earR=region(uv,vec2(.779,.390),vec2(.093,.209));',
+          'float tuft=region(uv,vec2(.477,.130),vec2(.153,.115));',
+          'float tail=region(uv,vec2(.824,.754),vec2(.058,.080));',
+          'float pulse=envelope*(.55+.45*sin(t*9.42478));',
+          'p.y+=pulse*(.010*fistL+.008*fistR);',
+          'p.x+=.004*breath*(earL-earR);',
+          'p.y+=.004*breath*(earL+earR);',
+          'p.x+=.004*envelope*tuft; p.y+=.005*breath*tail;'
+        ],
+        vision: [
+          // Open ocean on the left and the lower wake, separate from hull and lettering.
+          'float sea=region(uv,vec2(.235,.550),vec2(.295,.395));',
+          'float wake=region(uv,vec2(.826,.921),vec2(.168,.078));',
+          'float flagTip=region(uv,vec2(.805,.068),vec2(.030,.046));',
+          'float sailEdge=region(uv,vec2(.804,.327),vec2(.035,.105));',
+          'p.x+=.006*envelope*sea*sin(uv.y*30.-t*6.28318);',
+          'p.y+=.004*envelope*sea*sin(uv.x*23.-t*6.28318);',
+          'p.x+=.006*envelope*wake*sin(uv.y*37.-t*6.28318);',
+          'p.y+=.007*envelope*flagTip*sin(t*12.56636+uv.x*25.);',
+          'p.x+=.003*breath*sailEdge;'
+        ],
+        philosophy: [
+          // The five burgers/hands and overhead foliage; logos, faces and cups stay stable.
+          'float a=region(uv,vec2(.231,.523),vec2(.061,.075));',
+          'float b=region(uv,vec2(.370,.382),vec2(.056,.070));',
+          'float c=region(uv,vec2(.570,.549),vec2(.064,.079));',
+          'float d=region(uv,vec2(.661,.389),vec2(.053,.074));',
+          'float e=region(uv,vec2(.763,.547),vec2(.065,.080));',
+          'float leaves=region(uv,vec2(.455,.049),vec2(.205,.068));',
+          'p.y+=envelope*(.006*a+.005*b+.007*c+.005*d+.006*e);',
+          'p.x+=.004*envelope*leaves*sin(uv.x*39.+t*6.28318);'
+        ]
+      };
+      const makeLocalMotion = (source, sceneId) => {
+        const fields = motionFields[sceneId];
+        if (!fields) return null;
         const canvas = document.createElement('canvas');
         canvas.width = source.naturalWidth;
         canvas.height = source.naturalHeight;
@@ -560,16 +607,10 @@
             '}',
             'void main(){',
             '  float t=clamp(uTime,0.,1.);',
-            '  float envelope=sin(3.14159265*t);',
+            '  float envelope=t<=0.||t>=1.?0.:sin(3.14159265*t);',
             '  float breath=envelope*(.65+.35*sin(t*6.2831853));',
             '  vec2 p=uv;',
-            // The head/upper body region excludes the cup, laptop, and most background.
-            '  float wai=region(uv,vec2(.352,.484),vec2(.165,.275));',
-            // Move the meal within its illustrated thought bubble, not the entire office.
-            '  float meal=region(uv,vec2(.728,.237),vec2(.168,.166));',
-            '  p.y+=.0045*breath*wai;',
-            '  p.x+=.0012*breath*wai;',
-            '  p.y+=.0060*envelope*meal;',
+            ...fields,
             '  gl_FragColor=texture2D(uImage,clamp(p,vec2(0.),vec2(1.)));',
             '}'
           ].join('\n'));
@@ -645,7 +686,7 @@
       let savedVisibility = '';
       let runToken = 0;
       let mobilePlayed = false;
-      let waiMotion = null;
+      let localMotion = null;
       const layout = story.querySelector('.brand-story-layout');
       let preview = null;
       let previewTimer = 0;
@@ -712,7 +753,7 @@
       const stop = () => {
         if (pending) { clearTimeout(pending); pending = 0; }
         clearPreview();
-        if (waiMotion) { waiMotion.dispose(); waiMotion = null; }
+        if (localMotion) { localMotion.dispose(); localMotion = null; }
         if (!running) return;
         running = false;
         runToken++;
@@ -831,14 +872,16 @@
                 {opacity:1, transform:'scale(1)'}
               ]
             };
-            // Only the story's enlarged intro uses local motion. Keep the same
-            // layout transition and an unmodified image behind the canvas.
+            // All four enlarged desktop intros use scene-specific local motion.
+            // Keep the same layout transition and restore the original image at handoff.
             const artTiming = {duration:1450, easing:'ease-in-out', fill:'forwards'};
             const artAnimation = animate(artwork, motions[scene.motion], artTiming);
-            if (scene.id === 'about-details') {
-              try { waiMotion = makeWaiMotion(image); } catch (_) { waiMotion = null; }
-              if (waiMotion) {
-                const local = waiMotion;
+            {
+              // Avoid using transparent-mascot coordinates on a legacy fallback image.
+              const approvedMission = scene.id !== 'mission' || (image.currentSrc || image.src).includes('brand-mission-moong-transparent.webp');
+              try { localMotion = approvedMission ? makeLocalMotion(image, scene.id) : null; } catch (_) { localMotion = null; }
+              if (localMotion) {
+                const local = localMotion;
                 const canvas = local.canvas;
                 canvas.setAttribute('aria-hidden','true');
                 Object.assign(canvas.style, {
@@ -846,13 +889,22 @@
                   maxWidth:'none', maxHeight:'none', objectFit:'contain', pointerEvents:'none',
                   transformOrigin:'50% 45%', borderRadius:'0', margin:'0'
                 });
+                if (scene.motion === 'voyage') {
+                  canvas.style.maskImage = artwork.style.maskImage;
+                  canvas.style.maskComposite = artwork.style.maskComposite;
+                  canvas.style.webkitMaskImage = artwork.style.webkitMaskImage;
+                  canvas.style.webkitMaskComposite = artwork.style.webkitMaskComposite;
+                }
                 overlay.appendChild(canvas);
+                // Do not show a second, undeformed silhouette through the alpha cutout.
+                artwork.style.visibility = 'hidden';
                 const canvasAnimation = animate(canvas, motions[scene.motion], artTiming);
                 canvasAnimation.currentTime = artAnimation.currentTime;
                 const restore = () => {
                   canvas.remove();
+                  artwork.style.visibility = 'visible';
                   local.dispose();
-                  if (waiMotion === local) waiMotion = null;
+                  if (localMotion === local) localMotion = null;
                 };
                 canvas.addEventListener('webglcontextlost', restore, {once:true});
                 local.play(restore);
