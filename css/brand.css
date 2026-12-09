@@ -1158,3 +1158,21 @@ html.brand-document[data-view-mode="mobile"] .brand-page #values .brand-value-ca
     text-align: left;
   }
 }
+
+/* Mobile intro banner: explicitly center label, title and decorative rule. */
+html.brand-document[data-view-mode="mobile"] body .brand-page .brand-hero .brand-hero-copy,
+html.brand-document[data-view-mode="mobile"] body .brand-page .brand-hero .brand-hero-sequence > :is(.brand-hero-phrase, h1) {
+  text-align: center;
+}
+html.brand-document[data-view-mode="mobile"] body .brand-page .brand-hero .brand-hero-rule {
+  margin-inline: auto;
+}
+@media (max-width: 720px) {
+  html.brand-document:not([data-view-mode="pc"]) body .brand-page .brand-hero .brand-hero-copy,
+  html.brand-document:not([data-view-mode="pc"]) body .brand-page .brand-hero .brand-hero-sequence > :is(.brand-hero-phrase, h1) {
+    text-align: center;
+  }
+  html.brand-document:not([data-view-mode="pc"]) body .brand-page .brand-hero .brand-hero-rule {
+    margin-inline: auto;
+  }
+}
