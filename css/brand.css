@@ -1374,7 +1374,7 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
     justify-self: stretch;
     transform: none;
   }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-image {
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-layout > .brand-vision-image:not([hidden]) {
     max-height: clamp(260px, 56vh, 540px);
     -webkit-mask-image: linear-gradient(to right, transparent, transparent 15%, #000 29%, #000 96%, transparent),
                         linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
@@ -1390,7 +1390,7 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
     grid-column: 1;
     grid-row: 1;
   }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #philosophy .brand-philosophy-copy {
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #philosophy .brand-philosophy-layout > .brand-philosophy-copy {
     grid-column: 2;
     grid-row: 1;
     justify-self: start;
