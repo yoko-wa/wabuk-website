@@ -550,18 +550,54 @@
           'p.x+=.004*envelope*tuft; p.y+=.005*breath*tail;'
         ],
         vision: [
-          // Open ocean on the left and the lower wake, separate from hull and lettering.
-          'float sea=region(uv,vec2(.235,.550),vec2(.295,.395));',
-          'float wake=region(uv,vec2(.826,.921),vec2(.168,.078));',
-          // Current voyage texture: red pennant's free end, clear of the W and mast.
-          'float flagTip=region(uv,vec2(.812,.072),vec2(.024,.054))*smoothstep(.792,.813,uv.x);',
-          // Follow only the slanted right edge of the canvas, away from the logo and crew.
-          'float sailEdge=region(vec2(uv.x-(.903-.29*uv.y),uv.y),vec2(0.,.310),vec2(.012,.067));',
-          'p.x+=.006*envelope*sea*sin(uv.y*30.-t*6.28318);',
-          'p.y+=.004*envelope*sea*sin(uv.x*23.-t*6.28318);',
-          'p.x+=.006*envelope*wake*sin(uv.y*37.-t*6.28318);',
-          'p.y+=.005*envelope*flagTip*sin(t*12.56636+(uv.x-.792)*85.);',
-          'p.x+=.003*breath*sailEdge;'
+          // One gently rocking ship, not independent waves, sails or flags.
+          // A feathered silhouette follows the composite artwork; the distant sea stays fixed.
+          'float edgeDist=2.; float inside=0.;',
+          'shipEdge(uv,vec2(0.736,0.006),vec2(0.754,0.017),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.754,0.017),vec2(0.831,0.037),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.831,0.037),vec2(0.827,0.113),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.827,0.113),vec2(0.750,0.111),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.750,0.111),vec2(0.870,0.154),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.870,0.154),vec2(0.848,0.207),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.848,0.207),vec2(0.826,0.269),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.826,0.269),vec2(0.869,0.290),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.869,0.290),vec2(0.894,0.368),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.894,0.368),vec2(0.914,0.455),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.914,0.455),vec2(0.916,0.550),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.916,0.550),vec2(0.903,0.640),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.903,0.640),vec2(0.852,0.731),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.852,0.731),vec2(0.771,0.802),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.771,0.802),vec2(0.650,0.869),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.650,0.869),vec2(0.457,0.962),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.457,0.962),vec2(0.428,0.953),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.428,0.953),vec2(0.372,0.810),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.372,0.810),vec2(0.349,0.663),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.349,0.663),vec2(0.347,0.564),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.347,0.564),vec2(0.349,0.521),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.349,0.521),vec2(0.384,0.526),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.384,0.526),vec2(0.411,0.505),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.411,0.505),vec2(0.449,0.513),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.449,0.513),vec2(0.421,0.456),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.421,0.456),vec2(0.464,0.465),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.464,0.465),vec2(0.484,0.398),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.484,0.398),vec2(0.516,0.362),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.516,0.362),vec2(0.548,0.364),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.548,0.364),vec2(0.559,0.269),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.559,0.269),vec2(0.587,0.169),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.587,0.169),vec2(0.611,0.093),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.611,0.093),vec2(0.720,0.107),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.720,0.107),vec2(0.713,0.077),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.713,0.077),vec2(0.727,0.065),edgeDist,inside);',
+          'shipEdge(uv,vec2(0.727,0.065),vec2(0.736,0.006),edgeDist,inside);',
+          'float signedEdge=inside>.5?-edgeDist:edgeDist;',
+          'float ship=1.-smoothstep(.004,.030,signedEdge);',
+          'vec2 pivot=vec2(.665,.690);',
+          'float angle=.0070*envelope*sin(6.2831853*t);',
+          'float heave=.0040*envelope;',
+          'vec2 q=(uv-pivot)*vec2(1.776,1.);',
+          'vec2 rotated=vec2(cos(angle)*q.x-sin(angle)*q.y,sin(angle)*q.x+cos(angle)*q.y);',
+          'vec2 moved=pivot+rotated/vec2(1.776,1.)+vec2(0.,heave);',
+          'p=mix(uv,moved,ship);'
         ],
         philosophy: [
           // The five burgers/hands and overhead foliage; logos, faces and cups stay stable.
@@ -618,6 +654,15 @@
             '  vec2 q=(p-c)/radius;',
             '  return 1.-smoothstep(.25,1.,dot(q,q));',
             '}',
+            ...(sceneId === 'vision' ? [
+              'void shipEdge(vec2 p,vec2 a,vec2 b,inout float d,inout float inside){',
+              '  vec2 v=b-a; vec2 w=p-a;',
+              '  d=min(d,length(w-v*clamp(dot(w,v)/max(dot(v,v),.000001),0.,1.)));',
+              '  if ((a.y>p.y)!=(b.y>p.y)) {',
+              '    if (p.x<a.x+(p.y-a.y)*(b.x-a.x)/(b.y-a.y)) inside=1.-inside;',
+              '  }',
+              '}'
+            ] : []),
             'void main(){',
             '  float t=clamp(uTime,0.,1.);',
             '  float envelope=t<=0.||t>=1.?0.:sin(3.14159265*t);',
@@ -707,7 +752,7 @@
       let priorStoryPosition = '';
       const firstTransform = {
         story:'scale(1.035)', bounce:'translateY(8px) scale(.88)',
-        voyage:'translateX(1.5%) scale(1.12)', calm:'scale(1.035)'
+        voyage:'scale(1.12)', calm:'scale(1.035)'
       }[scene.motion];
       const clearPreview = () => {
         if (previewTimer) { clearTimeout(previewTimer); previewTimer = 0; }
@@ -879,8 +924,8 @@
                 {transform:'translateY(0) scale(.92)', offset:.33}, {transform:'translateY(0) scale(1)'}
               ],
               voyage: [
-                {transform:'translateX(1.5%) scale(1.12)'}, {transform:'translateX(-1.5%) scale(1.08)', offset:.37},
-                {transform:'translateX(0) scale(1)'}
+                {transform:'scale(1.12)'}, {transform:'scale(1.08)', offset:.37},
+                {transform:'scale(1)'}
               ],
               calm: [
                 {opacity:1, transform:'scale(1.035)'}, {opacity:1, transform:'scale(1.045)', offset:.25},
