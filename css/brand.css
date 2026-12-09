@@ -190,7 +190,7 @@
 .brand-page .brand-center > p:not(.brand-eyebrow) { max-width:48rem; margin:12px auto 0; font-size:clamp(1rem,1.4vw,1.125rem); line-height:1.75; word-break:keep-all; }
 .brand-page .brand-philosophy .brand-eyebrow { color:var(--red); }
 .brand-page .brand-rule { width:48px; height:4px; margin:clamp(14px,1.5vw,20px) auto; background:var(--yellow); border-radius:2px; }
-.brand-page .brand-values { background:var(--light); text-align:center; }
+.brand-page .brand-values { background:var(--red); color:var(--light); text-align:center; }
 .brand-page .brand-values-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,24px); margin-top:clamp(20px,2vw,28px); }
 .brand-page .brand-value-card { display:flex; flex-direction:column; align-items:center; min-width:0; padding:clamp(20px,3vw,38px); border:1px solid var(--line); border-radius:18px; background:var(--light); }
 .brand-page .brand-value-icon { width:64px; height:64px; display:grid; place-items:center; border-radius:50%; color:var(--red); background:var(--mayo); margin-bottom:18px; }
@@ -198,8 +198,8 @@
 .brand-page .brand-value-card .brand-eyebrow { margin:0 0 8px; font-size:.78rem; letter-spacing:.04em; }
 .brand-page .brand-value-card h3 { margin:0; font-size:clamp(1.25rem,1.7vw,1.5rem); line-height:1.3; }
 .brand-page .brand-value-card > p:last-child { margin:14px 0 0; line-height:1.75; word-break:keep-all; font-size:1rem; }
-.brand-page .brand-mission { background:var(--light); color:var(--black); }
-.brand-page .brand-mission .brand-eyebrow { color:var(--red); }
+.brand-page .brand-mission { background:var(--cheese); color:var(--black); }
+.brand-page .brand-mission .brand-eyebrow { color:var(--navy); }
 @media (max-width: 900px) {
   :where(html:not([data-view-mode="pc"])) .brand-page .brand-values-grid { grid-template-columns:minmax(0,1fr); }
 }
@@ -1441,15 +1441,14 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
 }
 
 
-/* Brand reading palette — approved brand colors, shared by PC and mobile.
-   Keep the bright Cheese navigation and Red identity accents, while using
-   neutral reading surfaces and preserving the original illustration assets. */
+/* Brand reading palette — approved E arrangement, shared by PC and mobile.
+   Mayo / Cheese / Navy / Mayo / Red. Preserve the original artwork and layouts. */
 .brand-page #about-details {
   background: var(--mayo);
   color: var(--black);
 }
 .brand-page #mission {
-  background: var(--light);
+  background: var(--cheese);
   color: var(--black);
 }
 .brand-page #vision {
@@ -1461,17 +1460,25 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
   color: var(--black);
 }
 .brand-page #values {
-  background: var(--light);
-  color: var(--black);
+  background: var(--red);
+  color: var(--light);
 }
-.brand-page :is(#about-details, #mission, #philosophy, #values) .brand-eyebrow {
+.brand-page :is(#about-details, #philosophy) .brand-eyebrow,
+.brand-page #values .brand-value-card .brand-eyebrow {
   color: var(--red);
+}
+.brand-page #mission .brand-eyebrow {
+  color: var(--navy);
+}
+.brand-page #values > .container > .brand-eyebrow,
+.brand-page #values #brand-values-title {
+  color: #FFFFFF;
 }
 .brand-page #vision .brand-eyebrow {
   color: var(--yellow);
 }
 .brand-page :is(#about-details, #mission, #philosophy) .brand-story-layout h2,
-.brand-page #values :is(h2, h3) {
+.brand-page #values .brand-value-card h3 {
   color: var(--black);
 }
 .brand-page :is(#about-details, #mission, #philosophy) .brand-story-layout p:not(.brand-eyebrow) {
@@ -1480,11 +1487,16 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
 .brand-page #vision .brand-story-layout :is(h2, p:not(.brand-eyebrow)) {
   color: var(--light);
 }
-.brand-page #mission .brand-mission-copy > p.brand-quote {
-  color: var(--red);
+.brand-page #mission .brand-story-layout > div > p.brand-quote {
+  color: var(--navy);
+  border-color: var(--navy);
 }
-.brand-page :is(#mission, #philosophy) .brand-story-layout > div > p.brand-quote {
+.brand-page #philosophy .brand-story-layout > div > p.brand-quote {
   border-color: var(--red);
+}
+/* Keep the accent visible even when responsive rules set a yellow border. */
+html.brand-document .brand-page #mission .brand-mission-layout > .brand-mission-copy > p.brand-quote {
+  border-color: var(--navy);
 }
 .brand-page #values .brand-value-card {
   background: var(--light);
