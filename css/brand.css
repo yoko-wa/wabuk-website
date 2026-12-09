@@ -1312,50 +1312,51 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
     grid-row: 1;
   }
 
-  /* 02 — MISSION: full-width headline, with body and character below. */
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-layout {
+  /* 02 — MISSION: centered editorial spread, mascot left and complete copy right. */
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-layout:has(> img:not([hidden])) {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-    grid-template-rows: repeat(7, auto);
-    row-gap: 0;
-    align-items: start;
+    grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr);
+    grid-template-rows: auto;
+    align-items: center;
+    gap: var(--brand-desktop-gap);
+    width: min(calc(100% - 96px), 1280px);
+    margin-inline: auto;
   }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy {
-    display: contents;
-  }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > .brand-eyebrow {
-    grid-column: 1 / -1;
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-layout > .brand-mission-copy {
+    display: block;
+    grid-column: 2;
     grid-row: 1;
+    align-self: center;
+    justify-self: start;
+    text-align: left;
+    max-width: 46rem;
   }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > h2 {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    font-size: clamp(34px, 4vw, 54px);
+    font-size: clamp(30px, 3.3vw, 44px);
     text-align: left;
-    text-wrap: wrap;
+    text-wrap: balance;
   }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > h2 br {
-    display: none;
+    display: initial;
   }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > p.brand-quote {
-    grid-column: 1;
-    grid-row: 3;
-  }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > p:nth-of-type(3) { grid-column: 1; grid-row: 4; }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > p:nth-of-type(4) { grid-column: 1; grid-row: 5; }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > p:nth-of-type(5) { grid-column: 1; grid-row: 6; }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > p:nth-of-type(6) { grid-column: 1; grid-row: 7; }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-copy > p {
     text-align: left;
   }
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-layout > .brand-mission-copy > p.brand-quote {
+    margin: 16px auto 14px 0;
+    padding-inline: 12px 0;
+    border-inline-start: 4px solid var(--red);
+    border-inline-end: 0;
+  }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-layout > .brand-mission-image:not([hidden]) {
-    grid-column: 2;
-    grid-row: 3 / 8;
+    grid-column: 1;
+    grid-row: 1;
     align-self: center;
+    justify-self: center;
     max-width: 460px;
   }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-layout:has(> img[hidden]) .brand-mission-copy > p {
-    grid-column: 1 / -1;
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page #mission .brand-mission-layout:has(> img[hidden]) > .brand-mission-copy {
+    margin-inline: auto;
   }
 
   /* 03 — VISION: panoramic artwork with a soft, protected text edge. */
