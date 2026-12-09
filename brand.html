@@ -516,6 +516,7 @@
         return storyLink.getAttribute('aria-current') === 'location' &&
           r.bottom > top + 80 && r.top < bottom - 80;
       };
+      const firstSectionIsStory = storyLink.getAttribute('aria-current') === 'location';
       let played = false;
       try { played = sessionStorage.getItem('wabuck-story-intro-v1') === '1'; } catch (_) {}
       let running = false;
@@ -543,7 +544,7 @@
         return result;
       };
       const reveal = (delay, stagger, duration) => {
-        Array.from(copy.children).forEach((node, i) => {
+        Array.from(copy.children).filter(node => node.matches('h2, p')).forEach((node, i) => {
           animate(node, [
             { opacity: 0, transform: 'translateY(12px)' },
             { opacity: 1, transform: 'translateY(0)' }
@@ -616,14 +617,14 @@
       const schedule = () => {
         if (running && !visible()) stop();
         if (played || running || reduced.matches || !visible() || pending) return;
-        pending = setTimeout(() => { pending = 0; start(); }, mobile() ? 100 : 650);
+        pending = setTimeout(() => { pending = 0; start(); }, mobile() || firstSectionIsStory ? 80 : 650);
       };
       // Selection changes, navigation and resize must never trap a visitor in the intro.
       if ('MutationObserver' in window) new MutationObserver(schedule).observe(storyLink, {attributes:true, attributeFilter:['aria-current']});
       if ('IntersectionObserver' in window) new IntersectionObserver(schedule).observe(story);
       image.addEventListener('load', schedule, {once:true});
       window.addEventListener('load', schedule, {once:true});
-      window.addEventListener('resize', stop, {passive:true});
+      window.addEventListener('resize', () => { stop(); schedule(); }, {passive:true});
       window.addEventListener('scroll', () => { if (running && !mobile()) stop(); else schedule(); }, {passive:true});
       window.addEventListener('wheel', () => { if (running) stop(); }, {passive:true});
       nav.addEventListener('click', stop);
