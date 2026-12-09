@@ -1489,14 +1489,14 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
 }
 .brand-page #mission .brand-story-layout > div > p.brand-quote {
   color: var(--navy);
-  border-color: var(--navy);
+  border-color: var(--red);
 }
 .brand-page #philosophy .brand-story-layout > div > p.brand-quote {
   border-color: var(--red);
 }
 /* Keep the accent visible even when responsive rules set a yellow border. */
-html.brand-document .brand-page #mission .brand-mission-layout > .brand-mission-copy > p.brand-quote {
-  border-color: var(--navy);
+html.brand-document .brand-page #mission .brand-story-layout.brand-mission-layout > .brand-mission-copy > p.brand-quote {
+  border-color: var(--red);
 }
 .brand-page #values .brand-value-card {
   background: var(--light);
