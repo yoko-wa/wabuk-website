@@ -1068,10 +1068,7 @@ html.brand-mobile.brand-banner-compact body .brand-page .brand-top-stack .brand-
   }
 }
 
-/* Mobile only: show the artwork before the copy in Mission and Philosophy. */
-html.brand-mobile :is(#mission, #philosophy) .brand-story-layout > img:not([hidden]) {
-  order: -1;
-}
+
 
 /* Mobile: keep PHILOSOPHY on one line within the existing equal-width tabs. */
 html.brand-mobile .brand-section-links a[href="#philosophy"] > span:lang(en) {
@@ -1187,4 +1184,62 @@ html.brand-document[data-view-mode="mobile"] body .brand-page .brand-hero .brand
   html.brand-document:not([data-view-mode="pc"]) body .brand-page .brand-hero .brand-hero-rule {
     margin-inline: auto;
   }
+}
+
+
+/* Mobile editorial hierarchy: heading, subtitle, artwork, then body.
+   The original desktop DOM layout and styles remain intact. */
+html.brand-mobile .brand-story-layout.brand-mobile-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(calc(100% - 40px), var(--width));
+  gap: 0;
+}
+html.brand-mobile .brand-mobile-editorial > .brand-editorial-copy {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 32rem;
+  justify-self: center;
+  text-align: left;
+}
+html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial h2 {
+  font-family: var(--font-ko);
+  font-weight: 900;
+  font-size: clamp(26px, 6.5vw, 30px);
+  line-height: 1.2;
+  word-break: keep-all;
+}
+html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial .brand-editorial-copy > p.brand-quote {
+  font-family: var(--font-ko);
+  font-size: clamp(16px, 4.2vw, 18px);
+  margin-block: 8px 0;
+  line-height: 1.35;
+}
+html.brand-mobile .brand-mobile-editorial .brand-editorial-copy > .brand-editorial-art:not([hidden]) {
+  align-self: center;
+  width: 100%;
+  max-width: 525px;
+  height: auto;
+  margin: 10px auto 6px;
+  max-height: min(30dvh, max(64px, calc(var(--brand-mobile-panel-height) - var(--brand-mobile-art-reserved, 320px))));
+  object-fit: contain;
+}
+html.brand-mobile .brand-mobile-editorial .brand-editorial-copy > img.brand-editorial-art {
+  aspect-ratio: auto;
+}
+html.brand-mobile #about-details .brand-mobile-editorial .brand-editorial-copy > img.brand-editorial-art {
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent),
+              linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mobile-editorial .brand-editorial-copy > p:not(.brand-eyebrow):not(.brand-quote) {
+  font-family: var(--font-ko);
+  font-weight: 400;
+  font-size: clamp(14px, 3.7vw, 16px);
+  line-height: 1.6;
+  margin-block: 6px 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
