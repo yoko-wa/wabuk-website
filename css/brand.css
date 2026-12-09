@@ -958,7 +958,7 @@ html.brand-mobile .brand-slide-window {
 }
 html.brand-mobile .brand-slides > .brand-section {
   min-height: max(0px, calc(100vh - var(--brand-mobile-nav-height, 58px)));
-  min-height: max(0px, calc(100dvh - var(--brand-mobile-nav-height, 58px)));
+  min-height: max(0px, calc(100svh - var(--brand-mobile-nav-height, 58px)));
   scroll-margin-top: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
@@ -973,7 +973,7 @@ html.brand-mobile .site-footer {
 
 /* Compact, readable mobile value cards; retain the complete original text. */
 html.brand-mobile #values {
-  padding-block: clamp(10px, 2.4dvh, 20px);
+  padding-block: clamp(10px, 2.4svh, 20px);
 }
 html.brand-mobile #values > .container > .brand-eyebrow {
   margin-bottom: 4px;
@@ -1046,10 +1046,11 @@ html.brand-mobile.brand-banner-compact body .brand-page .brand-top-stack .brand-
   min-height: 0;
   padding-block: 6px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  html.brand-mobile:not(.brand-banner-jump) body .brand-page .brand-top-stack .brand-hero {
-    transition: min-height .22s ease, padding-block .22s ease;
-  }
+/* A changing sticky header height during native snap scrolling causes
+   repeated layout shifts. Keep the compact/expanded states, without
+   interpolating layout dimensions on every animation frame. */
+html.brand-mobile body .brand-page .brand-top-stack .brand-hero {
+  transition: none;
 }
 @media (max-height: 720px) {
   html.brand-mobile #values {
@@ -1085,22 +1086,22 @@ html.brand-mobile .brand-section-links a[href="#philosophy"] > span:lang(en) {
 html.brand-mobile .brand-page {
   --brand-mobile-panel-height: max(0px, calc(100vh - var(--brand-mobile-nav-height, 58px)));
 }
-@supports (height: 100dvh) {
+@supports (height: 100svh) {
   html.brand-mobile .brand-page {
-    --brand-mobile-panel-height: max(0px, calc(100dvh - var(--brand-mobile-nav-height, 58px)));
+    --brand-mobile-panel-height: max(0px, calc(100svh - var(--brand-mobile-nav-height, 58px)));
   }
 }
 html.brand-mobile .brand-slides > .brand-section {
   min-height: var(--brand-mobile-panel-height);
 }
 html.brand-mobile :is(#about-details, #mission, #vision, #philosophy).brand-section {
-  padding-block: clamp(10px, 2dvh, 18px);
+  padding-block: clamp(10px, 2svh, 18px);
 }
 html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout {
-  gap: clamp(8px, 1.5dvh, 14px);
+  gap: clamp(8px, 1.5svh, 14px);
 }
 html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > :is(img, .brand-vision-placeholder):not([hidden]) {
-  max-height: min(36dvh, max(76px, calc(var(--brand-mobile-panel-height) - var(--brand-mobile-art-reserved, 280px))));
+  max-height: min(36svh, max(76px, calc(var(--brand-mobile-panel-height) - var(--brand-mobile-art-reserved, 280px))));
   object-fit: contain;
 }
 html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-eyebrow {
@@ -1224,7 +1225,7 @@ html.brand-mobile .brand-mobile-editorial .brand-editorial-copy > .brand-editori
   max-width: 525px;
   height: auto;
   margin: 10px auto 6px;
-  max-height: min(30dvh, max(64px, calc(var(--brand-mobile-panel-height) - var(--brand-mobile-art-reserved, 320px))));
+  max-height: min(30svh, max(64px, calc(var(--brand-mobile-panel-height) - var(--brand-mobile-art-reserved, 320px))));
   object-fit: contain;
 }
 html.brand-mobile .brand-mobile-editorial .brand-editorial-copy > img.brand-editorial-art {
