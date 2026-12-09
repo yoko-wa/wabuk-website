@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-story-balanced-1">
+  <link rel="stylesheet" href="css/brand.css?v=brand-intro-responsive-3">
 </head>
 <body>
   <header class="site-header">
@@ -243,12 +243,14 @@
           sections.forEach((section, i) => {
             if (section.getBoundingClientRect().top <= boundary) next = i;
           });
+          if (root.dataset.brandIntroTarget === sections[next].id) delete root.dataset.brandIntroTarget;
           if (next === active) return;
           active = next;
           links.forEach((link, i) => {
             if (i === active) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
           });
+          document.dispatchEvent(new CustomEvent('wabuck:brand-section-enter', {detail:{id:sections[active].id}}));
         };
         const schedule = () => {
           if (!frame) frame = requestAnimationFrame(sync);
@@ -309,6 +311,8 @@
             event.preventDefault();
             if (location.hash !== link.hash) history.pushState(null, '', link.hash);
             prepareSectionNavigation();
+            root.dataset.brandIntroTarget = sections[i].id;
+            root.dataset.brandIntroUntil = String(performance.now() + 1600);
             sections[i].scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
           });
         });
@@ -386,7 +390,7 @@
         index = next;
         // Move focus out before making the previous section inert.
         if (focus) links[index].focus({ preventScroll: true });
-        if (changed) animationUntil = performance.now() + (reduced.matches ? 0 : 600);
+        if (changed) animationUntil = performance.now() + (reduced.matches ? 0 : 320);
         render();
         const hash = '#' + sections[index].id;
         if (historyMode && location.hash !== hash) {
@@ -394,6 +398,7 @@
           else history.replaceState(null, '', hash);
         }
         alignContent();
+        if (changed) document.dispatchEvent(new CustomEvent('wabuck:brand-section-enter', {detail:{id:sections[index].id}}));
         return changed;
       };
 
@@ -522,7 +527,7 @@
         const r = story.getBoundingClientRect();
         const top = nav.getBoundingClientRect().bottom;
         const bottom = mobile() ? innerHeight : Math.min(innerHeight, footer?.getBoundingClientRect().top ?? innerHeight);
-        return storyLink.getAttribute('aria-current') === 'location' &&
+        return isSelected() &&
           r.bottom > top + 80 && r.top < bottom - 80;
       };
       // Selection and actual entry geometry are separate: a slide is selected before it settles.
@@ -530,9 +535,10 @@
       let attempted = false;
       let enteredAt = 0;
       let retries = 0;
-      const isSelected = () => storyLink.getAttribute('aria-current') === 'location';
-      let played = false;
-      try { played = sessionStorage.getItem(scene.key + '-settled-v2') === '1'; } catch (_) {}
+      const isSelected = () => storyLink.getAttribute('aria-current') === 'location' &&
+        (!mobile() || !root.dataset.brandIntroTarget || root.dataset.brandIntroTarget === scene.id ||
+          performance.now() > Number(root.dataset.brandIntroUntil || 0));
+      // Replay on each genuine section entry, not just once per browser session.
       let running = false;
       let overlay = null;
       let pending = 0;
@@ -550,10 +556,6 @@
         overlay = null;
         image.style.visibility = savedVisibility;
       };
-      const remember = () => {
-        played = true;
-        try { sessionStorage.setItem(scene.key + '-settled-v2', '1'); } catch (_) {}
-      };
       const animate = (node, frames, options) => {
         const result = node.animate(frames, options);
         animations.push(result);
@@ -568,7 +570,7 @@
         });
       };
       const start = () => {
-        if (played || attempted || running || reduced.matches || !visible() || image.hidden || !image.complete || !image.naturalWidth) return;
+        if (attempted || running || reduced.matches || !visible() || image.hidden || !image.complete || !image.naturalWidth) return;
         const target = image.getBoundingClientRect();
         if (target.width < 50 || target.height < 50) return;
         const storyRect = story.getBoundingClientRect();
@@ -579,7 +581,7 @@
         const right = Math.min(innerWidth, panel.right);
         // Wait for the horizontal carousel to actually settle, not merely for aria-current.
         if (!mobile() && Math.abs(storyRect.left - panel.left) > 3) {
-          if (++retries <= 24) pending = setTimeout(() => { pending = 0; start(); }, 100);
+          if (++retries <= 60) pending = setTimeout(() => { pending = 0; start(); }, 32);
           return;
         }
         // Short desktop viewports must still receive a reveal even if the artwork
@@ -594,8 +596,8 @@
         try {
           if (!cinematic) {
             animate(image, [{opacity: .25, transform: 'scale(.97)'}, {opacity: 1, transform:'scale(1)'}],
-              {duration: 520, easing:'ease-out'});
-            reveal(0, 75, 430);
+              {duration: 420, easing:'cubic-bezier(.22,1,.36,1)'});
+            reveal(0, 48, 340);
           } else {
             const surface = getComputedStyle(story).backgroundColor;
             // The original image remains in normal layout; an inert visual clone
@@ -633,8 +635,12 @@
             }
             const initial = { left: left+'px', top:top+'px', width:(right-left)+'px', height:(bottom-top)+'px', borderRadius:'0', backgroundColor:surface };
             const final = { left:target.left+'px', top:target.top+'px', width:target.width+'px', height:target.height+'px', borderRadius:endRadius, backgroundColor:scene.motion === 'voyage' ? 'transparent' : surface };
-            const movement = animate(overlay, [initial, {...initial, offset:.37}, final],
-              { duration: 2300, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards' });
+            const movement = animate(overlay, [
+              {...initial, opacity:.18, offset:0, easing:'ease-out'},
+              {...initial, opacity:1, offset:.10},
+              {...initial, opacity:1, offset:.27, easing:'cubic-bezier(.22,1,.36,1)'},
+              {...final, opacity:1, offset:1}
+            ], {duration:1450, easing:'linear', fill:'forwards'});
             const motions = {
               story: [
                 {transform:'scale(1.035)'}, {transform:'scale(1.065)', offset:.29},
@@ -653,8 +659,8 @@
                 {opacity:1, transform:'scale(1)'}
               ]
             };
-            animate(artwork, motions[scene.motion], {duration:2300, easing:'ease-in-out', fill:'forwards'});
-            reveal(1750, 90, 550);
+            animate(artwork, motions[scene.motion], {duration:1450, easing:'ease-in-out', fill:'forwards'});
+            reveal(940, 55, 410);
             movement.finished.then(() => {
               if (!running || token !== runToken) return;
               overlay?.remove();
@@ -665,7 +671,6 @@
           const group = animations.slice();
           Promise.allSettled(group.map(a => a.finished)).then(results => {
             if (!running || token !== runToken) return;
-            if (results.every(result => result.status === 'fulfilled')) remember();
             stop();
           });
         } catch (_) { stop(); }
@@ -684,18 +689,20 @@
           attempted = false;
           retries = 0;
         }
-        if (!visible() || played || attempted || running || reduced.matches || pending) return;
-        // Delay until the 600ms horizontal page transition has completed.
-        const settle = mobile() ? 160 : 720;
-        const delay = Math.max(30, settle - (performance.now() - enteredAt));
+        if (!visible() || attempted || running || reduced.matches || pending) return;
+        // Begin as soon as layout is ready; start() checks the actual slide geometry.
+        const delay = Math.max(16, (mobile() ? 40 : 32) - (performance.now() - enteredAt));
         pending = setTimeout(() => { pending = 0; start(); }, delay);
       };
       // Only a genuine section change cancels an intro. Inertial wheel events
       // during the carousel transition must not consume a scene's first play.
       if ('MutationObserver' in window) new MutationObserver(schedule).observe(storyLink, {attributes:true, attributeFilter:['aria-current']});
       if ('IntersectionObserver' in window) new IntersectionObserver(schedule).observe(story);
+      document.addEventListener('wabuck:brand-section-enter', schedule);
       track.addEventListener('transitionend', event => {
-        if (event.target === track && event.propertyName === 'transform') schedule();
+        if (event.target !== track || event.propertyName !== 'transform' || !isSelected()) return;
+        if (pending) { clearTimeout(pending); pending = 0; }
+        if (!attempted && !running) start();
       });
       image.addEventListener('load', schedule);
       window.addEventListener('load', schedule, {once:true});
