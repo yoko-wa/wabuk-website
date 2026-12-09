@@ -553,12 +553,14 @@
           // Open ocean on the left and the lower wake, separate from hull and lettering.
           'float sea=region(uv,vec2(.235,.550),vec2(.295,.395));',
           'float wake=region(uv,vec2(.826,.921),vec2(.168,.078));',
-          'float flagTip=region(uv,vec2(.805,.068),vec2(.030,.046));',
-          'float sailEdge=region(uv,vec2(.804,.327),vec2(.035,.105));',
+          // Current voyage texture: red pennant's free end, clear of the W and mast.
+          'float flagTip=region(uv,vec2(.812,.072),vec2(.024,.054))*smoothstep(.792,.813,uv.x);',
+          // Follow only the slanted right edge of the canvas, away from the logo and crew.
+          'float sailEdge=region(vec2(uv.x-(.903-.29*uv.y),uv.y),vec2(0.,.310),vec2(.012,.067));',
           'p.x+=.006*envelope*sea*sin(uv.y*30.-t*6.28318);',
           'p.y+=.004*envelope*sea*sin(uv.x*23.-t*6.28318);',
           'p.x+=.006*envelope*wake*sin(uv.y*37.-t*6.28318);',
-          'p.y+=.007*envelope*flagTip*sin(t*12.56636+uv.x*25.);',
+          'p.y+=.005*envelope*flagTip*sin(t*12.56636+(uv.x-.792)*85.);',
           'p.x+=.003*breath*sailEdge;'
         ],
         philosophy: [
