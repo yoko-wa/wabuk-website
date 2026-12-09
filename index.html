@@ -57,6 +57,26 @@ html[data-view-mode="pc"] .mv-close{position:absolute;z-index:1;top:8px;right:8p
 html[data-view-mode="pc"] .mv-close:hover{background:#0005;color:#fff}
   html[data-view-mode="pc"] .mv-close:focus-visible{background:#0005;color:#fff;outline:1px solid #ffffffb3;outline-offset:-5px}
   html[data-view-mode="pc"] .mv-close:focus:not(:focus-visible){outline:none}
+
+/* Automatic opening must not look like keyboard selection. Keep a visible
+   focus ring for actual keyboard navigation, and enable hover after input. */
+#wabuk-mv-dialog:focus{outline:none}
+#wabuk-mv-dialog:not([data-mv-input="keyboard"]) .mv-close:focus-visible{
+  outline:none;box-shadow:none
+}
+#wabuk-mv-dialog[data-mv-input="initial"] .mv-close{
+  background:transparent;outline:none;box-shadow:none;color:var(--light)
+}
+@media (min-width:721px) and (pointer:fine){
+  html:not([data-view-mode="mobile"]) #wabuk-mv-dialog[data-mv-input="initial"] .mv-close,
+  html:not([data-view-mode="mobile"]) #wabuk-mv-dialog[data-mv-input="pointer"] .mv-close:focus-visible:not(:hover){
+    background:transparent;color:#ffffffb3;outline:none;box-shadow:none
+  }
+}
+html[data-view-mode="pc"] #wabuk-mv-dialog[data-mv-input="initial"] .mv-close,
+html[data-view-mode="pc"] #wabuk-mv-dialog[data-mv-input="pointer"] .mv-close:focus-visible:not(:hover){
+  background:transparent;color:#ffffffb3;outline:none;box-shadow:none
+}
 </style>
   <style>
     /* HOME promotion carousel: edit the six .promotion-slide entries below. */
@@ -773,6 +793,12 @@ html[data-view-mode="pc"] .mv-close:hover{background:#0005;color:#fff}
   let overflow = '', focus, closed = false;
   const close = () => { if (d.open) d.close(); };
   d.querySelector('.mv-close').onclick = close;
+  d.addEventListener('keydown', event => {
+    if (event.key === 'Tab' || event.key.startsWith('Arrow')) d.dataset.mvInput = 'keyboard';
+  }, true);
+  const pointerInput = () => { d.dataset.mvInput = 'pointer'; };
+  d.addEventListener('pointermove', pointerInput, {passive:true});
+  d.addEventListener('pointerdown', pointerInput, {passive:true});
   v.addEventListener('ended', close);
   v.addEventListener('error', () => { if (d.open) close(); });
   function releaseVideo() { v.pause(); v.removeAttribute('src'); v.load(); }
@@ -821,7 +847,10 @@ html[data-view-mode="pc"] .mv-close:hover{background:#0005;color:#fff}
     if (cancelled || closed || !prepared || v.readyState < 2 || v.error) return false;
     focus = document.activeElement;
     overflow = document.body.style.overflow;
+    d.dataset.mvInput = 'initial';
     d.showModal();
+    // Keep focus on the modal itself until the visitor chooses a control.
+    d.focus({preventScroll:true});
     document.body.style.overflow = 'hidden';
     try { sessionStorage.setItem('wabuk-mv-seen-v1','1'); } catch (_) {}
     if (!reduce) v.play().catch(() => {});
