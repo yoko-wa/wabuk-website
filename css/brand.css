@@ -871,7 +871,7 @@ html.brand-document.brand-horizontal {
 }
 @media (prefers-reduced-motion: no-preference) {
   .brand-horizontal .brand-slides.is-ready {
-    transition: transform .6s cubic-bezier(.22,1,.36,1);
+    transition: transform .32s cubic-bezier(.22,1,.36,1);
   }
 }
 
