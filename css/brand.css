@@ -1298,18 +1298,26 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
     max-height: clamp(230px, 48vh, 480px);
   }
 
-  /* 01 — OUR STORY: asymmetrical editorial spread, artwork left and text right. */
+  /* 01 — OUR STORY: centered editorial spread, artwork 40%, copy 60%. */
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #about-details .brand-story-layout {
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    width: min(calc(100% - 96px), 1280px);
+    margin-inline: auto;
+    align-items: center;
   }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #about-details .brand-about-copy {
     grid-column: 2;
     grid-row: 1;
     justify-self: start;
+    max-width: 46rem;
   }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #about-details .brand-story-layout > img {
     grid-column: 1;
     grid-row: 1;
+    width: min(100%, 470px) !important;
+    height: auto;
+    justify-self: center;
+    align-self: center;
   }
 
   /* 02 — MISSION: centered editorial spread, mascot left and complete copy right. */
