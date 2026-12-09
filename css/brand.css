@@ -1124,7 +1124,7 @@ html.brand-mobile #values .brand-value-card {
 }
 
 
-/* Mobile brand editorial text: left alignment, including the intro banner.
+/* Mobile brand editorial text: left alignment, excluding the centered intro banner.
    Keep navigation, artwork, card grid and desktop alignment unchanged. */
 html.brand-document[data-view-mode="mobile"] .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > :is(.brand-about-copy, .brand-mission-copy, .brand-vision-copy, .brand-philosophy-copy) {
   text-align: left;
@@ -1141,13 +1141,6 @@ html.brand-document[data-view-mode="mobile"] .brand-page #values,
 html.brand-document[data-view-mode="mobile"] .brand-page #values .brand-value-card {
   text-align: left;
 }
-html.brand-document[data-view-mode="mobile"] body .brand-page .brand-hero .brand-hero-copy,
-html.brand-document[data-view-mode="mobile"] body .brand-page .brand-hero .brand-hero-sequence > :is(.brand-hero-phrase, h1) {
-  text-align: left;
-}
-html.brand-document[data-view-mode="mobile"] body .brand-page .brand-hero .brand-hero-rule {
-  margin-inline: 0 auto;
-}
 @media (max-width: 720px) {
   html.brand-document:not([data-view-mode="pc"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > :is(.brand-about-copy, .brand-mission-copy, .brand-vision-copy, .brand-philosophy-copy) {
     text-align: left;
@@ -1163,12 +1156,5 @@ html.brand-document[data-view-mode="mobile"] body .brand-page .brand-hero .brand
   html.brand-document:not([data-view-mode="pc"]) .brand-page #values,
   html.brand-document:not([data-view-mode="pc"]) .brand-page #values .brand-value-card {
     text-align: left;
-  }
-  html.brand-document:not([data-view-mode="pc"]) body .brand-page .brand-hero .brand-hero-copy,
-  html.brand-document:not([data-view-mode="pc"]) body .brand-page .brand-hero .brand-hero-sequence > :is(.brand-hero-phrase, h1) {
-    text-align: left;
-  }
-  html.brand-document:not([data-view-mode="pc"]) body .brand-page .brand-hero .brand-hero-rule {
-    margin-inline: 0 auto;
   }
 }
