@@ -499,9 +499,10 @@
     (() => {
       const nav = document.querySelector('.brand-section-nav');
       const viewport = document.querySelector('.brand-slide-window');
+      const track = document.querySelector('.brand-slides');
       const footer = document.querySelector('.site-footer');
       const root = document.documentElement;
-      if (!nav || !viewport || !Element.prototype.animate) return;
+      if (!nav || !viewport || !track || !Element.prototype.animate) return;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const mobile = () => root.dataset.viewMode === 'mobile' ||
         (root.dataset.viewMode !== 'pc' && matchMedia('(max-width: 720px)').matches);
@@ -524,18 +525,25 @@
         return storyLink.getAttribute('aria-current') === 'location' &&
           r.bottom > top + 80 && r.top < bottom - 80;
       };
-      const firstSectionIsStory = storyLink.getAttribute('aria-current') === 'location';
+      // Selection and actual entry geometry are separate: a slide is selected before it settles.
+      let selected = false;
+      let attempted = false;
+      let enteredAt = 0;
+      let retries = 0;
+      const isSelected = () => storyLink.getAttribute('aria-current') === 'location';
       let played = false;
-      try { played = sessionStorage.getItem(scene.key) === '1'; } catch (_) {}
+      try { played = sessionStorage.getItem(scene.key + '-settled-v2') === '1'; } catch (_) {}
       let running = false;
       let overlay = null;
       let pending = 0;
       let animations = [];
       let savedVisibility = '';
+      let runToken = 0;
       const stop = () => {
         if (pending) { clearTimeout(pending); pending = 0; }
         if (!running) return;
         running = false;
+        runToken++;
         animations.forEach(animation => animation.cancel());
         animations = [];
         overlay?.remove();
@@ -544,7 +552,7 @@
       };
       const remember = () => {
         played = true;
-        try { sessionStorage.setItem(scene.key, '1'); } catch (_) {}
+        try { sessionStorage.setItem(scene.key + '-settled-v2', '1'); } catch (_) {}
       };
       const animate = (node, frames, options) => {
         const result = node.animate(frames, options);
@@ -560,21 +568,31 @@
         });
       };
       const start = () => {
-        if (played || running || reduced.matches || !visible() || image.hidden || !image.complete || !image.naturalWidth) return;
+        if (played || attempted || running || reduced.matches || !visible() || image.hidden || !image.complete || !image.naturalWidth) return;
         const target = image.getBoundingClientRect();
         if (target.width < 50 || target.height < 50) return;
+        const storyRect = story.getBoundingClientRect();
         const panel = viewport.getBoundingClientRect();
         const top = Math.max(panel.top, nav.getBoundingClientRect().bottom, 0);
         const bottom = Math.min(panel.bottom, innerHeight, footer?.getBoundingClientRect().top ?? innerHeight);
         const left = Math.max(0, panel.left);
         const right = Math.min(innerWidth, panel.right);
-        if (!mobile() && (bottom - top < 180 || right - left < 240 ||
-            target.top < top - 2 || target.bottom > bottom + 2)) return;
-        remember();
+        // Wait for the horizontal carousel to actually settle, not merely for aria-current.
+        if (!mobile() && Math.abs(storyRect.left - panel.left) > 3) {
+          if (++retries <= 24) pending = setTimeout(() => { pending = 0; start(); }, 100);
+          return;
+        }
+        // Short desktop viewports must still receive a reveal even if the artwork
+        // cannot fit entirely inside the cinematic overlay.
+        const cinematic = !mobile() && bottom - top >= 180 && right - left >= 240 &&
+          target.top >= top - 3 && target.bottom <= bottom + 3 &&
+          target.left >= left - 3 && target.right <= right + 3;
+        attempted = true;
         running = true;
+        const token = ++runToken;
         savedVisibility = image.style.visibility;
         try {
-          if (mobile()) {
+          if (!cinematic) {
             animate(image, [{opacity: .25, transform: 'scale(.97)'}, {opacity: 1, transform:'scale(1)'}],
               {duration: 520, easing:'ease-out'});
             reveal(0, 75, 430);
@@ -638,32 +656,56 @@
             animate(artwork, motions[scene.motion], {duration:2300, easing:'ease-in-out', fill:'forwards'});
             reveal(1750, 90, 550);
             movement.finished.then(() => {
-              if (!running) return;
+              if (!running || token !== runToken) return;
               overlay?.remove();
               overlay = null;
               image.style.visibility = savedVisibility;
             }).catch(() => {});
           }
           const group = animations.slice();
-          Promise.allSettled(group.map(a => a.finished)).then(() => { if (running) stop(); });
+          Promise.allSettled(group.map(a => a.finished)).then(results => {
+            if (!running || token !== runToken) return;
+            if (results.every(result => result.status === 'fulfilled')) remember();
+            stop();
+          });
         } catch (_) { stop(); }
       };
       const schedule = () => {
-        if (!visible()) { stop(); return; }
-        if (played || running || reduced.matches || pending) return;
-        pending = setTimeout(() => { pending = 0; start(); }, mobile() || firstSectionIsStory ? 80 : 650);
+        if (!isSelected()) {
+          stop();
+          selected = false;
+          attempted = false;
+          retries = 0;
+          return;
+        }
+        if (!selected) {
+          selected = true;
+          enteredAt = performance.now();
+          attempted = false;
+          retries = 0;
+        }
+        if (!visible() || played || attempted || running || reduced.matches || pending) return;
+        // Delay until the 600ms horizontal page transition has completed.
+        const settle = mobile() ? 160 : 720;
+        const delay = Math.max(30, settle - (performance.now() - enteredAt));
+        pending = setTimeout(() => { pending = 0; start(); }, delay);
       };
-      // Selection changes, navigation and resize must never trap a visitor in the intro.
+      // Only a genuine section change cancels an intro. Inertial wheel events
+      // during the carousel transition must not consume a scene's first play.
       if ('MutationObserver' in window) new MutationObserver(schedule).observe(storyLink, {attributes:true, attributeFilter:['aria-current']});
       if ('IntersectionObserver' in window) new IntersectionObserver(schedule).observe(story);
+      track.addEventListener('transitionend', event => {
+        if (event.target === track && event.propertyName === 'transform') schedule();
+      });
       image.addEventListener('load', schedule);
       window.addEventListener('load', schedule, {once:true});
       window.addEventListener('resize', () => { stop(); schedule(); }, {passive:true});
-      window.addEventListener('scroll', () => { if (running && !mobile()) stop(); else schedule(); }, {passive:true});
-      window.addEventListener('wheel', () => { if (running) stop(); }, {passive:true});
-      nav.addEventListener('click', stop);
+      window.addEventListener('scroll', () => {
+        if (running && !visible()) stop();
+        schedule();
+      }, {passive:true});
       document.addEventListener('keydown', event => {
-        if (['Escape','ArrowLeft','ArrowRight','Tab'].includes(event.key)) stop();
+        if (event.key === 'Escape' || event.key === 'Tab') stop();
       });
       document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
       if (reduced.addEventListener) reduced.addEventListener('change', stop);
