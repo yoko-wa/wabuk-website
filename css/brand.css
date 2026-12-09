@@ -1653,7 +1653,7 @@ html.brand-mobile .brand-page #values .brand-value-card > p:last-child {
   }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-copy { grid-column: 1; grid-row: 1; }
   html.brand-document:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-layout > :is(.brand-vision-image, .brand-vision-placeholder) { grid-column: 2; grid-row: 1; }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > img:not([hidden]) {
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#about-details, #mission, #vision, #philosophy) .brand-story-layout > :is(img, img.brand-mission-image, img.brand-vision-image, img.brand-philosophy-image):not([hidden]) {
     width: auto !important;
     height: auto;
     max-width: min(100%, 525px);
@@ -1665,7 +1665,7 @@ html.brand-mobile .brand-page #values .brand-value-card > p:last-child {
     -webkit-mask: none;
     mask: none;
   }
-  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#mission, #vision, #philosophy) .brand-story-layout > img:not([hidden]) {
+  html.brand-document:not([data-view-mode="mobile"]) .brand-page :is(#mission, #vision, #philosophy) .brand-story-layout > :is(img, img.brand-mission-image, img.brand-vision-image, img.brand-philosophy-image):not([hidden]) {
     max-width: min(100%, 525px);
     max-height: clamp(190px, 45vh, 420px);
   }
