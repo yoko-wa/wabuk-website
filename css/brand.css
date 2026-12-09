@@ -1516,3 +1516,17 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
 html.brand-mobile .brand-page :is(#mission, #philosophy) .brand-mobile-editorial .brand-editorial-copy > img.brand-editorial-art:not([hidden]) {
   max-width: min(100%, 525px);
 }
+
+/* VISION desktop only: right-align the copy without moving the artwork. */
+html.brand-document.brand-horizontal:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-layout > .brand-vision-copy,
+html.brand-document.brand-horizontal:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-copy > :is(h2, p) {
+  text-align: right;
+}
+html.brand-document.brand-horizontal:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-layout > .brand-vision-copy > p:not(.brand-eyebrow) {
+  margin-inline: auto 0;
+}
+html.brand-document.brand-horizontal:not([data-view-mode="mobile"]) .brand-page #vision .brand-vision-layout > .brand-vision-copy > p.brand-quote {
+  padding-inline: 0 12px;
+  border-inline-start: 0;
+  border-inline-end: 4px solid var(--brand-yellow);
+}
