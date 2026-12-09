@@ -495,20 +495,28 @@
   </script>
 
   <script>
-    // Wabuck story cinematic intro: free, native Web Animations, no video or paid service.
+    // Wabuck cinematic intros: native Web Animations, no video or paid service.
     (() => {
-      const story = document.getElementById('about-details');
-      const image = story?.querySelector('img');
-      const copy = story?.querySelector('.brand-about-copy');
       const nav = document.querySelector('.brand-section-nav');
-      const storyLink = nav?.querySelector('a[href="#about-details"]');
       const viewport = document.querySelector('.brand-slide-window');
       const footer = document.querySelector('.site-footer');
       const root = document.documentElement;
-      if (!story || !image || !copy || !storyLink || !viewport || !Element.prototype.animate) return;
+      if (!nav || !viewport || !Element.prototype.animate) return;
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const mobile = () => root.dataset.viewMode === 'mobile' ||
         (root.dataset.viewMode !== 'pc' && matchMedia('(max-width: 720px)').matches);
+      const scenes = [
+        { id:'about-details', copy:'.brand-about-copy', key:'wabuck-story-intro-v1', motion:'story' },
+        { id:'mission', copy:'.brand-mission-copy', key:'wabuck-mission-intro-v1', motion:'bounce' },
+        { id:'vision', copy:'.brand-vision-copy', key:'wabuck-vision-intro-v1', motion:'voyage' },
+        { id:'philosophy', copy:'.brand-philosophy-copy', key:'wabuck-philosophy-intro-v1', motion:'calm' }
+      ];
+      scenes.forEach(scene => {
+      const story = document.getElementById(scene.id);
+      const image = story?.querySelector('img');
+      const copy = story?.querySelector(scene.copy);
+      const storyLink = nav.querySelector('a[href="#' + scene.id + '"]');
+      if (!story || !image || !copy || !storyLink) return;
       const visible = () => {
         const r = story.getBoundingClientRect();
         const top = nav.getBoundingClientRect().bottom;
@@ -518,7 +526,7 @@
       };
       const firstSectionIsStory = storyLink.getAttribute('aria-current') === 'location';
       let played = false;
-      try { played = sessionStorage.getItem('wabuck-story-intro-v1') === '1'; } catch (_) {}
+      try { played = sessionStorage.getItem(scene.key) === '1'; } catch (_) {}
       let running = false;
       let overlay = null;
       let pending = 0;
@@ -536,7 +544,7 @@
       };
       const remember = () => {
         played = true;
-        try { sessionStorage.setItem('wabuck-story-intro-v1', '1'); } catch (_) {}
+        try { sessionStorage.setItem(scene.key, '1'); } catch (_) {}
       };
       const animate = (node, frames, options) => {
         const result = node.animate(frames, options);
@@ -552,7 +560,7 @@
         });
       };
       const start = () => {
-        if (played || running || reduced.matches || !visible() || !image.complete || !image.naturalWidth) return;
+        if (played || running || reduced.matches || !visible() || image.hidden || !image.complete || !image.naturalWidth) return;
         const target = image.getBoundingClientRect();
         if (target.width < 50 || target.height < 50) return;
         const panel = viewport.getBoundingClientRect();
@@ -571,6 +579,7 @@
               {duration: 520, easing:'ease-out'});
             reveal(0, 75, 430);
           } else {
+            const surface = getComputedStyle(story).backgroundColor;
             // The original image remains in normal layout; an inert visual clone
             // moves from the visible content region back to its measured position.
             overlay = document.createElement('div');
@@ -578,12 +587,13 @@
             Object.assign(overlay.style, {
               position: 'fixed', zIndex: '7', pointerEvents: 'none', overflow: 'hidden',
               left: left + 'px', top: top + 'px', width: (right-left) + 'px',
-              height: (bottom-top) + 'px', background: 'var(--mayo)',
+              height: (bottom-top) + 'px', background: surface,
               borderRadius: '0', boxSizing: 'border-box'
             });
             const artwork = image.cloneNode(false);
             artwork.removeAttribute('id');
             artwork.removeAttribute('loading');
+            artwork.removeAttribute('onerror');
             artwork.alt = '';
             Object.assign(artwork.style, {
               display:'block', width:'100%', maxWidth:'none', height:'100%',
@@ -593,15 +603,39 @@
             overlay.appendChild(artwork);
             document.body.appendChild(overlay);
             image.style.visibility = 'hidden';
-            const endRadius = getComputedStyle(image).borderRadius;
-            const initial = { left: left+'px', top:top+'px', width:(right-left)+'px', height:(bottom-top)+'px', borderRadius:'0', backgroundColor:'var(--mayo)' };
-            const final = { left:target.left+'px', top:target.top+'px', width:target.width+'px', height:target.height+'px', borderRadius:endRadius, backgroundColor:'var(--mayo)' };
+            const imageStyle = getComputedStyle(image);
+            const endRadius = imageStyle.borderRadius;
+            // The vision image overlaps its copy slightly; fade its overlay surface
+            // before handoff so it never covers the text during the reveal.
+            if (scene.motion === 'voyage') {
+              artwork.style.maskImage = imageStyle.maskImage;
+              artwork.style.maskComposite = imageStyle.maskComposite;
+              artwork.style.webkitMaskImage = imageStyle.webkitMaskImage;
+              artwork.style.webkitMaskComposite = imageStyle.webkitMaskComposite;
+            }
+            const initial = { left: left+'px', top:top+'px', width:(right-left)+'px', height:(bottom-top)+'px', borderRadius:'0', backgroundColor:surface };
+            const final = { left:target.left+'px', top:target.top+'px', width:target.width+'px', height:target.height+'px', borderRadius:endRadius, backgroundColor:scene.motion === 'voyage' ? 'transparent' : surface };
             const movement = animate(overlay, [initial, {...initial, offset:.37}, final],
               { duration: 2300, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards' });
-            animate(artwork, [
-              {transform:'scale(1.035)'}, {transform:'scale(1.065)', offset:.29},
-              {transform:'scale(1.035)', offset:.39}, {transform:'scale(1)'}
-            ], {duration:2300, easing:'ease-in-out', fill:'forwards'});
+            const motions = {
+              story: [
+                {transform:'scale(1.035)'}, {transform:'scale(1.065)', offset:.29},
+                {transform:'scale(1.035)', offset:.39}, {transform:'scale(1)'}
+              ],
+              bounce: [
+                {transform:'translateY(8px) scale(.88)'}, {transform:'translateY(-14px) scale(.97)', offset:.18},
+                {transform:'translateY(0) scale(.92)', offset:.33}, {transform:'translateY(0) scale(1)'}
+              ],
+              voyage: [
+                {transform:'translateX(1.5%) scale(1.12)'}, {transform:'translateX(-1.5%) scale(1.08)', offset:.37},
+                {transform:'translateX(0) scale(1)'}
+              ],
+              calm: [
+                {opacity:.25, transform:'scale(1.035)'}, {opacity:1, transform:'scale(1.045)', offset:.25},
+                {opacity:1, transform:'scale(1)'}
+              ]
+            };
+            animate(artwork, motions[scene.motion], {duration:2300, easing:'ease-in-out', fill:'forwards'});
             reveal(1750, 90, 550);
             movement.finished.then(() => {
               if (!running) return;
@@ -615,14 +649,14 @@
         } catch (_) { stop(); }
       };
       const schedule = () => {
-        if (running && !visible()) stop();
-        if (played || running || reduced.matches || !visible() || pending) return;
+        if (!visible()) { stop(); return; }
+        if (played || running || reduced.matches || pending) return;
         pending = setTimeout(() => { pending = 0; start(); }, mobile() || firstSectionIsStory ? 80 : 650);
       };
       // Selection changes, navigation and resize must never trap a visitor in the intro.
       if ('MutationObserver' in window) new MutationObserver(schedule).observe(storyLink, {attributes:true, attributeFilter:['aria-current']});
       if ('IntersectionObserver' in window) new IntersectionObserver(schedule).observe(story);
-      image.addEventListener('load', schedule, {once:true});
+      image.addEventListener('load', schedule);
       window.addEventListener('load', schedule, {once:true});
       window.addEventListener('resize', () => { stop(); schedule(); }, {passive:true});
       window.addEventListener('scroll', () => { if (running && !mobile()) stop(); else schedule(); }, {passive:true});
@@ -634,6 +668,7 @@
       document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
       if (reduced.addEventListener) reduced.addEventListener('change', stop);
       schedule();
+      });
     })();
   </script>
 </body>
