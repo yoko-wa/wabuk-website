@@ -1495,8 +1495,9 @@ html.brand-mobile :is(#about-details, #mission, #vision, #philosophy) .brand-mob
   border-color: var(--red);
 }
 /* Keep the accent visible even when responsive rules set a yellow border. */
-html.brand-document .brand-page #mission .brand-story-layout.brand-mission-layout > .brand-mission-copy > p.brand-quote {
-  border-color: var(--red);
+#mission .brand-mission-copy > p.brand-quote {
+  border-inline-start-color: var(--red) !important;
+  border-inline-end-color: var(--red) !important;
 }
 .brand-page #values .brand-value-card {
   background: var(--light);
