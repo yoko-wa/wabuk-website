@@ -1032,11 +1032,23 @@ html.brand-mobile #values .brand-value-card > p:last-child {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-/* Keep the mobile intro banner at its compact content height at every viewport height.
-   Browser toolbar expansion/collapse must not switch the banner's minimum height. */
+/* Mobile brand banner: match the shared subpage height on entry, then
+   collapse only in response to document scrolling, not browser toolbar resizing. */
+html.brand-mobile {
+  overflow-anchor: none;
+}
 html.brand-mobile body .brand-page .brand-top-stack .brand-hero {
+  min-height: var(--page-banner-height);
+  padding-block: var(--page-banner-pad);
+}
+html.brand-mobile.brand-banner-compact body .brand-page .brand-top-stack .brand-hero {
   min-height: 0;
   padding-block: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.brand-mobile:not(.brand-banner-jump) body .brand-page .brand-top-stack .brand-hero {
+    transition: min-height .22s ease, padding-block .22s ease;
+  }
 }
 @media (max-height: 720px) {
   html.brand-mobile #values {
