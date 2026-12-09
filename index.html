@@ -46,13 +46,17 @@ html[data-view-mode="mobile"] #wabuk-mv-dialog{width:min(452px,calc(100% - var(-
 @media (min-width: 721px) and (pointer: fine) {
   html:not([data-view-mode="mobile"]) #wabuk-mv-dialog{--mv-top:0px;--mv-bottom:0px}
   html:not([data-view-mode="mobile"]) .mv-topbar{padding:0;background:transparent}
-  html:not([data-view-mode="mobile"]) .mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:#0009;font-size:26px}
-  html:not([data-view-mode="mobile"]) .mv-close:is(:hover,:focus-visible){background:#000d}
+  html:not([data-view-mode="mobile"]) .mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#ffffffb3;font-size:22px;font-weight:400;text-shadow:0 1px 4px #000b;box-shadow:none;outline:none;transition:background .18s ease,color .18s ease}
+  html:not([data-view-mode="mobile"]) .mv-close:hover{background:#0005;color:#fff}
+  html:not([data-view-mode="mobile"]) .mv-close:focus-visible{background:#0005;color:#fff;outline:1px solid #ffffffb3;outline-offset:-5px}
+  html:not([data-view-mode="mobile"]) .mv-close:focus:not(:focus-visible){outline:none}
 }
 html[data-view-mode="pc"] #wabuk-mv-dialog{--mv-top:0px;--mv-bottom:0px}
 html[data-view-mode="pc"] .mv-topbar{padding:0;background:transparent}
-html[data-view-mode="pc"] .mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:#0009;font-size:26px}
-html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
+html[data-view-mode="pc"] .mv-close{position:absolute;z-index:1;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#ffffffb3;font-size:22px;font-weight:400;text-shadow:0 1px 4px #000b;box-shadow:none;outline:none;transition:background .18s ease,color .18s ease}
+html[data-view-mode="pc"] .mv-close:hover{background:#0005;color:#fff}
+  html[data-view-mode="pc"] .mv-close:focus-visible{background:#0005;color:#fff;outline:1px solid #ffffffb3;outline-offset:-5px}
+  html[data-view-mode="pc"] .mv-close:focus:not(:focus-visible){outline:none}
 </style>
   <style>
     /* HOME promotion carousel: edit the six .promotion-slide entries below. */
@@ -751,8 +755,8 @@ html[data-view-mode="pc"] .mv-close:is(:hover,:focus-visible){background:#000d}
       <button type="button" data-view-choice="mobile" aria-pressed="false">모바일버전</button>
     </div>
   </footer>
-<dialog id="wabuk-mv-dialog" aria-label="Wabuck 브랜드송 뮤직비디오">
-  <div class="mv-topbar"><button type="button" class="mv-close" aria-label="닫기" autofocus>×</button></div>
+<dialog id="wabuk-mv-dialog" aria-label="Wabuck 브랜드송 뮤직비디오" autofocus>
+  <div class="mv-topbar"><button type="button" class="mv-close" aria-label="닫기">×</button></div>
   <video id="wabuk-mv-video" controls muted playsinline preload="none" aria-label="Wabuck 브랜드송 뮤직비디오"></video>
   <div class="mv-bottombar" aria-hidden="true"></div>
 </dialog>
