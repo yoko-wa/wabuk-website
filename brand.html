@@ -387,6 +387,7 @@
         const previous = sections[index];
         const changed = next !== index;
         if (changed && previous.contains(document.activeElement)) focus = true;
+        if (changed) document.dispatchEvent(new CustomEvent('wabuck:brand-section-prepare', {detail:{id:sections[next].id}}));
         index = next;
         // Move focus out before making the previous section inert.
         if (focus) links[index].focus({ preventScroll: true });
@@ -545,8 +546,72 @@
       let animations = [];
       let savedVisibility = '';
       let runToken = 0;
+      const layout = story.querySelector('.brand-story-layout');
+      let preview = null;
+      let previewTimer = 0;
+      let priorLayoutVisibility = '';
+      let priorStoryPosition = '';
+      const firstTransform = {
+        story:'scale(1.035)', bounce:'translateY(8px) scale(.88)',
+        voyage:'translateX(1.5%) scale(1.12)', calm:'scale(1.035)'
+      }[scene.motion];
+      const clearPreview = () => {
+        if (previewTimer) { clearTimeout(previewTimer); previewTimer = 0; }
+        if (!preview) return;
+        preview.remove();
+        preview = null;
+        layout.style.visibility = priorLayoutVisibility;
+        story.style.position = priorStoryPosition;
+      };
+      const prepare = () => {
+        if (mobile() || reduced.matches || preview || running || !layout ||
+            image.hidden || !image.complete || !image.naturalWidth) return;
+        const panel = viewport.getBoundingClientRect();
+        const bounds = story.getBoundingClientRect();
+        const top = Math.max(panel.top, nav.getBoundingClientRect().bottom, 0);
+        const bottom = Math.min(innerHeight, footer?.getBoundingClientRect().top ?? innerHeight);
+        const height = Math.min(bounds.height, bottom - top);
+        if (height < 180 || bounds.width < 240) return;
+        // Place the opening frame INSIDE the arriving slide before changing its
+        // carousel position. The static layout still occupies its normal space.
+        const frame = document.createElement('div');
+        frame.setAttribute('aria-hidden', 'true');
+        Object.assign(frame.style, {
+          position:'absolute', zIndex:'3', pointerEvents:'none', overflow:'hidden',
+          left:'0', top:'0', width:'100%', height:height+'px',
+          backgroundColor:getComputedStyle(story).backgroundColor
+        });
+        const art = image.cloneNode(false);
+        art.removeAttribute('id');
+        art.removeAttribute('class');
+        art.removeAttribute('loading');
+        art.removeAttribute('onerror');
+        art.alt = '';
+        Object.assign(art.style, {
+          display:'block', width:'100%', height:'100%', maxWidth:'none', maxHeight:'none',
+          objectFit:'contain', transformOrigin:'50% 45%', transform:firstTransform,
+          borderRadius:'0', margin:'0', visibility:'visible'
+        });
+        if (scene.motion === 'voyage') {
+          const style = getComputedStyle(image);
+          art.style.maskImage = style.maskImage;
+          art.style.maskComposite = style.maskComposite;
+          art.style.webkitMaskImage = style.webkitMaskImage;
+          art.style.webkitMaskComposite = style.webkitMaskComposite;
+        }
+        frame.appendChild(art);
+        priorLayoutVisibility = layout.style.visibility;
+        priorStoryPosition = story.style.position;
+        story.style.position = 'relative';
+        story.appendChild(frame);
+        preview = frame;
+        layout.style.visibility = 'hidden';
+        // Never leave a panel hidden if navigation or loading is interrupted.
+        previewTimer = setTimeout(() => { clearPreview(); attempted = true; }, 2200);
+      };
       const stop = () => {
         if (pending) { clearTimeout(pending); pending = 0; }
+        clearPreview();
         if (!running) return;
         running = false;
         runToken++;
@@ -586,7 +651,7 @@
         }
         // Short desktop viewports must still receive a reveal even if the artwork
         // cannot fit entirely inside the cinematic overlay.
-        const cinematic = !mobile() && bottom - top >= 180 && right - left >= 240 &&
+        const cinematic = !!preview && !mobile() && bottom - top >= 180 && right - left >= 240 &&
           target.top >= top - 3 && target.bottom <= bottom + 3 &&
           target.left >= left - 3 && target.right <= right + 3;
         attempted = true;
@@ -612,6 +677,7 @@
             });
             const artwork = image.cloneNode(false);
             artwork.removeAttribute('id');
+            artwork.removeAttribute('class');
             artwork.removeAttribute('loading');
             artwork.removeAttribute('onerror');
             artwork.alt = '';
@@ -636,8 +702,7 @@
             const initial = { left: left+'px', top:top+'px', width:(right-left)+'px', height:(bottom-top)+'px', borderRadius:'0', backgroundColor:surface };
             const final = { left:target.left+'px', top:target.top+'px', width:target.width+'px', height:target.height+'px', borderRadius:endRadius, backgroundColor:scene.motion === 'voyage' ? 'transparent' : surface };
             const movement = animate(overlay, [
-              {...initial, opacity:.18, offset:0, easing:'ease-out'},
-              {...initial, opacity:1, offset:.10},
+              {...initial, opacity:1, offset:0},
               {...initial, opacity:1, offset:.27, easing:'cubic-bezier(.22,1,.36,1)'},
               {...final, opacity:1, offset:1}
             ], {duration:1450, easing:'linear', fill:'forwards'});
@@ -655,7 +720,7 @@
                 {transform:'translateX(0) scale(1)'}
               ],
               calm: [
-                {opacity:.25, transform:'scale(1.035)'}, {opacity:1, transform:'scale(1.045)', offset:.25},
+                {opacity:1, transform:'scale(1.035)'}, {opacity:1, transform:'scale(1.045)', offset:.25},
                 {opacity:1, transform:'scale(1)'}
               ]
             };
@@ -668,6 +733,9 @@
               image.style.visibility = savedVisibility;
             }).catch(() => {});
           }
+          // Swap the preview only after the cinematic layer and hidden text
+          // keyframes are ready, in the same rendering turn.
+          clearPreview();
           const group = animations.slice();
           Promise.allSettled(group.map(a => a.finished)).then(results => {
             if (!running || token !== runToken) return;
@@ -688,16 +756,23 @@
           enteredAt = performance.now();
           attempted = false;
           retries = 0;
+          if (!mobile() && !preview) prepare();
         }
         if (!visible() || attempted || running || reduced.matches || pending) return;
         // Begin as soon as layout is ready; start() checks the actual slide geometry.
-        const delay = Math.max(16, (mobile() ? 40 : 32) - (performance.now() - enteredAt));
+        if (mobile()) { start(); return; }
+        if (!preview) { attempted = true; return; }
+        const delay = Math.max(16, 32 - (performance.now() - enteredAt));
         pending = setTimeout(() => { pending = 0; start(); }, delay);
       };
       // Only a genuine section change cancels an intro. Inertial wheel events
       // during the carousel transition must not consume a scene's first play.
       if ('MutationObserver' in window) new MutationObserver(schedule).observe(storyLink, {attributes:true, attributeFilter:['aria-current']});
       if ('IntersectionObserver' in window) new IntersectionObserver(schedule).observe(story);
+      document.addEventListener('wabuck:brand-section-prepare', event => {
+        if (event.detail?.id === scene.id) prepare();
+        else stop();
+      });
       document.addEventListener('wabuck:brand-section-enter', schedule);
       track.addEventListener('transitionend', event => {
         if (event.target !== track || event.propertyName !== 'transform' || !isSelected()) return;
@@ -706,7 +781,7 @@
       });
       image.addEventListener('load', schedule);
       window.addEventListener('load', schedule, {once:true});
-      window.addEventListener('resize', () => { stop(); schedule(); }, {passive:true});
+      window.addEventListener('resize', () => { if (running) stop(); schedule(); }, {passive:true});
       window.addEventListener('scroll', () => {
         if (running && !visible()) stop();
         schedule();
