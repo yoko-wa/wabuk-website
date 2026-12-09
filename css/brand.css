@@ -1530,3 +1530,8 @@ html.brand-document.brand-horizontal:not([data-view-mode="mobile"]) .brand-page 
   border-inline-start: 0;
   border-inline-end: 4px solid var(--brand-yellow);
 }
+
+/* OUR STORY: subtle warm grading; original artwork and brand geometry remain intact. */
+.brand-page #about-details .brand-story-layout img {
+  filter: url(#wabuck-story-warm-grade);
+}
