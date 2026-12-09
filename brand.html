@@ -21,9 +21,20 @@
   <link rel="stylesheet" href="css/style.css?v=wabuck-bi-v3">
   <script src="script.js?v=view-mode-1" defer></script>
 
-  <link rel="stylesheet" href="css/brand.css?v=brand-vision-right-5">
+  <link rel="stylesheet" href="css/brand.css?v=brand-story-warm-6">
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="wabuck-story-warm-grade" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+        <feColorMatrix type="matrix" values="
+          .95 .01 .06 0 .014
+          .01 .96 .03 0 .012
+          .015 .04 .89 0 .017
+          0 0 0 1 0"/>
+      </filter>
+    </defs>
+  </svg>
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="index.html#home" aria-label="Wabuck 홈">
@@ -740,6 +751,7 @@
           art.style.webkitMaskImage = style.webkitMaskImage;
           art.style.webkitMaskComposite = style.webkitMaskComposite;
         }
+        if (scene.id === 'about-details') art.style.filter = 'url(#wabuck-story-warm-grade)';
         frame.appendChild(art);
         priorLayoutVisibility = layout.style.visibility;
         priorStoryPosition = story.style.position;
@@ -834,6 +846,7 @@
               maxHeight:'none', objectFit:'contain', transformOrigin:'50% 45%',
               borderRadius:'0', margin:'0', visibility:'visible'
             });
+            if (scene.id === 'about-details') artwork.style.filter = 'url(#wabuck-story-warm-grade)';
             overlay.appendChild(artwork);
             document.body.appendChild(overlay);
             image.style.visibility = 'hidden';
@@ -895,6 +908,7 @@
                   canvas.style.webkitMaskImage = artwork.style.webkitMaskImage;
                   canvas.style.webkitMaskComposite = artwork.style.webkitMaskComposite;
                 }
+                if (scene.id === 'about-details') canvas.style.filter = artwork.style.filter;
                 overlay.appendChild(canvas);
                 // Do not show a second, undeformed silhouette through the alpha cutout.
                 artwork.style.visibility = 'hidden';
