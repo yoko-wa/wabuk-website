@@ -106,15 +106,16 @@
       background-image: repeating-linear-gradient(103deg, transparent 0 3px, rgba(102,75,43,.025) 3px 4px, transparent 4px 7px);
       box-shadow: inset 0 1px rgba(255,255,255,.5), inset 0 -2px rgba(115,83,42,.07);
     }
-    /* The old sheet turns over the new one, rather than moving the whole track. */
+    /* PC paper stack: hold the old sheet beneath the incoming sheet. */
     html.brand-horizontal .brand-page .brand-slides.is-ready { transition: none; }
-    html.brand-horizontal .brand-page .brand-section.brand-sheet-turning {
-      z-index: 3; pointer-events: none; backface-visibility: hidden;
-      will-change: transform, opacity;
+    html.brand-horizontal .brand-page .brand-section.brand-stack-under {
+      transform: translateX(var(--brand-stack-offset, 0%));
+      z-index: 2; pointer-events: none;
     }
-    .brand-page .brand-section.brand-sheet-turning::after {
-      background: linear-gradient(var(--brand-sheet-light, 90deg),
-        rgba(70,42,15,.14), transparent 25%, transparent 62%, rgba(255,255,255,.20) 84%, rgba(70,42,15,.13));
+    html.brand-horizontal .brand-page .brand-section.brand-stack-incoming {
+      z-index: 3; pointer-events: none;
+      transform-origin: center center;
+      will-change: transform, filter;
     }
     /* Retain native mobile scrolling; only a brief edge-shadow cue, no layout shifts. */
     @media (prefers-reduced-motion: no-preference) {
@@ -699,40 +700,40 @@
         if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: 'instant' });
       };
 
-      // Animate the existing outgoing section without duplicating IDs, images or text.
-      // The track immediately selects the destination underneath the turning sheet.
-      const sheetDuration = 620;
+      // Paper stack: the actual outgoing section stays beneath the destination.
+      // Do not clone content or change the carousel's hash and focus behavior.
+      const sheetDuration = 650;
       let turning = null;
       const finishTurn = () => {
         if (!turning) return;
-        const {section, animation} = turning;
+        const {previous, incoming, animation} = turning;
         turning = null;
         animation.cancel();
-        section.classList.remove('brand-sheet-turning');
-        section.style.removeProperty('--brand-sheet-light');
-        section.style.removeProperty('transform-origin');
+        previous.classList.remove('brand-stack-under');
+        previous.style.removeProperty('--brand-stack-offset');
+        incoming.classList.remove('brand-stack-incoming');
       };
-      const turnSheet = (section, delta) => {
-        if (reduced.matches || typeof section.animate !== 'function') return;
+      const stackSheet = (previous, incoming, delta) => {
+        if (reduced.matches || typeof incoming.animate !== 'function') return;
         const direction = Math.sign(delta);
-        const offset = delta * 100;
-        const transform = (angle, skew) => 'translateX(' + offset + '%) perspective(1600px) rotateY(' + angle + 'deg) skewY(' + skew + 'deg)';
-        section.style.transformOrigin = direction > 0 ? 'left center' : 'right center';
-        section.style.setProperty('--brand-sheet-light', direction > 0 ? '90deg' : '270deg');
-        section.classList.add('brand-sheet-turning');
+        previous.style.setProperty('--brand-stack-offset', (delta * 100) + '%');
+        previous.classList.add('brand-stack-under');
+        incoming.classList.add('brand-stack-incoming');
         try {
-          const animation = section.animate([
-            {transform: transform(0,0), opacity: 1, offset: 0},
-            {transform: transform(direction * -24,direction * -1.1), opacity: 1, offset: .35},
-            {transform: transform(direction * -68,direction * -1.8), opacity: 1, offset: .75},
-            {transform: transform(direction * -89,0), opacity: 0, offset: 1}
-          ], {duration: sheetDuration, easing:'cubic-bezier(.35,.06,.22,1)', fill:'both'});
-          turning = {section, animation};
+          const animation = incoming.animate([
+            {transform: 'translate(' + (direction * 103) + '%, 2%) rotate(' + (direction * 2.5) + 'deg)',
+             filter: 'drop-shadow(0 10px 18px rgba(65,42,20,.25))', offset: 0},
+            {transform: 'translate(' + (direction * 14) + '%, .6%) rotate(' + (direction * .7) + 'deg)',
+             filter: 'drop-shadow(0 5px 10px rgba(65,42,20,.15))', offset: .68},
+            {transform: 'translate(0%, 0%) rotate(0deg)',
+             filter: 'drop-shadow(0 0 0 rgba(65,42,20,0))', offset: 1}
+          ], {duration:sheetDuration, easing:'cubic-bezier(.22,.75,.25,1)', fill:'both'});
+          turning = {previous, incoming, animation};
           animation.onfinish = () => { if (turning?.animation === animation) finishTurn(); };
         } catch (_) {
-          section.classList.remove('brand-sheet-turning');
-          section.style.removeProperty('--brand-sheet-light');
-          section.style.removeProperty('transform-origin');
+          previous.classList.remove('brand-stack-under');
+          previous.style.removeProperty('--brand-stack-offset');
+          incoming.classList.remove('brand-stack-incoming');
         }
       };
       reduced.addEventListener('change', () => { if (reduced.matches) { finishTurn(); animationUntil = 0; } });
@@ -757,7 +758,7 @@
           else history.replaceState(null, '', hash);
         }
         alignContent();
-        if (changed) turnSheet(previous, next - previousIndex);
+        if (changed) stackSheet(previous, sections[index], next - previousIndex);
         if (changed) document.dispatchEvent(new CustomEvent('wabuck:brand-section-enter', {detail:{id:sections[index].id}}));
         return changed;
       };
