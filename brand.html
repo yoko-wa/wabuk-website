@@ -126,6 +126,71 @@
       from { box-shadow: inset var(--brand-sheet-edge, 24px) 0 30px -16px rgba(70,42,15,.35); }
       to { box-shadow: inset 0 1px rgba(255,255,255,.5), inset 0 -2px rgba(115,83,42,.07); }
     }
+
+    /* Mobile storybook: preserve every paragraph and the original artwork aspect ratio. */
+    html.brand-mobile .brand-page .brand-slide-window {
+      touch-action: pan-y pinch-zoom;
+      overflow-x: clip;
+    }
+    html.brand-mobile .brand-page :is(#about-details,#mission,#vision,#philosophy,#values).brand-section {
+      padding-block: clamp(18px, 3svh, 30px);
+    }
+    html.brand-mobile .brand-page :is(#about-details,#mission,#vision,#philosophy,#values) > .container {
+      width: min(calc(100% - 36px), 32rem);
+      margin-inline: auto;
+    }
+    html.brand-mobile .brand-page .brand-mobile-editorial > .brand-editorial-copy {
+      align-items: stretch;
+      text-align: left;
+    }
+    html.brand-mobile .brand-page :is(#about-details,#mission,#vision,#philosophy) .brand-mobile-editorial h2 {
+      font-size: clamp(24px, 6.5vw, 30px);
+      line-height: 1.22;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    html.brand-mobile .brand-page :is(#about-details,#mission,#vision,#philosophy) .brand-mobile-editorial .brand-editorial-copy > p:not(.brand-eyebrow):not(.brand-quote) {
+      margin-block: 8px 0;
+      font-size: clamp(15px, 3.8vw, 16px);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    html.brand-mobile .brand-page :is(#about-details,#mission,#vision,#philosophy) .brand-mobile-editorial .brand-editorial-copy > img.brand-editorial-art:not([hidden]) {
+      width: auto !important;
+      max-width: 100% !important;
+      height: auto;
+      max-height: min(39svh, max(clamp(112px, 20svh, 164px), calc(var(--brand-mobile-panel-height) - var(--brand-mobile-art-reserved, 320px))));
+      object-fit: contain;
+      margin: 14px auto 10px;
+    }
+    html.brand-mobile .brand-page #values .brand-value-card { padding: 10px 12px; }
+    html.brand-mobile .brand-page .brand-section-links a > span:lang(en) {
+      font-size: clamp(7px, 2.05vw, 10px);
+      white-space: normal;
+      overflow-wrap: normal;
+    }
+    html.brand-mobile .brand-page .brand-section-links a[href="#philosophy"] > span:lang(en) {
+      font-size: min(9px, 2.05vw, calc((100vw - 56px) / 38));
+      white-space: nowrap;
+    }
+    /* A single turning paper layer reveals the destination; no center spine.
+       Native vertical scrolling is retained, including reading taller sections. */
+    @media (prefers-reduced-motion: no-preference) {
+      html.brand-mobile .brand-page .brand-section.brand-mobile-turn::before {
+        content: ""; position: absolute; inset: 0; z-index: 3;
+        pointer-events: none; transform-origin: var(--brand-turn-origin, left) center;
+        background: linear-gradient(var(--brand-turn-light, 90deg), #ead7b4, #fff7df 20%, #fffaf0 72%, #c6ae89);
+        box-shadow: 0 3px 18px rgba(79,51,23,.22);
+        backface-visibility: hidden;
+        animation: wabuck-mobile-paper-turn .52s cubic-bezier(.30,.12,.22,1) both;
+      }
+      @keyframes wabuck-mobile-paper-turn {
+        0% { transform: perspective(1100px) rotateY(0deg); opacity: .96; }
+        65% { transform: perspective(1100px) rotateY(var(--brand-turn-mid, -58deg)); opacity: .96; }
+        100% { transform: perspective(1100px) rotateY(var(--brand-turn-end, -90deg)); opacity: 0; }
+      }
+    }
   </style>
 </head>
 <body>
@@ -386,6 +451,26 @@
         // Keep the intro banner and button bar together as one sticky stack.
         let frame = 0;
         let active = -1;
+        let mobileTurnTimer = 0;
+        let mobileTurnSection = null;
+        let pendingTurn = null;
+        const clearMobileTurn = () => {
+          clearTimeout(mobileTurnTimer);
+          if (mobileTurnSection) mobileTurnSection.classList.remove('brand-mobile-turn');
+          mobileTurnSection = null;
+        };
+        const playMobileTurn = (section, direction) => {
+          clearMobileTurn();
+          if (reduced.matches) return;
+          section.style.setProperty('--brand-turn-origin', direction > 0 ? 'left' : 'right');
+          section.style.setProperty('--brand-turn-light', direction > 0 ? '90deg' : '270deg');
+          section.style.setProperty('--brand-turn-mid', direction > 0 ? '-58deg' : '58deg');
+          section.style.setProperty('--brand-turn-end', direction > 0 ? '-90deg' : '90deg');
+          section.classList.add('brand-mobile-turn');
+          mobileTurnSection = section;
+          mobileTurnTimer = setTimeout(clearMobileTurn, 550);
+        };
+        reduced.addEventListener('change', () => { if (reduced.matches) clearMobileTurn(); });
         const measureNav = () => {
           const height = Math.ceil(stack.getBoundingClientRect().height) + 'px';
           if (root.style.getPropertyValue('--brand-mobile-nav-height') !== height)
@@ -420,6 +505,11 @@
             if (section.getBoundingClientRect().top <= boundary) next = i;
           });
           if (root.dataset.brandIntroTarget === sections[next].id) delete root.dataset.brandIntroTarget;
+          if (pendingTurn && performance.now() > pendingTurn.until) pendingTurn = null;
+          if (pendingTurn && next === pendingTurn.index) {
+            playMobileTurn(sections[next], pendingTurn.direction);
+            pendingTurn = null;
+          }
           if (next === active) return;
           const previousActive = active;
           active = next;
@@ -488,24 +578,56 @@
           editorial.forEach(({ copy }) => observer.observe(copy));
           sections.forEach(section => observer.observe(section));
         }
+        const navigateMobile = (i, historyMode = 'push') => {
+          if (i < 0 || i >= sections.length) return;
+          clearMobileTurn();
+          const previous = Math.max(0, active);
+          pendingTurn = i !== previous && !reduced.matches
+            ? {index:i, direction: Math.sign(i - previous), until:performance.now() + 1000}
+            : null;
+          if (historyMode && location.hash !== links[i].hash) history.pushState(null, '', links[i].hash);
+          prepareSectionNavigation();
+          root.dataset.brandIntroTarget = sections[i].id;
+          root.dataset.brandIntroUntil = String(performance.now() + 1600);
+          sections[i].scrollIntoView({ block: 'start', behavior: 'instant' });
+          schedule();
+        };
+        let mobileTouch = null;
+        viewport.addEventListener('touchstart', event => {
+          if (event.touches.length !== 1 ||
+              (event.target instanceof Element && event.target.closest('a,button,input,textarea,select,[contenteditable="true"]'))) {
+            mobileTouch = null; return;
+          }
+          const t = event.touches[0];
+          mobileTouch = {x:t.clientX, y:t.clientY, scrollY:window.scrollY, at:performance.now()};
+        }, {passive:true});
+        viewport.addEventListener('touchcancel', () => { mobileTouch = null; }, {passive:true});
+        viewport.addEventListener('touchend', event => {
+          const start = mobileTouch;
+          mobileTouch = null;
+          if (!start || event.touches.length || !event.changedTouches.length || pendingTurn || mobileTurnSection) return;
+          if (performance.now() - start.at > 1000 || Math.abs(window.scrollY - start.scrollY) > 24) return;
+          if (window.getSelection()?.toString()) return;
+          const t = event.changedTouches[0];
+          const dx = t.clientX - start.x, dy = t.clientY - start.y;
+          if (Math.abs(dx) < 58 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+          navigateMobile(Math.max(0, active) + (dx < 0 ? 1 : -1));
+        }, {passive:true});
         links.forEach((link, i) => {
           link.addEventListener('click', event => {
             if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
                 event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
-            if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-            prepareSectionNavigation();
-            root.dataset.brandIntroTarget = sections[i].id;
-            root.dataset.brandIntroUntil = String(performance.now() + 1600);
-            sections[i].scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
+            navigateMobile(i);
           });
         });
         const followMobileHash = () => {
           const next = indexFromHash();
           if (next >= 0) {
-            prepareSectionNavigation();
-            sections[next].scrollIntoView({ block: 'start', behavior: 'instant' });
+            navigateMobile(next, null);
           } else if (!location.hash) {
+            pendingTurn = null;
+            clearMobileTurn();
             navigationPendingUntil = 0;
             window.scrollTo({ top: 0, behavior: 'instant' });
             setBannerCompact(false, true);
