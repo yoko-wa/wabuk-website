@@ -1787,3 +1787,21 @@ html.brand-mobile .brand-page :is(#about-details, #mission, #vision, #philosophy
     font-size: 24px;
   }
 }
+
+/* Trial 2026-12-11: Sky content accent, VISION only.
+   Remove this block to restore the approved navy vision palette. */
+.brand-page #vision {
+  --vision-trial-sky: #A8D5E5;
+  --brand-editorial-accent: var(--red);
+  --brand-yellow: var(--red);
+  background: var(--vision-trial-sky);
+  color: var(--navy);
+}
+.brand-page #vision .brand-eyebrow,
+.brand-page #vision .brand-story-layout :is(h2, p:not(.brand-eyebrow)) {
+  color: var(--navy);
+}
+.brand-page #vision .brand-vision-placeholder {
+  color: var(--navy);
+  border-color: var(--navy);
+}
