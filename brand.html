@@ -90,6 +90,42 @@
     }
     @media (prefers-reduced-motion: reduce) { .brand-edge-arrow svg { transition: none; } }
 
+
+    /* Storybook: one complete section is one sheet; no spine or spread. */
+    .brand-page .brand-slides > .brand-section {
+      position: relative;
+      isolation: isolate;
+      box-shadow: inset 0 0 0 1px rgba(105,75,38,.13),
+                  inset 0 -5px 9px rgba(105,75,38,.06),
+                  inset 5px 0 12px rgba(105,75,38,.045),
+                  inset -5px 0 12px rgba(105,75,38,.045);
+    }
+    .brand-page .brand-slides > .brand-section::after {
+      content: ""; position: absolute; inset: 0; z-index: 2;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(103deg, transparent 0 3px, rgba(102,75,43,.025) 3px 4px, transparent 4px 7px);
+      box-shadow: inset 0 1px rgba(255,255,255,.5), inset 0 -2px rgba(115,83,42,.07);
+    }
+    /* The old sheet turns over the new one, rather than moving the whole track. */
+    html.brand-horizontal .brand-page .brand-slides.is-ready { transition: none; }
+    html.brand-horizontal .brand-page .brand-section.brand-sheet-turning {
+      z-index: 3; pointer-events: none; backface-visibility: hidden;
+      will-change: transform, opacity;
+    }
+    .brand-page .brand-section.brand-sheet-turning::after {
+      background: linear-gradient(var(--brand-sheet-light, 90deg),
+        rgba(70,42,15,.14), transparent 25%, transparent 62%, rgba(255,255,255,.20) 84%, rgba(70,42,15,.13));
+    }
+    /* Retain native mobile scrolling; only a brief edge-shadow cue, no layout shifts. */
+    @media (prefers-reduced-motion: no-preference) {
+      html.brand-mobile .brand-page .brand-section.brand-sheet-arriving::after {
+        animation: wabuck-sheet-edge .42s ease-out both;
+      }
+    }
+    @keyframes wabuck-sheet-edge {
+      from { box-shadow: inset var(--brand-sheet-edge, 24px) 0 30px -16px rgba(70,42,15,.35); }
+      to { box-shadow: inset 0 1px rgba(255,255,255,.5), inset 0 -2px rgba(115,83,42,.07); }
+    }
   </style>
 </head>
 <body>
@@ -385,7 +421,15 @@
           });
           if (root.dataset.brandIntroTarget === sections[next].id) delete root.dataset.brandIntroTarget;
           if (next === active) return;
+          const previousActive = active;
           active = next;
+          if (previousActive >= 0 && !reduced.matches) {
+            sections[previousActive].classList.remove('brand-sheet-arriving');
+            const arriving = sections[active];
+            arriving.style.setProperty('--brand-sheet-edge', active > previousActive ? '24px' : '-24px');
+            arriving.classList.remove('brand-sheet-arriving');
+            arriving.classList.add('brand-sheet-arriving');
+          }
           links.forEach((link, i) => {
             if (i === active) link.setAttribute('aria-current', 'location');
             else link.removeAttribute('aria-current');
@@ -532,16 +576,58 @@
         const top = Math.max(0, window.scrollY + viewport.getBoundingClientRect().top - fixedHeight);
         if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: 'instant' });
       };
+
+      // Animate the existing outgoing section without duplicating IDs, images or text.
+      // The track immediately selects the destination underneath the turning sheet.
+      const sheetDuration = 620;
+      let turning = null;
+      const finishTurn = () => {
+        if (!turning) return;
+        const {section, animation} = turning;
+        turning = null;
+        animation.cancel();
+        section.classList.remove('brand-sheet-turning');
+        section.style.removeProperty('--brand-sheet-light');
+        section.style.removeProperty('transform-origin');
+      };
+      const turnSheet = (section, delta) => {
+        if (reduced.matches || typeof section.animate !== 'function') return;
+        const direction = Math.sign(delta);
+        const offset = delta * 100;
+        const transform = (angle, skew) => 'translateX(' + offset + '%) perspective(1600px) rotateY(' + angle + 'deg) skewY(' + skew + 'deg)';
+        section.style.transformOrigin = direction > 0 ? 'left center' : 'right center';
+        section.style.setProperty('--brand-sheet-light', direction > 0 ? '90deg' : '270deg');
+        section.classList.add('brand-sheet-turning');
+        try {
+          const animation = section.animate([
+            {transform: transform(0,0), opacity: 1, offset: 0},
+            {transform: transform(direction * -24,direction * -1.1), opacity: 1, offset: .35},
+            {transform: transform(direction * -68,direction * -1.8), opacity: 1, offset: .75},
+            {transform: transform(direction * -89,0), opacity: 0, offset: 1}
+          ], {duration: sheetDuration, easing:'cubic-bezier(.35,.06,.22,1)', fill:'both'});
+          turning = {section, animation};
+          animation.onfinish = () => { if (turning?.animation === animation) finishTurn(); };
+        } catch (_) {
+          section.classList.remove('brand-sheet-turning');
+          section.style.removeProperty('--brand-sheet-light');
+          section.style.removeProperty('transform-origin');
+        }
+      };
+      reduced.addEventListener('change', () => { if (reduced.matches) { finishTurn(); animationUntil = 0; } });
+      window.addEventListener('resize', finishTurn);
+
       const moveTo = (next, historyMode = 'replace', focus = false) => {
         if (next < 0 || next >= sections.length) return false;
+        const previousIndex = index;
         const previous = sections[index];
         const changed = next !== index;
+        if (changed) finishTurn();
         if (changed && previous.contains(document.activeElement)) focus = true;
         if (changed) document.dispatchEvent(new CustomEvent('wabuck:brand-section-prepare', {detail:{id:sections[next].id}}));
         index = next;
         // Move focus out before making the previous section inert.
         if (focus) links[index].focus({ preventScroll: true });
-        if (changed) animationUntil = performance.now() + (reduced.matches ? 0 : 320);
+        if (changed) animationUntil = performance.now() + (reduced.matches ? 0 : sheetDuration);
         render();
         const hash = '#' + sections[index].id;
         if (historyMode && location.hash !== hash) {
@@ -549,6 +635,7 @@
           else history.replaceState(null, '', hash);
         }
         alignContent();
+        if (changed) turnSheet(previous, next - previousIndex);
         if (changed) document.dispatchEvent(new CustomEvent('wabuck:brand-section-enter', {detail:{id:sections[index].id}}));
         return changed;
       };
