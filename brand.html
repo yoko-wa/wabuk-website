@@ -193,126 +193,150 @@
       }
     }
 
-    /* CORE VALUES: expandable editorial guide. Match the preceding poster canvas. */
+    /* CORE VALUES — editorial index on the same paper canvas as the four posters.
+       A single sheet grows with the content; no fixed-height cards or text clipping. */
     html.brand-document .brand-page #values.brand-values.brand-section {
       align-content: start;
       background: radial-gradient(ellipse at 96% 96%, #f8d48e 0%, transparent 48%),
                   radial-gradient(ellipse at 100% 0%, #f4d6b3 0%, transparent 40%),
                   linear-gradient(110deg, #fce9c7, #fbe4b8);
-      color: var(--black);
+      color: var(--navy);
       padding-block: clamp(24px, 4vh, 52px);
       text-align: left;
     }
     html.brand-document .brand-page #values.brand-values > .container {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
       width: min(calc(100% - 96px), 1160px);
       margin-inline: auto;
+      padding: clamp(28px, 4vw, 56px);
+      border: 1px solid rgba(119,78,37,.22);
+      border-radius: 6px;
+      background: rgba(255,247,223,.24);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.28);
       text-align: left;
     }
-    html.brand-document .brand-page #values.brand-values > .container > .brand-eyebrow {
+    html.brand-document .brand-page #values.brand-values .brand-values-heading {
+      position: relative;
+      padding: 0 0 clamp(20px, 3vw, 34px) 16px;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-values-heading::before {
+      content: "";
+      position: absolute; top: 3px; left: 0; bottom: clamp(20px, 3vw, 34px);
+      width: 4px; background: var(--red);
+    }
+    html.brand-document .brand-page #values.brand-values .brand-values-heading > .brand-eyebrow {
       margin: 0 0 8px;
-      color: var(--red);
-      font-weight: 800;
+      color: var(--red); font: 800 clamp(12px,1.2vw,15px)/1.4 var(--font-en);
+      letter-spacing: .12em;
     }
     html.brand-document .brand-page #values.brand-values #brand-values-title {
-      margin: 0 0 clamp(22px, 4vh, 40px);
-      text-align: left;
+      margin: 0; color: var(--navy); text-align: left;
+      font: 900 clamp(30px,3.6vw,48px)/1.18 var(--font-ko);
+      letter-spacing: -.045em; word-break: keep-all; overflow-wrap: break-word;
     }
     html.brand-document .brand-page #values.brand-values .brand-values-grid {
-      display: grid;
+      display: grid; flex: 1;
       grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      margin: 0;
-      border-top: 2px solid var(--red);
+      grid-auto-rows: auto;
+      align-content: stretch;
+      gap: 0; margin: 0;
+      border-top: 2px solid var(--navy);
     }
     html.brand-document .brand-page #values.brand-values .brand-value-card {
       display: grid;
-      grid-template-columns: 34px 36px minmax(0, 1fr);
-      grid-template-rows: auto auto auto;
-      align-items: start;
+      grid-template-columns: 64px minmax(0, 1fr);
+      align-items: center;
       justify-items: stretch;
-      column-gap: 12px;
-      row-gap: 4px;
+      gap: 12px 18px;
       min-width: 0;
-      padding: 22px 0;
-      border: 0;
-      border-bottom: 1px solid rgba(80,57,32,.22);
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
-      text-align: left;
+      padding: clamp(22px, 2.8vw, 36px) 0;
+      border: 0; border-bottom: 1px solid rgba(24,41,66,.20);
+      border-radius: 0; background: transparent; box-shadow: none;
+      color: var(--navy); text-align: left;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-marker {
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      grid-column: 1; grid-row: 1; min-width: 0;
     }
     html.brand-document .brand-page #values.brand-values .brand-value-number {
-      position: static;
-      grid-column: 1; grid-row: 1 / 3;
-      align-self: center; justify-self: start;
-      font-size: 20px;
-      color: var(--red);
-      margin: 0;
+      position: static; display: block;
+      margin: 0; color: var(--red);
+      font: 800 15px/1 var(--font-en); letter-spacing: .08em;
     }
     html.brand-document .brand-page #values.brand-values .brand-value-icon {
-      grid-column: 2; grid-row: 1 / 3;
-      align-self: center; margin: 0;
-      width: 32px; height: 32px;
-      background: transparent;
+      display: grid; place-items: center; flex: none;
+      width: 52px; height: 52px; margin: 0;
+      color: var(--red); background: rgba(255,182,39,.17);
+      border: 1px solid rgba(217,45,32,.15); border-radius: 10px;
     }
     html.brand-document .brand-page #values.brand-values .brand-value-icon svg {
-      width: 30px; height: 30px;
+      width: 32px; height: 32px;
     }
-    html.brand-document .brand-page #values.brand-values .brand-value-card .brand-eyebrow {
-      grid-column: 3; grid-row: 1;
-      margin: 0; align-self: end;
-      font-size: 12px; overflow-wrap: anywhere;
+    html.brand-document .brand-page #values.brand-values .brand-value-heading {
+      grid-column: 2; grid-row: 1; min-width: 0;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-heading .brand-eyebrow {
+      margin: 0 0 5px; color: var(--red);
+      font: 800 12px/1.4 var(--font-en);
+      letter-spacing: .065em; overflow-wrap: break-word;
     }
     html.brand-document .brand-page #values.brand-values .brand-value-card h3 {
-      grid-column: 3; grid-row: 2; align-self: start;
-      margin: 0; font-size: clamp(20px, 2.3vw, 28px);
-      word-break: keep-all;
-    }
-    html.brand-document .brand-page #values.brand-values .brand-value-card h3::after { display: none; }
-    html.brand-document .brand-page #values.brand-values .brand-value-card > p:not(.brand-eyebrow) {
-      grid-column: 1 / -1; grid-row: auto;
-      min-width: 0; margin: 12px 0 0;
-      font-size: 16px; line-height: 1.75;
-      text-align: left;
+      margin: 0; color: var(--navy);
+      font: 900 clamp(21px,2.3vw,28px)/1.25 var(--font-ko);
       word-break: keep-all; overflow-wrap: break-word;
     }
+    html.brand-document .brand-page #values.brand-values .brand-value-card h3::after { display: none; }
+    html.brand-document .brand-page #values.brand-values .brand-value-description {
+      grid-column: 1 / -1; min-width: 0;
+      font: 400 16px/1.8 var(--font-ko);
+      word-break: keep-all; overflow-wrap: break-word;
+      text-align: left;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-description > p { margin: 0; }
+    html.brand-document .brand-page #values.brand-values .brand-value-description > p + p { margin-top: 10px; }
     @media (min-width: 901px) {
       html.brand-horizontal .brand-page #values.brand-values .brand-value-card {
-        grid-template-columns: 48px 48px minmax(130px, .85fr) minmax(0, 1.8fr);
-        grid-template-rows: auto auto;
-        column-gap: clamp(16px, 2vw, 28px);
-        padding-block: clamp(24px, 3vw, 36px);
+        grid-template-columns: 64px minmax(150px,.9fr) minmax(0,2fr);
+        gap: clamp(16px,2.5vw,32px);
       }
-      html.brand-horizontal .brand-page #values.brand-values .brand-value-number { font-size: 27px; }
-      html.brand-horizontal .brand-page #values.brand-values .brand-value-icon { width: 42px; height: 42px; }
-      html.brand-horizontal .brand-page #values.brand-values .brand-value-icon svg { width: 38px; height: 38px; }
-      html.brand-horizontal .brand-page #values.brand-values .brand-value-card > p:not(.brand-eyebrow) {
-        grid-column: 4; margin: 0;
-      }
-      html.brand-horizontal .brand-page #values.brand-values .brand-value-card > p:not(.brand-eyebrow):first-of-type {
-        grid-row: auto;
-      }
-      html.brand-horizontal .brand-page #values.brand-values .brand-value-card > h3 + p {
-        grid-row: 1 / 3; align-self: center;
+      html.brand-horizontal .brand-page #values.brand-values .brand-value-description {
+        grid-column: 3; grid-row: 1;
       }
     }
-    /* Match the 1672:941 desktop poster's initial canvas height, but allow
-       the guide to grow freely as additional values and paragraphs are added. */
     @media (min-width: 1000px) {
       html.brand-document.brand-horizontal .brand-page #values.brand-values > .container {
         min-height: min(calc((100vw - 96px) * .562799), 653px);
       }
     }
     html.brand-document.brand-mobile .brand-page #values.brand-values.brand-section {
-      padding-block: clamp(18px, 3svh, 30px);
+      padding-block: clamp(18px,3svh,30px);
     }
     html.brand-document.brand-mobile .brand-page #values.brand-values > .container {
-      width: min(calc(100% - 36px), 32rem);
+      width: min(calc(100% - 36px),32rem);
+      padding: clamp(14px,4vw,22px);
+    }
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-values-heading {
+      padding-left: 12px; padding-bottom: 20px;
+    }
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-values-heading::before {
+      bottom: 20px; width: 3px;
+    }
+    html.brand-document.brand-mobile .brand-page #values.brand-values #brand-values-title {
+      font-size: clamp(24px,6.5vw,30px);
     }
     html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-card {
-      padding-block: 20px;
+      grid-template-columns: 48px minmax(0,1fr); gap: 10px 12px; padding-block: 18px;
     }
-    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-card > p:not(.brand-eyebrow) {
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-icon {
+      width: 42px; height: 42px; border-radius: 8px;
+    }
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-icon svg {
+      width: 26px; height: 26px;
+    }
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-number { font-size: 12px; }
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-description {
       font-size: 15px; line-height: 1.7;
     }
   </style>
@@ -453,29 +477,49 @@
 
     <section id="values" tabindex="-1" class="brand-section brand-values" aria-labelledby="brand-values-title">
       <div class="container">
-        <p class="brand-eyebrow" lang="en">05 — CORE VALUES</p>
+        <div class="brand-values-heading">
+          <p class="brand-eyebrow" lang="en">05 — CORE VALUES</p>
         <h2 id="brand-values-title">우리가 지키는 가치</h2>
+        </div>
         <div class="brand-values-grid">
           <article class="brand-value-card">
-            <span class="brand-value-number" aria-hidden="true">01</span>
+            <div class="brand-value-marker">
+              <span class="brand-value-number" aria-hidden="true">01</span>
             <span class="brand-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <p class="brand-eyebrow" lang="en">QUALITY FIRST</p>
+            </div>
+            <div class="brand-value-heading">
+              <p class="brand-eyebrow" lang="en">QUALITY FIRST</p>
             <h3>품질 우선</h3>
-            <p>음식의 맛과 안전, 청결과 서비스까지 기본을 소중히 생각합니다. 언제 찾아도 믿고 선택할 수 있는 한 끼를 위해 노력합니다.</p>
+            </div>
+            <div class="brand-value-description">
+              <p>음식의 맛과 안전, 청결과 서비스까지 기본을 소중히 생각합니다. 언제 찾아도 믿고 선택할 수 있는 한 끼를 위해 노력합니다.</p>
+            </div>
           </article>
           <article class="brand-value-card">
-            <span class="brand-value-number" aria-hidden="true">02</span>
+            <div class="brand-value-marker">
+              <span class="brand-value-number" aria-hidden="true">02</span>
             <span class="brand-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg></span>
-            <p class="brand-eyebrow" lang="en">RESPECT PEOPLE</p>
+            </div>
+            <div class="brand-value-heading">
+              <p class="brand-eyebrow" lang="en">RESPECT PEOPLE</p>
             <h3>사람 존중</h3>
-            <p>고객과 직원, 그리고 와벅과 함께하는 모든 사람을 존중합니다. 서로를 배려하는 마음이 좋은 음식과 좋은 서비스의 시작이라고 생각합니다.</p>
+            </div>
+            <div class="brand-value-description">
+              <p>고객과 직원, 그리고 와벅과 함께하는 모든 사람을 존중합니다. 서로를 배려하는 마음이 좋은 음식과 좋은 서비스의 시작이라고 생각합니다.</p>
+            </div>
           </article>
           <article class="brand-value-card">
-            <span class="brand-value-number" aria-hidden="true">03</span>
+            <div class="brand-value-marker">
+              <span class="brand-value-number" aria-hidden="true">03</span>
             <span class="brand-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 15C4 15 3 9 3 5c6 0 9 3 9 10ZM12 12c0-6 3-9 9-9 0 6-3 9-9 9ZM5 22h14"/></svg></span>
-            <p class="brand-eyebrow" lang="en">GROW TOGETHER</p>
+            </div>
+            <div class="brand-value-heading">
+              <p class="brand-eyebrow" lang="en">GROW TOGETHER</p>
             <h3>함께 성장</h3>
-            <p>와벅만의 성장이 아닌 함께하는 사람들의 성장을 추구합니다. 서로 신뢰할 수 있는 관계를 만들고 지속 가능한 성장을 이어가고자 합니다.</p>
+            </div>
+            <div class="brand-value-description">
+              <p>와벅만의 성장이 아닌 함께하는 사람들의 성장을 추구합니다. 서로 신뢰할 수 있는 관계를 만들고 지속 가능한 성장을 이어가고자 합니다.</p>
+            </div>
           </article>
         </div>
       </div>
