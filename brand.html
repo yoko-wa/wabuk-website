@@ -22,6 +22,24 @@
   <script src="script.js?v=view-mode-1" defer></script>
 
   <link rel="stylesheet" href="css/brand.css?v=modern-warmth-reading-20261209">
+  <style>
+    /* 2026-12-11: OUR STORY editorial artwork. Keep the existing accessible
+       copy and original artwork as a fallback until the new assets load. */
+    .brand-page #about-details.brand-story-poster-ready { position: relative; }
+    .brand-page #about-details.brand-story-poster-ready > .brand-story-layout {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: 0;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    .brand-page #about-details > .brand-story-poster {
+      display: block; width: min(calc(100% - 96px), 1160px);
+      margin: 0 auto; padding: 0;
+    }
+    .brand-page #about-details > .brand-story-poster[hidden] { display: none; }
+    .brand-page #about-details > .brand-story-poster > img {
+      display: block; width: 100%; height: auto; object-fit: contain; border-radius: 12px;
+    }
+    .brand-page #about-details .brand-story-layout img.brand-story-new-art { filter: none; }
+  </style>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
@@ -221,6 +239,51 @@
       const mobileQuery = matchMedia('(max-width: 720px)');
       const isMobile = () => root.dataset.viewMode === 'mobile' ||
         (root.dataset.viewMode !== 'pc' && mobileQuery.matches);
+
+      // OUR STORY: wide screens use the complete editorial spread. Narrow
+      // screens retain real HTML text and load the cropped illustration.
+      // Both paths preserve the existing layout if an asset is unavailable.
+      const storySection = sections[0];
+      const storyArt = storySection.querySelector('.brand-story-layout > img');
+      const posterQuery = matchMedia('(min-width: 1000px)');
+      const usePoster = () => !isMobile() && posterQuery.matches;
+      if (storyArt) {
+        const poster = document.createElement('figure');
+        poster.className = 'brand-story-poster';
+        poster.hidden = true;
+        storySection.appendChild(poster);
+        const wideArt = new Image(1672, 941);
+        wideArt.alt = '';
+        wideArt.decoding = 'async';
+        poster.appendChild(wideArt);
+        const narrowArt = new Image(947, 941);
+        const original = {src: storyArt.getAttribute('src'), width: storyArt.width, height: storyArt.height};
+        const syncStory = () => {
+          const wide = usePoster() && wideArt.complete && wideArt.naturalWidth > 0;
+          poster.hidden = !wide;
+          storySection.classList.toggle('brand-story-poster-ready', wide);
+          const narrow = !usePoster() && narrowArt.complete && narrowArt.naturalWidth > 0;
+          const src = narrow ? narrowArt.getAttribute('src') : original.src;
+          if (storyArt.getAttribute('src') !== src) {
+            storyArt.width = narrow ? 947 : original.width;
+            storyArt.height = narrow ? 941 : original.height;
+            storyArt.src = src;
+          }
+          storyArt.classList.toggle('brand-story-new-art', narrow);
+        };
+        wideArt.addEventListener('load', syncStory);
+        narrowArt.addEventListener('load', syncStory);
+        const loadStory = () => {
+          if (usePoster()) {
+            if (!wideArt.hasAttribute('src')) wideArt.src = 'assets/brand-story-editorial.webp';
+          } else {
+            if (!narrowArt.hasAttribute('src')) narrowArt.src = 'assets/brand-story-editorial-mobile.webp';
+          }
+          syncStory();
+        };
+        posterQuery.addEventListener('change', loadStory);
+        loadStory();
+      }
       if (isMobile()) {
         const nav = document.querySelector('.brand-section-nav');
         root.classList.add('brand-mobile');
