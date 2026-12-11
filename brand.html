@@ -339,6 +339,74 @@
     html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-description {
       font-size: 15px; line-height: 1.7;
     }
+
+    /* CORE VALUES: selected banner rises to the top; content opens underneath. */
+    html.brand-document .brand-page #values.brand-values .brand-values-grid {
+      flex: 0 0 auto; align-content: start;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-card {
+      display: block; padding: 0; min-width: 0;
+      transition: background-color .2s ease;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-toggle-heading {
+      margin: 0; padding: 0;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-toggle {
+      appearance: none; display: grid; width: 100%;
+      grid-template-columns: 64px minmax(0,1fr) 24px;
+      align-items: center; gap: clamp(12px,2vw,26px);
+      min-height: 100px; padding: 16px 12px;
+      border: 0; background: transparent; color: var(--navy);
+      font: inherit; text-align: left; cursor: pointer;
+      touch-action: manipulation;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-toggle:focus-visible {
+      outline: 2px solid var(--red); outline-offset: -3px;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-toggle .brand-value-marker {
+      grid-column: 1; grid-row: 1;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-toggle .brand-value-heading {
+      grid-column: 2; grid-row: 1; display: block;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-toggle .brand-eyebrow {
+      display: block; margin-bottom: 5px;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-title { display: block; }
+    html.brand-document .brand-page #values.brand-values .brand-value-chevron {
+      grid-column: 3; grid-row: 1; justify-self: center;
+      width: 10px; height: 10px; border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg); transition: transform .24s ease;
+      color: var(--red);
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-toggle[aria-expanded="true"] .brand-value-chevron {
+      transform: rotate(225deg);
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-description {
+      display: block;
+      padding: 4px 24px 26px calc(76px + clamp(12px,2vw,26px));
+      line-height: 1.8;
+    }
+    html.brand-document .brand-page #values.brand-values .brand-value-description[hidden] { display: none !important; }
+    html.brand-document .brand-page #values.brand-values .brand-value-card.is-value-open {
+      background: rgba(255,247,223,.48);
+      box-shadow: inset 3px 0 var(--red);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      html.brand-document .brand-page #values.brand-values .brand-value-toggle:hover { background: rgba(255,247,223,.28); }
+    }
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-card { padding: 0; }
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-toggle {
+      grid-template-columns: 48px minmax(0,1fr) 16px;
+      min-height: 88px; padding: 12px 8px; gap: 10px;
+    }
+    html.brand-document.brand-mobile .brand-page #values.brand-values .brand-value-description {
+      padding: 0 12px 20px; font-size: 15px; line-height: 1.7;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.brand-document .brand-page #values.brand-values :is(.brand-value-card,.brand-value-chevron) { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -483,41 +551,56 @@
         </div>
         <div class="brand-values-grid">
           <article class="brand-value-card">
-            <div class="brand-value-marker">
+            <h3 class="brand-value-toggle-heading">
+              <button class="brand-value-toggle" type="button" id="brand-value-toggle-1" aria-controls="brand-value-panel-1" aria-expanded="true">
+                <span class="brand-value-marker">
               <span class="brand-value-number" aria-hidden="true">01</span>
             <span class="brand-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            </div>
-            <div class="brand-value-heading">
-              <p class="brand-eyebrow" lang="en">QUALITY FIRST</p>
-            <h3>품질 우선</h3>
-            </div>
-            <div class="brand-value-description">
+            </span>
+                <span class="brand-value-heading">
+                  <span class="brand-eyebrow" lang="en">QUALITY FIRST</span>
+                  <span class="brand-value-title">품질 우선</span>
+                </span>
+                <span class="brand-value-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="brand-value-description" id="brand-value-panel-1" role="region" aria-labelledby="brand-value-toggle-1">
               <p>음식의 맛과 안전, 청결과 서비스까지 기본을 소중히 생각합니다. 언제 찾아도 믿고 선택할 수 있는 한 끼를 위해 노력합니다.</p>
             </div>
           </article>
           <article class="brand-value-card">
-            <div class="brand-value-marker">
+            <h3 class="brand-value-toggle-heading">
+              <button class="brand-value-toggle" type="button" id="brand-value-toggle-2" aria-controls="brand-value-panel-2" aria-expanded="true">
+                <span class="brand-value-marker">
               <span class="brand-value-number" aria-hidden="true">02</span>
             <span class="brand-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2"/></svg></span>
-            </div>
-            <div class="brand-value-heading">
-              <p class="brand-eyebrow" lang="en">RESPECT PEOPLE</p>
-            <h3>사람 존중</h3>
-            </div>
-            <div class="brand-value-description">
+            </span>
+                <span class="brand-value-heading">
+                  <span class="brand-eyebrow" lang="en">RESPECT PEOPLE</span>
+                  <span class="brand-value-title">사람 존중</span>
+                </span>
+                <span class="brand-value-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="brand-value-description" id="brand-value-panel-2" role="region" aria-labelledby="brand-value-toggle-2">
               <p>고객과 직원, 그리고 와벅과 함께하는 모든 사람을 존중합니다. 서로를 배려하는 마음이 좋은 음식과 좋은 서비스의 시작이라고 생각합니다.</p>
             </div>
           </article>
           <article class="brand-value-card">
-            <div class="brand-value-marker">
+            <h3 class="brand-value-toggle-heading">
+              <button class="brand-value-toggle" type="button" id="brand-value-toggle-3" aria-controls="brand-value-panel-3" aria-expanded="true">
+                <span class="brand-value-marker">
               <span class="brand-value-number" aria-hidden="true">03</span>
             <span class="brand-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 15C4 15 3 9 3 5c6 0 9 3 9 10ZM12 12c0-6 3-9 9-9 0 6-3 9-9 9ZM5 22h14"/></svg></span>
-            </div>
-            <div class="brand-value-heading">
-              <p class="brand-eyebrow" lang="en">GROW TOGETHER</p>
-            <h3>함께 성장</h3>
-            </div>
-            <div class="brand-value-description">
+            </span>
+                <span class="brand-value-heading">
+                  <span class="brand-eyebrow" lang="en">GROW TOGETHER</span>
+                  <span class="brand-value-title">함께 성장</span>
+                </span>
+                <span class="brand-value-chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="brand-value-description" id="brand-value-panel-3" role="region" aria-labelledby="brand-value-toggle-3">
               <p>와벅만의 성장이 아닌 함께하는 사람들의 성장을 추구합니다. 서로 신뢰할 수 있는 관계를 만들고 지속 가능한 성장을 이어가고자 합니다.</p>
             </div>
           </article>
@@ -556,6 +639,83 @@
 
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
       const indexFromHash = () => sections.findIndex(section => '#' + section.id === location.hash);
+
+      // Values: one expanded banner at the top. The selected item remains
+      // open while its explanation is read; moving cards cannot trigger hover loops.
+      const valueGrid = document.querySelector('#values .brand-values-grid');
+      if (valueGrid) {
+        const valueCards = Array.from(valueGrid.querySelectorAll(':scope > .brand-value-card'));
+        const records = valueCards.map(card => ({
+          card, button: card.querySelector('.brand-value-toggle'),
+          panel: card.querySelector('.brand-value-description')
+        })).filter(item => item.button && item.panel);
+        let selected = null;
+        let hoverPoint = null;
+        let hoverLockUntil = 0;
+        let animations = [];
+        const cancelAnimations = () => {
+          animations.forEach(animation => animation.cancel());
+          animations = [];
+        };
+        const selectValue = (record, animate = true) => {
+          if (record === selected) return;
+          cancelAnimations();
+          const motion = animate && !reduced.matches &&
+            !valueGrid.closest('.brand-stack-incoming') &&
+            records.every(item => typeof item.card.animate === 'function');
+          const before = motion ? new Map(records.map(item => [item.card, item.card.getBoundingClientRect()])) : null;
+          const focused = valueGrid.contains(document.activeElement) ? document.activeElement : null;
+          selected = record;
+          const order = record ? [record, ...records.filter(item => item !== record)] : records;
+          order.forEach((item, i) => {
+            if (valueGrid.children[i] !== item.card) valueGrid.insertBefore(item.card, valueGrid.children[i] || null);
+            const expanded = item === record;
+            item.card.classList.toggle('is-value-open', expanded);
+            item.button.setAttribute('aria-expanded', String(expanded));
+            item.panel.hidden = !expanded;
+          });
+          if (focused && document.activeElement !== focused) focused.focus({preventScroll:true});
+          hoverLockUntil = performance.now() + (motion ? 320 : 80);
+          if (motion) {
+            records.forEach(item => {
+              const dy = before.get(item.card).top - item.card.getBoundingClientRect().top;
+              if (Math.abs(dy) > 1) animations.push(item.card.animate(
+                [{transform:'translateY(' + dy + 'px)'},{transform:'translateY(0)'}],
+                {duration:300,easing:'cubic-bezier(.2,.75,.25,1)'}));
+            });
+            if (record) animations.push(record.panel.animate(
+              [{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'translateY(0)'}],
+              {duration:260,easing:'ease-out'}));
+          }
+        };
+        if (records.length) {
+          records.forEach(item => {
+            item.button.setAttribute('aria-expanded','false');
+            item.panel.hidden = true;
+            item.button.addEventListener('click', () => selectValue(
+              selected === item && !matchMedia('(hover: hover) and (pointer: fine)').matches ? null : item));
+          });
+          valueGrid.addEventListener('pointermove', event => {
+            if (event.pointerType !== 'mouse') return;
+            const point = {x:event.clientX,y:event.clientY};
+            const moved = !hoverPoint || Math.hypot(point.x-hoverPoint.x,point.y-hoverPoint.y) >= 4;
+            if (!moved || performance.now() < hoverLockUntil) return;
+            hoverPoint = point;
+            const button = event.target instanceof Element && event.target.closest('.brand-value-toggle');
+            const item = records.find(entry => entry.button === button);
+            if (item) selectValue(item);
+          }, {passive:true});
+          valueGrid.addEventListener('pointerleave', () => { hoverPoint = null; });
+          valueGrid.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || !selected) return;
+            event.preventDefault();
+            const button = selected.button;
+            selectValue(null);
+            button.focus({preventScroll:true});
+          });
+          reduced.addEventListener('change', () => { if (reduced.matches) cancelAnimations(); });
+        }
+      }
 
       // Mobile uses the document's native vertical scrolling, not the desktop carousel.
       const mobileQuery = matchMedia('(max-width: 720px)');
