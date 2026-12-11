@@ -39,6 +39,57 @@
       display: block; width: 100%; height: auto; object-fit: contain; border-radius: 12px;
     }
     .brand-page #about-details .brand-story-layout img.brand-story-new-art { filter: none; }
+    /* Warm paper backdrop, activated only when the new artwork is available.
+       The poster pixels, dimensions and lettering remain unchanged. */
+    .brand-page :is(#about-details, #mission, #vision, #philosophy).brand-editorial-ready {
+      background: radial-gradient(ellipse at 96% 96%, #f8d48e 0%, transparent 48%),
+                  radial-gradient(ellipse at 100% 0%, #f4d6b3 0%, transparent 40%),
+                  linear-gradient(110deg, #fce9c7, #fbe4b8);
+      color: var(--navy);
+      --brand-editorial-accent: var(--red);
+    }
+    .brand-page :is(#about-details, #mission, #vision, #philosophy).brand-editorial-ready .brand-eyebrow {
+      color: var(--red);
+    }
+    .brand-page :is(#about-details, #mission, #vision, #philosophy).brand-editorial-ready .brand-story-layout :is(h2, p:not(.brand-eyebrow)) {
+      color: var(--navy);
+    }
+    .brand-page :is(#about-details, #mission, #vision, #philosophy).brand-story-poster-ready > .brand-story-poster > img {
+      border-radius: 6px;
+    }
+    /* Transparent edge navigation uses the existing desktop carousel. */
+    .brand-page .brand-edge-arrow[hidden] { display: none !important; }
+    .brand-page .brand-edge-arrow { display: none; }
+    html.brand-horizontal .brand-slide-window { position: relative; }
+    html.brand-horizontal .brand-page .brand-edge-arrow:not([hidden]) {
+      position: absolute; z-index: 4;
+      top: min(50%, max(48px, calc((100vh - var(--brand-fixed-height, 320px) - var(--brand-footer-height, 64px)) / 2)));
+      transform: translateY(-50%);
+      display: grid; place-items: center;
+      width: 48px; height: 96px; padding: 0; border: 0;
+      border-radius: 0; background: transparent;
+      color: var(--navy); cursor: pointer; touch-action: manipulation;
+    }
+    .brand-edge-arrow[data-direction="-1"] { left: 0; }
+    .brand-edge-arrow[data-direction="1"] { right: 0; }
+    .brand-edge-arrow svg {
+      display: block; width: 24px; height: 34px;
+      opacity: 0; fill: currentColor;
+      filter: drop-shadow(0 1px 1px #fff7df);
+      transition: opacity .18s ease;
+      pointer-events: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .brand-slide-window:hover > .brand-edge-arrow svg { opacity: .38; }
+      .brand-slide-window > .brand-edge-arrow:hover svg { opacity: .88; }
+    }
+    .brand-edge-arrow:focus-visible { outline: 2px solid var(--red); outline-offset: -4px; }
+    .brand-edge-arrow:focus-visible svg { opacity: .95; }
+    @media (hover: none), (pointer: coarse) {
+      html.brand-horizontal .brand-page .brand-edge-arrow:not([hidden]) { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .brand-edge-arrow svg { transition: none; } }
+
   </style>
 </head>
 <body>
@@ -108,6 +159,8 @@
     </div>
 
     <div class="brand-slide-window">
+    <button class="brand-edge-arrow" type="button" data-direction="-1" aria-label="이전 브랜드 페이지" hidden><svg viewBox="0 0 24 34" aria-hidden="true"><path d="M3 17 21 2v30Z"/></svg></button>
+    <button class="brand-edge-arrow" type="button" data-direction="1" aria-label="다음 브랜드 페이지" hidden><svg viewBox="0 0 24 34" aria-hidden="true"><path d="m21 17-18-15v30Z"/></svg></button>
     <div class="brand-slides">
     <section id="about-details" tabindex="-1" class="brand-story brand-section" aria-labelledby="brand-story-title">
       <div class="container brand-story-layout">
@@ -276,6 +329,7 @@
             art.src = src;
           }
           art.classList.toggle('brand-story-new-art', narrow);
+          section.classList.toggle('brand-editorial-ready', wide || narrow);
         };
         wideArt.addEventListener('load', syncArtwork);
         narrowArt.addEventListener('load', syncArtwork);
@@ -444,8 +498,18 @@
           measure();
         });
       };
+      const edgeArrows = Array.from(viewport.querySelectorAll('.brand-edge-arrow'));
+      const syncEdgeArrows = () => {
+        edgeArrows.forEach(button => {
+          const next = index + Number(button.dataset.direction);
+          const unavailable = next < 0 || next >= sections.length;
+          if (unavailable && document.activeElement === button) links[index].focus({preventScroll:true});
+          button.hidden = unavailable;
+        });
+      };
       const render = () => {
         track.style.setProperty('--brand-slide-index', index);
+        syncEdgeArrows();
         links.forEach((link, i) => {
           if (i === index) {
             if (link.getAttribute('aria-current') !== 'location') link.setAttribute('aria-current', 'location');
@@ -489,6 +553,13 @@
         return changed;
       };
 
+      edgeArrows.forEach(button => {
+        button.addEventListener('click', () => {
+          const direction = Number(button.dataset.direction);
+          if (performance.now() < animationUntil) return;
+          moveTo(index + direction, 'push');
+        });
+      });
       root.classList.add('brand-horizontal');
       render();
       if (indexFromHash() >= 0) alignContent();
