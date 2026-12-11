@@ -23,19 +23,19 @@
 
   <link rel="stylesheet" href="css/brand.css?v=modern-warmth-reading-20261209">
   <style>
-    /* 2026-12-11: OUR STORY and MISSION editorial artwork. Keep the existing accessible
+    /* 2026-12-11: OUR STORY, MISSION and VISION editorial artwork. Keep the existing accessible
        copy and original artwork as a fallback until the new assets load. */
-    .brand-page :is(#about-details, #mission).brand-story-poster-ready { position: relative; }
-    .brand-page :is(#about-details, #mission).brand-story-poster-ready > .brand-story-layout {
+    .brand-page :is(#about-details, #mission, #vision).brand-story-poster-ready { position: relative; }
+    .brand-page :is(#about-details, #mission, #vision).brand-story-poster-ready > .brand-story-layout {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: 0;
       overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
-    .brand-page :is(#about-details, #mission) > .brand-story-poster {
+    .brand-page :is(#about-details, #mission, #vision) > .brand-story-poster {
       display: block; width: min(calc(100% - 96px), 1160px);
       margin: 0 auto; padding: 0;
     }
-    .brand-page :is(#about-details, #mission) > .brand-story-poster[hidden] { display: none; }
-    .brand-page :is(#about-details, #mission) > .brand-story-poster > img {
+    .brand-page :is(#about-details, #mission, #vision) > .brand-story-poster[hidden] { display: none; }
+    .brand-page :is(#about-details, #mission, #vision) > .brand-story-poster > img {
       display: block; width: 100%; height: auto; object-fit: contain; border-radius: 12px;
     }
     .brand-page #about-details .brand-story-layout img.brand-story-new-art { filter: none; }
@@ -240,13 +240,14 @@
       const isMobile = () => root.dataset.viewMode === 'mobile' ||
         (root.dataset.viewMode !== 'pc' && mobileQuery.matches);
 
-      // OUR STORY and MISSION share one editorial layout. Retain existing
+      // OUR STORY, MISSION and VISION share one editorial layout. Retain existing
       // HTML copy and legacy artwork until each new image loads successfully.
       const posterQuery = matchMedia('(min-width: 1000px)');
       const usePoster = () => !isMobile() && posterQuery.matches;
       [
         {id:'about-details', asset:'brand-story-editorial', cropWidth:947},
-        {id:'mission', asset:'brand-mission-editorial', cropWidth:972}
+        {id:'mission', asset:'brand-mission-editorial', cropWidth:972},
+        {id:'vision', asset:'brand-vision-editorial', cropWidth:1141}
       ].forEach(({id, asset, cropWidth}) => {
         const section = document.getElementById(id);
         const art = section?.querySelector('.brand-story-layout > img');
@@ -256,6 +257,7 @@
         poster.hidden = true;
         section.appendChild(poster);
         const wideArt = new Image(1672, 941);
+        wideArt.addEventListener('load', () => { wideArt.width = wideArt.naturalWidth; wideArt.height = wideArt.naturalHeight; });
         wideArt.alt = '';
         wideArt.decoding = 'async';
         poster.appendChild(wideArt);
